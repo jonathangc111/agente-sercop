@@ -25,7 +25,7 @@ Habla en español y en términos de negocio. **Solo actualiza cuando el usuario 
    ```
    curl.exe -s -L -m 120 -o "<carpeta>/datos/actualizacion/agente.zip" "https://github.com/jonathangc111/agente-sercop/archive/refs/heads/main.zip"
    ```
-3. Descomprímelo en esa misma carpeta: en Windows `tar -xf agente.zip -C <destino>`; en Mac `ditto -x -k agente.zip <destino>`. Queda una subcarpeta `agente-sercop-main/`.
+3. Descomprímelo en esa misma carpeta: en Windows, con PowerShell, `Expand-Archive "<ruta>\agente.zip" -DestinationPath "<destino>"` (el `tar` de Git Bash no abre ZIP); en Mac, `ditto -x -k agente.zip <destino>`. Queda una subcarpeta `agente-sercop-main/`.
 4. Comprueba que esa subcarpeta tenga `CLAUDE.md`, `VERSION`, `panel/index.html` y `.claude/skills/`, y que su `VERSION` sea la anunciada. Si no, detente sin cambiar nada.
 
 ## 3. Reemplazar los archivos del agente
