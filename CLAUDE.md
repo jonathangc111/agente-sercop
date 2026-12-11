@@ -17,8 +17,10 @@ Todo lo del usuario está en su artifact **"Mi panel SERCOP"** (privado, en su c
 | `ajustes/reglas` | `{texto, actualizado}`: reglas del negocio en lenguaje natural. |
 | `ajustes/estado` | `{ultimaRevision, resumen, enCurso}`: lo escribe el agente al empezar (`enCurso`) y al terminar cada revisión. |
 | `ajustes/revision` | Parámetros de la revisión automática que el usuario edita en la pestaña Revisión (ver abajo). |
+| `aprendizaje/<id>` | Lecciones aprendidas de las marcas del usuario: `{texto, motivo, ejemplos, estado: "propuesta"|"aceptada"|"rechazada", creada, resuelta, origen}` (ver el skill `aprender-sercop`). Solo las aceptadas cuentan como reglas. |
+| `ajustes/aprendizaje` | `{revisado, actualizado}`: cuándo el agente revisó las marcas por última vez y cuándo cambiaron las lecciones aceptadas. |
 | `ajustes/agente` | `{version, nueva, revisado}`: versión del agente instalada y, si existe, la versión nueva disponible (ver «Versiones y actualizaciones»). |
-| `bandeja/<codigo>` | Un documento por proceso detectado (ver el skill `buscar-sercop`). El usuario lo marca en el panel como `vista`, `interesa` o `descartada`. Lleva además `detalle` (ítems, unidades, forma de pago, anexos) y, si se leyeron, `anexosLeidos` (ver el skill `detalle-sercop`), y el `veredicto` del agente: aplica, duda o no aplica, con el motivo (ver el skill `analizar-sercop`). |
+| `bandeja/<codigo>` | Un documento por proceso detectado (ver el skill `buscar-sercop`). El usuario lo marca en el panel como `vista`, `interesa` o `descartada` (con `marcadoEn` y, si lo dio, `motivoUsuario: {decision, tipo, etiqueta, texto, en}`). Lleva además `detalle` (ítems, unidades, forma de pago, anexos) y, si se leyeron, `anexosLeidos` (ver el skill `detalle-sercop`), y el `veredicto` del agente: aplica, duda o no aplica, con el motivo (ver el skill `analizar-sercop`). |
 
 Cuando el usuario pida agregar, pausar o quitar palabras, o cambiar sus reglas, hazlo en el panel (o recuérdale que puede hacerlo él mismo ahí).
 
@@ -34,7 +36,7 @@ Esta carpeta (la que contiene este `CLAUDE.md`) es **la carpeta del agente**. Su
 - Para buscar y llenar la bandeja, sigue el skill `buscar-sercop`.
 - Para ítems, cantidades y anexos de un proceso, sigue el skill `detalle-sercop`. Los anexos consumen bastante del plan: se leen cuando el usuario lo pide o, en la revisión automática, solo de los que aplican o tienen duda (si `ajustes/revision.leerAnexos` lo permite).
 - Para decidir si un proceso le conviene, sigue el skill `analizar-sercop`. Si el usuario cambia sus reglas, ofrécele volver a analizar los procesos vigentes.
-- Cuando el usuario conteste una duda (en el chat o marcando «Me interesa» / «Descartar»), y su respuesta sirva para el futuro, ofrécele agregarla a sus reglas del negocio.
+- **Aprende del usuario con el skill `aprender-sercop`:** sus marcas («Me interesa», «Descartar») y sus motivos se convierten en lecciones que **él acepta o rechaza** en su panel. Nunca cambies tu criterio sin su visto bueno. Cuando conteste una duda en el chat y su respuesta sirva para el futuro, ofrécele guardarla como lección.
 - Al terminar, invita al usuario a revisar su panel con el enlace.
 
 ## Revisión automática
@@ -53,4 +55,3 @@ Si el usuario te pide en el chat cambiar días, horario, frecuencia o modelo, o 
 - Instalar por primera vez: skill `instalar-sercop` (cuando el usuario diga «instálame» o no tenga panel).
 - Actualizar: skill `actualizar-sercop` (cuando el usuario diga «actualízate» o pregunte por la versión nueva). Nunca actualices sin que el usuario lo pida.
 - Las plantillas de palabras y reglas están en `plantillas/`. `ejemplo.json` viene en el paquete; las de cada empresa (como `inprofarmsa.json`) se comparten aparte y no se publican.
-- Todavía no existe el aprendizaje de las marcas del usuario («Me interesa», «Descartar»): llegará en una versión próxima.

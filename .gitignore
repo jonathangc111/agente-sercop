@@ -8,3 +8,5 @@ plantillas/*.json
 # Ajustes locales de Claude
 .claude/settings.local.json
 .claude/launch.json
+# Notas locales del usuario (no son parte del agente)
+INSTALADOR.txt

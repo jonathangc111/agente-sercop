@@ -1,5 +1,11 @@
 # Novedades del agente SERCOP
 
+## 1.1.0
+Tu agente aprende de tus marcas.
+- Al descartar un proceso, o al marcar «Me interesa» uno que tu agente creía que no te aplicaba, el panel te pregunta el motivo con un clic (opcional).
+- Con tus marcas y motivos, tu agente te propone lecciones («El alcohol isopropílico también nos interesa…»). Las aceptas, editas o rechazas en **Reglas del negocio**; solo usa las que aceptas.
+- En **Reglas del negocio** ves cuánto coincide tu agente con tu criterio.
+
 ## 1.0.0
 Primera versión para compartir.
 - Busca tus palabras en las Necesidades de Contratación (ínfimas cuantías) del SERCOP y las deja en tu panel privado «Mi panel SERCOP».

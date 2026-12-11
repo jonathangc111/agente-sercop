@@ -143,10 +143,20 @@ input[type=search]{flex:1 1 220px}
 .sw[aria-checked=true]{background:var(--ok)}.sw[aria-checked=true]::after{left:25px}
 .x{width:44px;height:44px;border:0;background:none;color:var(--soft);font-size:22px;cursor:pointer;border-radius:10px;flex:none}
 .warn{font-size:14px;color:var(--accink);min-height:1.4em}
-textarea{width:100%;min-height:60vh;line-height:1.6;resize:vertical}
+textarea{width:100%;min-height:45vh;line-height:1.6;resize:vertical}
 .saved{font-size:14px;color:var(--soft);min-height:1.4em;margin-top:6px}
 .toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 12px 10px 18px;border-radius:14px;display:flex;gap:12px;align-items:center;max-width:calc(100% - 32px);box-shadow:0 6px 24px #0004}
 .toast[hidden]{display:none}
+.ask{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);width:min(620px,calc(100% - 32px));background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:16px;padding:14px 16px;box-shadow:0 8px 30px #0005;z-index:20;display:grid;gap:10px}
+.ask[hidden],.ask [hidden]{display:none}.ask .t{font-weight:600}.ask .s{font-size:14px;color:var(--soft);margin-top:-6px}
+.ask .opts{display:flex;flex-wrap:wrap;gap:8px}.ask .opts .chip{min-height:40px;font-size:14px;padding:0 13px}
+.ask .row{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}.ask input{flex:1 1 220px;min-height:40px;border:1px solid var(--line);border-radius:10px;padding:0 10px;font:15px Inter,sans-serif;background:var(--bg);color:var(--ink)}
+.learn{max-width:900px;margin-top:28px;display:grid;gap:12px}.learn h3{font-size:22px}
+.lesson{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;display:grid;gap:6px}
+.lesson.prop{border-left:4px solid var(--acc)}.lesson .lt{font-weight:600}.lesson .lm{font-size:14px;color:var(--soft)}
+.lesson .row{display:flex;gap:8px;flex-wrap:wrap}.lesson textarea{min-height:5em}
+.lesson .btn{min-height:40px;font-size:14px}.score{font-size:15px}
+.nbadge{display:inline-block;min-width:22px;padding:0 6px;margin-left:6px;border-radius:11px;background:var(--acc);color:#1d0d00;font:700 13px/22px Inter,sans-serif;text-align:center}
 .toast button{min-height:40px;background:none;border:1px solid currentColor;color:inherit;border-radius:10px;padding:0 12px;font:600 14px Inter,sans-serif;cursor:pointer}
 .status{padding:10px 14px;border-radius:12px;background:var(--tint);margin-bottom:16px}
 .status[hidden]{display:none}
@@ -207,6 +217,12 @@ textarea{width:100%;min-height:60vh;line-height:1.6;resize:vertical}
     <p class="note">Escribe, como se lo explicarías a un colega, qué te conviene y qué no: qué vendes, cantidades mínimas, a dónde puedes entregar, requisitos que no cumples. Tu agente usará este texto para decirte si un proceso te aplica. Se guarda solo.</p>
     <textarea id="rules" aria-label="Reglas del negocio" placeholder="Quiénes somos: …&#10;&#10;Qué vendemos: …&#10;&#10;Nos interesa: …&#10;&#10;No nos interesa / nos descalifica: …&#10;&#10;Capacidad y límites (cantidades, plazos): …&#10;&#10;Cobertura (provincias a las que entregamos): …&#10;&#10;Condiciones comerciales (formas de pago aceptables): …&#10;&#10;Señales de alerta: …"></textarea>
     <div class="saved" id="saved" aria-live="polite"></div>
+    <div class="learn" id="learn">
+      <h3>Lo que tu agente aprendió de tus marcas</h3>
+      <p class="note">Cuando marcas «Me interesa» o «Descartar», tu agente compara tu decisión con su veredicto. Si ve un patrón, te propone una lección. Solo usa las que tú aceptas, junto con tus reglas.</p>
+      <p class="score" id="score"></p>
+      <div id="lessons"></div>
+    </div>
   </section>
 
   <section id="revision" hidden>
@@ -239,6 +255,8 @@ textarea{width:100%;min-height:60vh;line-height:1.6;resize:vertical}
   </section>
 </div></main>
 
+<div class="ask" id="ask" role="dialog" aria-labelledby="askT" hidden><div class="t" id="askT"></div><div class="s" id="askS"></div><div class="opts" id="askOpts"></div>
+  <div class="row"><input id="askTxt" type="text" placeholder="Cuéntale en pocas palabras (opcional)" hidden><button class="btn" id="askUndo" type="button">Deshacer</button><button class="btn" id="askSend" type="button" hidden>Guardar</button><button class="btn" id="askClose" type="button">Cerrar</button></div></div>
 <div class="toast" id="toast" role="status" hidden><span id="toastMsg"></span><button id="toastUndo" type="button">Deshacer</button></div>
 
 <script>
@@ -275,6 +293,27 @@ const nextRun=r=>{const hs=horasDe(r);if(!r.activa||!hs.length||!r.dias.length)r
   for(let i=0;i<8;i++){const d=new Date(now);d.setDate(d.getDate()+i);if(!r.dias.includes(d.getDay()))continue;for(const m of hs){const t=new Date(d);t.setHours(0,m,0,0);if(t>now)return t}}return null};
 (()=>{$('rDias').innerHTML=[1,2,3,4,5,6,0].map(d=>'<button type="button" class="chip" data-d="'+d+'" aria-pressed="false" aria-label="'+DIAS[d]+'">'+DCORTO[d]+'</button>').join('');
   const opts=Array.from({length:24},(_,h)=>'<option value="'+h+'">'+hh(h)+'</option>').join('');$('rDesde').innerHTML=opts;$('rHasta').innerHTML=opts})();
+let lessons=[];const editing=new Set();
+const renderLearn=()=>{const box=$('lessons');if(!box)return;
+  const marc=items.filter(d=>(d.estado==='interesa'||d.estado==='descartada')&&['aplica','no_aplica'].includes(dec(d.veredicto)));
+  const ok=marc.filter(d=>(d.estado==='interesa')===(dec(d.veredicto)==='aplica')).length;
+  $('score').textContent=marc.length===1?'Marcaste 1 proceso que tenía veredicto: tu agente '+(ok?'coincidió':'no coincidió')+' contigo.':marc.length?'De los '+marc.length+' procesos que marcaste y tenían veredicto, tu agente coincidió contigo en '+ok+'.':'Todavía no has marcado procesos con veredicto: cuando lo hagas, verás aquí cuánto coincide tu agente contigo.';
+  const prop=lessons.filter(l=>l.estado==='propuesta'),acc=lessons.filter(l=>l.estado==='aceptada');
+  const nb=$('nReglas');nb.innerHTML='Reglas del negocio'+(prop.length?'<span class="nbadge" aria-label="'+prop.length+(prop.length===1?' lección':' lecciones')+' por revisar">'+prop.length+'</span>':'');
+  const ej=l=>(l.ejemplos||[]).length?'<div class="lm">Por: '+esc((l.ejemplos||[]).slice(0,3).map(x=>x.objeto||x.codigo).join(' · '))+'</div>':'';
+  const card=(l,p)=>'<div class="lesson'+(p?' prop':'')+'" data-l="'+esc(l.id)+'">'+(editing.has(l.id)?'<textarea aria-label="Editar lección">'+esc(l.texto)+'</textarea>':'<div class="lt">'+esc(l.texto)+'</div>')
+    +(l.motivo?'<div class="lm">'+esc(l.motivo)+'</div>':'')+ej(l)
+    +'<div class="row">'+(p?(editing.has(l.id)?'<button class="btn pri" data-la="ok">Aceptar así</button>':'<button class="btn pri" data-la="ok">Aceptar</button><button class="btn" data-la="edit">Editar</button>')+'<button class="btn" data-la="no">Rechazar</button>':'<button class="btn" data-la="no">Quitar</button>')+'</div></div>';
+  box.innerHTML=(prop.length?'<h4>Para que revises ('+prop.length+')</h4>'+prop.map(l=>card(l,true)).join(''):'<p class="note">No hay lecciones nuevas por revisar.</p>')
+    +(acc.length?'<h4>Lecciones que tu agente ya usa ('+acc.length+')</h4>'+acc.map(l=>card(l,false)).join(''):'')};
+const touchLearn=()=>{const a={actualizado:new Date().toISOString()};return db.doc('ajustes/aprendizaje').update(a).catch(()=>db.doc('ajustes/aprendizaje').set(a))};
+$('lessons').addEventListener('click',e=>{const b=e.target.closest('[data-la]');if(!b||!db)return;const el=b.closest('[data-l]'),id=el.dataset.l,l=lessons.find(x=>x.id===id);if(!l)return;
+  if(b.dataset.la==='edit'){editing.add(id);renderLearn();el.parentNode.querySelector('[data-l="'+CSS.escape(id)+'"] textarea')?.focus();return}
+  const ta=el.querySelector('textarea'),now=new Date().toISOString();
+  if(b.dataset.la==='ok'){const texto=ta?ta.value.trim():l.texto;if(!texto)return;editing.delete(id);
+    db.doc('aprendizaje/'+id).update({estado:'aceptada',texto,resuelta:now}).then(touchLearn).then(()=>toast('Lección aceptada: tu agente la usará desde la próxima revisión.')).catch(fail)}
+  if(b.dataset.la==='no'){const was=l.estado;editing.delete(id);
+    db.doc('aprendizaje/'+id).update({estado:'rechazada',resuelta:now}).then(()=>was==='aceptada'?touchLearn():null).then(()=>toast(was==='aceptada'?'Lección quitada.':'Lección rechazada: tu agente no la volverá a proponer.',()=>db.doc('aprendizaje/'+id).update({estado:was}).then(()=>was==='aceptada'?touchLearn():null).catch(fail))).catch(fail)}});
 const renderRev=()=>{renderNext();const b=$('revBox');if(!b)return;
   if(!rev){$('revSet').hidden=true;b.innerHTML='<p class="note">Todavía no tienes revisión automática. Pídele a tu agente: «activa la revisión automática».</p>';return}
   const r=normRev(rev),hs=horasDe(r),nx=nextRun(r);$('revSet').hidden=false;$('revSet').classList.toggle('off',!r.activa);
@@ -377,7 +416,7 @@ const row=d=>{const urg=d._lim&&d._lim-new Date()<864e5&&isOpen(d),v=d.veredicto
   +'<td class="ac">'+link+(d.detalle||d.anexosLeidos||d.veredicto?'<button class="sb" data-act="det" data-id="'+id+'" aria-expanded="'+openRows.has(d.codigo)+'">'+(openRows.has(d.codigo)?'Ocultar':'Ver detalle')+'</button>':'')+'<button class="sb'+(d.estado==='interesa'?' on':'')+'" data-act="int" data-id="'+id+'" aria-pressed="'+(d.estado==='interesa')+'">Me interesa</button>'
   +(d.estado==='descartada'?'<button class="sb" data-act="restore" data-id="'+id+'">Recuperar</button>':'<button class="sb" data-act="desc" data-id="'+id+'">Descartar</button>')+'</td>'+td(d.codigo)+'</tr>'+(openRows.has(d.codigo)?'<tr class="sub"><td colspan="'+COLS.length+'"><div class="det">'+verdict(v)+'</div>'+detHTML(d)+'</td></tr>':'')};
 const table=g=>'<div class="scroll tbl"><table class="lv" style="width:max(100%,'+TW+'px)"><colgroup>'+COLS.map(c=>'<col style="width:'+c[1]+'px">').join('')+'</colgroup><thead><tr>'+COLS.map(c=>'<th>'+c[0]+'</th>').join('')+'</tr></thead><tbody>'+g.map(row).join('')+'</tbody></table></div>';
-const renderList=()=>{renderNext();
+const renderList=()=>{renderNext();renderLearn();
   const open=items.filter(isOpen),now=new Date();
   const c={pend:open.filter(d=>d.estado==='nueva'||d.estado==='vista').length,int:items.filter(d=>d.estado==='interesa').length,desc:items.filter(d=>d.estado==='descartada').length,all:items.length};
   $('cPend').textContent=c.pend;$('cApl').textContent=items.filter(isApl).length;$('cInt').textContent=c.int;$('cDesc').textContent=c.desc;$('cAll').textContent=c.all;
@@ -393,13 +432,34 @@ const renderList=()=>{renderNext();
   $('list').innerHTML=groups.map(([k,t,f])=>{const g=vis.filter(f);if(k==='venc')g.reverse();return g.length?'<details class="grp '+k+'" data-g="'+k+'"'+(folded.has(k)?'':' open')+'><summary><h2>'+t+' <small>'+g.length+'</small></h2></summary>'+(view==='list'?table(g):'<div class="cards">'+g.map(card).join('')+'</div>')+'</details>':''}).join('');
   syncFold();
 };
-const setEstado=(id,estado,msg)=>{const d=items.find(x=>x.codigo===id);if(!d||!db)return;const prev=d.estado;if(prev===estado)return;
-  db.doc('bandeja/'+id).update({estado}).then(()=>{if(msg)toast(msg,()=>db.doc('bandeja/'+id).update({estado:prev}).catch(fail))}).catch(fail)};
+const MOT={desc:[['no_vendo','No lo fabrico ni lo vendo'],['cantidad','Muy poca cantidad'],['monto','Monto muy bajo'],['zona','Fuera de mi zona de entrega'],['requisitos','Piden requisitos que no cumplo'],['plazo','Plazo muy corto'],['otro','Otro motivo']],
+  int:[['si_vendo','Sí lo fabrico o lo vendo'],['cantidad','La cantidad sí me sirve'],['monto','El monto sí me sirve'],['zona','Sí entrego en esa zona'],['otro','Otro motivo']]};
+let askId=null,askT=0;
+const askHide=()=>{$('ask').hidden=true;askId=null;clearTimeout(askT)};
+const askArm=()=>{clearTimeout(askT);askT=setTimeout(askHide,20000)};
+const askShow=(d,kind,prev)=>{askId=d.codigo;$('ask').dataset.kind=kind;$('ask').dataset.prev=prev||'';const v=dec(d.veredicto);
+  $('askT').textContent=kind==='desc'?'Descartado. ¿Por qué no te sirve?':(v==='duda'?'Marcado. ¿Por qué te interesa?':'Marcado. Tu agente creía que no te aplica: ¿qué vio mal?');
+  $('askS').textContent='Opcional: ayuda a tu agente a aprender tu criterio.'+(kind==='int'&&pendAnx(d)?' Leerá sus anexos en la próxima revisión.':'');
+  $('askOpts').innerHTML=MOT[kind].map(([k,t])=>'<button type="button" class="chip" data-m="'+k+'" aria-pressed="false">'+t+'</button>').join('');
+  $('askTxt').hidden=true;$('askTxt').value='';$('askSend').hidden=true;$('ask').hidden=false;$('toast').hidden=true;askArm()};
+const saveMot=(tipo,texto)=>{const id=askId,kind=$('ask').dataset.kind;if(!id||!db)return;
+  const etiqueta=(MOT[kind].find(x=>x[0]===tipo)||[,''])[1];
+  db.doc('bandeja/'+id).update({motivoUsuario:{decision:kind==='desc'?'descartada':'interesa',tipo,etiqueta,texto:texto||'',en:new Date().toISOString()}}).then(()=>{askHide();toast('Gracias: tu agente lo tendrá en cuenta.')}).catch(fail)};
+$('askOpts').addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(!b)return;askArm();
+  if(b.dataset.m==='otro'){$('askOpts').querySelectorAll('.chip').forEach(x=>x.setAttribute('aria-pressed',x===b));$('askTxt').hidden=false;$('askSend').hidden=false;$('askTxt').focus();clearTimeout(askT);return}
+  saveMot(b.dataset.m,'')});
+$('askTxt').addEventListener('keydown',e=>{if(e.key==='Enter'&&$('askTxt').value.trim())saveMot('otro',$('askTxt').value.trim())});
+$('askSend').addEventListener('click',()=>{const t=$('askTxt').value.trim();if(t)saveMot('otro',t)});
+$('askClose').addEventListener('click',askHide);
+$('askUndo').addEventListener('click',()=>{const id=askId,prev=$('ask').dataset.prev;askHide();if(id&&db)db.doc('bandeja/'+id).update({estado:prev||'vista',motivoUsuario:null}).catch(fail)});
+const setEstado=(id,estado,msg,ask)=>{const d=items.find(x=>x.codigo===id);if(!d||!db)return;const prev=d.estado;if(prev===estado)return;
+  const ch={estado};if(estado==='interesa'||estado==='descartada'){ch.marcadoEn=new Date().toISOString()}
+  db.doc('bandeja/'+id).update(ch).then(()=>{if(ask)askShow(d,ask,prev);else if(msg)toast(msg,()=>db.doc('bandeja/'+id).update({estado:prev}).catch(fail))}).catch(fail)};
 $('list').addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b)return;const id=b.dataset.id,d=items.find(x=>x.codigo===id);if(!d)return;
   if(b.dataset.act==='det'){openRows.has(id)?openRows.delete(id):openRows.add(id);renderList();return}
   if(b.dataset.act==='open'){if(d.estado==='nueva')setEstado(id,'vista');return}
-  if(b.dataset.act==='int')setEstado(id,d.estado==='interesa'?'vista':'interesa',d.estado!=='interesa'&&pendAnx(d)?'Marcado. Tu agente leerá sus anexos en la próxima revisión.':'');
-  if(b.dataset.act==='desc')setEstado(id,'descartada','Proceso descartado');
+  if(b.dataset.act==='int'){const on=d.estado!=='interesa',v=dec(d.veredicto);setEstado(id,on?'interesa':'vista',on&&pendAnx(d)?'Marcado. Tu agente leerá sus anexos en la próxima revisión.':'',on&&(v==='no_aplica'||v==='duda')?'int':null)}
+  if(b.dataset.act==='desc')setEstado(id,'descartada','Proceso descartado','desc');
   if(b.dataset.act==='restore')setEstado(id,'vista','Proceso recuperado');});
 document.querySelectorAll('.chip[data-f]').forEach(b=>b.addEventListener('click',()=>{filter=b.dataset.f;document.querySelectorAll('.chip[data-f]').forEach(x=>x.setAttribute('aria-pressed',x===b));renderList()}));
 $('q').addEventListener('input',e=>{query=strip(e.target.value.trim().toLowerCase());renderList()});
@@ -443,6 +503,7 @@ const start=async()=>{
   db.collection('palabras').orderBy('orden').onSnapshot(s=>{words=s.docs.map(x=>({id:x.id,...x.data()}));wReady=true;renderWords();ok(s)},err);
   db.doc('ajustes/reglas').onSnapshot(s=>{if(!rulesDirty&&document.activeElement!==$('rules'))$('rules').value=s.exists?(s.data().texto||''):'';rulesLoaded=true;ok(s)},err);
   db.doc('ajustes/revision').onSnapshot(s=>{rev=s.exists?s.data():null;renderRev()},()=>{});
+  db.collection('aprendizaje').onSnapshot(s=>{lessons=s.docs.map(x=>({id:x.id,...x.data()}));renderLearn()},()=>{});
   db.doc('ajustes/agente').onSnapshot(s=>{const a=s.exists?s.data():{},u=$('updMsg');$('verTxt').textContent=a.version?'Versión del agente: '+a.version+'.':'';
     u.hidden=!a.nueva;if(a.nueva)u.textContent='✨ Hay una versión nueva de tu agente ('+a.nueva+'). Para instalarla, abre la carpeta del agente en Claude (pestaña Code) y escribe «actualízate». Tus datos no se tocan.'},()=>{});
   db.doc('ajustes/estado').onSnapshot(s=>{const d=s.exists?s.data():null;est=d;renderRev();if(d&&d.ultimaRevision){const t=new Date(d.ultimaRevision);$('last').textContent='Última revisión de tu agente: '+t.toLocaleString('es-EC',{weekday:'long',day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'})+(d.resumen?' · '+d.resumen:'')}},()=>{});
