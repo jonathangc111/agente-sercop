@@ -1,0 +1,89 @@
+---
+name: buscar-sercop
+description: Busca en el portal del SERCOP (Ecuador) las Necesidades de Contratación (ínfimas cuantías) vigentes que coinciden con las palabras del usuario o con una palabra que pida, y deja lo nuevo en la bandeja de su panel. Usar cuando el usuario pida buscar, revisar o ver qué hay nuevo en el SERCOP, compras públicas o ínfimas cuantías.
+---
+
+# Buscar necesidades de contratación y llenar la bandeja
+
+## 1. Qué palabras buscar
+
+- Si el usuario da una palabra o producto, busca esa (búsqueda puntual).
+- Si no, lee las palabras del panel con `db_list` (colección `palabras`) y busca las que tengan `activa: true` (revisión completa).
+- **Quita siempre las tildes antes de enviar** (`jabón` → `jabon`). Verificado el 2026-12-11: el portal devuelve 0 resultados para cualquier texto con tilde; sin tilde sí encuentra también los textos acentuados. Si al quitar tildes dos palabras quedan iguales, búscala una sola vez (y anota ambas como coincidencia).
+- Respeta los espacios del final (`gel  `). El portal exige **mínimo 5 caracteres**; si la palabra es más corta, avisa al usuario y sugiérele completarla con espacios.
+
+## 2. Consultar el portal
+
+Una consulta por palabra, **una tras otra** (nunca en paralelo), con ~1,5 s de pausa entre ellas. No requiere cookie ni sesión. En Windows usa `curl.exe` (en PowerShell `curl` a secas es otro comando); en Mac o Linux, `curl`:
+
+```
+curl.exe -s -m 60 -A "Mozilla/5.0" "https://www.compraspublicas.gob.ec/ProcesoContratacion/compras/NCO/NCORetornaRegistros.cpe?lot=1" --data-urlencode "sSearch=PALABRA" --data-urlencode "sSearch_5=En Curso" -d "iDisplayStart=0&iDisplayLength=100&iSortCol_0=2&sSortDir_0=desc&iSortingCols=1" -o "datos/busqueda-PALABRA.json"
+```
+
+- Reemplaza `PALABRA` en ambos sitios (en el nombre del archivo, sin espacios).
+- Crea la carpeta `datos/` si no existe (es caché temporal).
+- Si `iTotalDisplayRecords` es mayor que las filas recibidas, pide la siguiente página con `iDisplayStart=100`, etc.
+
+## 3. Leer la respuesta
+
+JSON con `iTotalDisplayRecords` y un arreglo `data`. Los textos vienen con tildes escapadas (`Ó` = Ó, `Ñ` = Ñ): guárdalos y muéstralos decodificados. Campos por registro:
+
+| Campo del portal | Significado |
+|---|---|
+| `codigo_contratacion` | Código de necesidad (ej. `NIC-1760004650001-2026-01463`) |
+| `objeto_contratacion` | Qué se compra |
+| `razon_social` | Entidad que compra |
+| `provincia`, `canton` | Ubicación (`provincia` ya viene como "PROVINCIA - CANTÓN") |
+| `fecha_publicacion` | Publicado (`AAAA-MM-DD HH:MM:SS`, hora de Ecuador) |
+| `fecha_limite_propuesta` | Hasta cuándo se recibe la proforma |
+| `funcionario_encargado`, `email_encargado`, `telefono_encargado` | Contacto en la entidad |
+| `url` | HTML `<a href=../NCO/NCORegistroDetalle.cpe?&id=...&op=0>`. El enlace completo es `https://www.compraspublicas.gob.ec/ProcesoContratacion/compras/NCO/NCORegistroDetalle.cpe?&id=...&op=0` |
+
+El portal busca la palabra también dentro de los ítems del proceso, así que el objeto puede no contenerla (ej. "Adquisición de medicamentos" al buscar `solucion`). Es normal; no lo descartes por eso.
+
+## 4. Filtrar
+
+1. Descarta los que tengan `fecha_limite_propuesta` ya vencida (hay registros "En Curso" de años anteriores).
+2. Une duplicados por `codigo_contratacion`, anotando todas las palabras con las que coincidió.
+
+## 5. Guardar en la bandeja del panel
+
+(En una búsqueda puntual de una palabra que no está en el panel, pregunta antes si quiere guardar los resultados en su bandeja.)
+
+1. Lee la bandeja actual con `db_list` (colección `bandeja`, `limit` 1000; sigue `nextCursor` si hay más) para saber qué códigos ya existen y su `version`.
+2. **Proceso nuevo** (el código no existe): `set` en `bandeja/<codigo>` con
+   ```
+   {codigo, objeto, entidad, provincia, canton, publicado, limite, palabras: [...], enlace,
+    contacto: {nombre, email, telefono}, estado: "nueva", detectado: <ahora ISO>}
+   ```
+   (`publicado` y `limite` tal cual los da el portal; `palabras` con el texto de la palabra del panel).
+3. **Proceso que ya existe:** si coincidió con alguna palabra nueva, `update` solo el campo `palabras` (unión) con su `ifVersion`. **Nunca toques `estado`**: lo decide el usuario.
+4. Escribe en lotes de hasta 50 operaciones, un `db_write` a la vez y ~2 s entre lotes.
+5. **Detalle de los nuevos:** para cada proceso nuevo, sigue el skill `detalle-sercop` (solo la parte 1, el detalle; no leas anexos aquí). Luego analízalos con el skill `analizar-sercop` (pasos 1 a 3).
+6. En una revisión completa, termina con `merge` en `ajustes/estado`: `{ultimaRevision: <ahora ISO>, resumen: "N nuevas · M palabras revisadas"}` (usa `ifVersion` si el documento ya existe).
+
+## 6. Contarle al usuario
+
+Breve, en lenguaje de negocio:
+- Cuántos procesos **nuevos** entraron a su bandeja y cuántos vencen en menos de 24 horas (⚠).
+- Cuántos le aplican, cuántos tienen duda y cuántos no.
+- Los que le aplican, por urgencia, en una tabla corta: fecha límite, objeto resumido, entidad, lo suyo y unidades.
+- Las preguntas de los que tienen duda.
+- El enlace a su panel para revisarlos, marcarlos como "Me interesa" o descartarlos.
+
+## 7. Revisión automática (tarea programada)
+
+Cuando corres como revisión automática (lanzada por la tarea programada «Revisión SERCOP»), nadie te está mirando:
+
+- **Al empezar**, haz `merge` en `ajustes/estado` con `{enCurso: <ahora ISO>}`: el panel muestra «Revisando…».
+- Haz una **revisión completa**: todas las palabras activas, el detalle de los procesos nuevos y su veredicto (`analizar-sercop`).
+- **Anexos:** toma los procesos vigentes que tengan anexos y todavía no tengan `anexosLeidos`, en este orden, **como máximo 5 en total**:
+  1. los que el usuario marcó `estado: "interesa"` (es un pedido explícito suyo: van siempre, aunque `leerAnexos` esté apagado o el veredicto sea `no_aplica`);
+  2. si `ajustes/revision.leerAnexos` no es `false`, los de veredicto `aplica` o `duda`.
+
+  Dentro de cada grupo, del que vence antes al que vence después. Para cada uno, sigue la parte 2 de `detalle-sercop` y luego **rehaz su veredicto** con `analizar-sercop`, ahora con lo que dicen los anexos. Los que no alcancen quedan para la siguiente revisión.
+- No hagas preguntas ni esperes respuestas. Ante una duda, el veredicto es `duda` con su `pregunta`: el usuario la verá en el panel.
+- Las rutas son absolutas: la caché está en la subcarpeta `datos` de la carpeta del agente (la que contiene `CLAUDE.md`; la tarea te dice cuál es).
+- **Versión nueva (una vez al día como máximo):** si `ajustes/agente.revisado` no es de hoy, descarga `https://raw.githubusercontent.com/jonathangc111/agente-sercop/main/VERSION` (con `curl`, `-s -m 30`). Si responde un número de versión mayor que el del archivo `VERSION` local, haz `merge` en `ajustes/agente` con `{version: <local>, nueva: <remota>, revisado: <ahora ISO>}`; si no, con `{version: <local>, nueva: {"__delete__": true}, revisado: <ahora ISO>}`. Si la descarga falla, no hagas nada: no es un error de la revisión. **Nunca instales la versión nueva tú mismo**: solo se avisa.
+- Al terminar, haz `merge` en `ajustes/estado` con `{ultimaRevision, resumen, enCurso: {"__delete__": true}}`, donde `resumen` es por ejemplo «3 nuevas · 1 te aplica · 1 duda · 2 anexos leídos». Si algo falló (el portal no respondió, no se pudo escribir), anótalo en `resumen` igual, empezando por «⚠».
+- Termina con un resumen corto. Si entró al menos un proceso nuevo que le aplica o con duda, empieza el resumen con una línea `AVISO: …` lista para notificar, por ejemplo «AVISO: SERCOP: 1 te aplica (Hospital X, 40 gal alcohol, vence mañana 10:00)». Si no hay nada para él, no pongas esa línea.

@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mi panel SERCOP</title>
+<meta name="claude:search" content="Panel personal para seguir necesidades de contratación pública (ínfimas cuantías) del SERCOP de Ecuador. Muestra una bandeja de procesos agrupados en secciones plegables por cercanía de la fecha límite, que se ve como tarjetas o como una tabla de filas y columnas, con los ítems solicitados, unidades y anexos de cada proceso, un veredicto del agente (te aplica, duda o no te aplica) según las reglas del negocio, con acciones para marcar interés o descartar, y permite editar las palabras de búsqueda y las reglas del negocio. Funciona como una bandeja de entrada de oportunidades de compras públicas.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700&family=Inter:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0b1726);--ink:light-dark(#10223a,#e8eef6);--soft:light-dark(#4a5b72,#9fb0c6);
+--sky:light-dark(#4fb3e8,#123a5a);--skyink:light-dark(#0b1d33,#e8eef6);--line:light-dark(#dbe4ee,#20344d);
+--card:light-dark(#ffffff,#10223a);--tint:light-dark(#eef7fd,#0f2a44);--acc:#ff7a1a;--accink:light-dark(#b94e00,#ffa45c);
+--ok:light-dark(#0b6bb0,#7cc8f2);--no:light-dark(#6b7280,#8b95a5)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Outfit,Inter,sans-serif;font-weight:700;line-height:1.1;margin:0}
+.band{padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+header{background:var(--sky);color:var(--skyink);padding-block:clamp(22px,3.5vw,44px) 0}
+header h1{font-size:clamp(32px,5vw,48px)}
+header p{margin:.4em 0 0;color:var(--skyink);opacity:.85}
+.lastrow{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin-top:.4em}.lastrow p{margin:0}
+.nextrun.upd{display:block;width:fit-content;background:#fff3c4;color:#5a4300}
+.nextrun{display:inline-block;margin-top:10px!important;padding:6px 12px;border-radius:10px;background:rgba(255,255,255,.55);font-size:15px;opacity:1!important}
+.figs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:22px}
+.fig b{display:block;font:700 clamp(30px,4.6vw,46px)/1 Outfit,sans-serif}
+.fig span{font-size:14px}
+.fig.hot b{color:var(--acc)}
+:root:not([data-theme=dark]) .fig.hot b{color:#c24f00}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .fig.hot b{color:var(--acc)}}
+nav{display:flex;gap:4px;margin-top:22px;overflow-x:auto}
+nav a{flex:none;padding:12px 18px;border-radius:12px 12px 0 0;color:var(--skyink);text-decoration:none;font-weight:600}
+nav a[aria-current=page]{background:var(--bg);color:var(--ink)}
+nav a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,.card a:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+main{padding-block:24px 64px}
+section[hidden]{display:none}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:18px}
+.chip{min-height:44px;padding:0 16px;border-radius:22px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:500 15px Inter,sans-serif;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chip i{font-style:normal;opacity:.7;margin-left:6px}
+input[type=search],input[type=text],textarea{font:16px Inter,sans-serif;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px;min-height:44px}
+input[type=search]{flex:1 1 220px}
+.grp{margin-top:22px}
+.grp>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:12px;min-height:44px;border-radius:10px}
+.grp>summary::-webkit-details-marker{display:none}
+.grp>summary::before{content:"";flex:none;width:9px;height:9px;margin:0 4px 0 6px;border-right:2.5px solid currentColor;border-bottom:2.5px solid currentColor;transform:rotate(-45deg);transition:transform .15s}
+.grp[open]>summary::before{transform:rotate(45deg)}
+.grp>summary:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.grp h2{font-size:22px;display:flex;gap:10px;align-items:baseline}
+.grp h2 small{font:500 14px Inter,sans-serif;color:var(--soft)}
+.grp.hoy>summary{color:var(--accink)}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:22px;padding:3px;background:var(--card)}
+.seg button{min-height:38px;padding:0 14px;border:0;border-radius:18px;background:none;color:var(--ink);font:500 15px Inter,sans-serif;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--tint);font-weight:600}
+.link{min-height:44px;border:0;background:none;color:var(--soft);font:500 15px Inter,sans-serif;cursor:pointer;text-decoration:underline;text-underline-offset:3px;padding:0 6px}
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:12px;margin-top:10px;background:var(--card);container-type:inline-size}
+.lv{border-collapse:collapse;table-layout:fixed;font-size:14px}
+.lv th{position:sticky;top:0;background:var(--tint);text-align:left;font-weight:600;padding:8px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
+.lv td{padding:0 10px;height:42px;border-bottom:1px solid var(--line);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;vertical-align:middle}
+.lv tr:last-child td{border-bottom:0}
+.lv tbody tr:hover td{background:var(--tint)}
+.lv tr.nueva td{font-weight:700}
+.lv tr.vista td{color:var(--soft)}
+.lv tr.interesa td{color:var(--ok);font-weight:600}
+.lv tr.descartada td{color:var(--no);text-decoration:line-through}
+.lv tr.descartada td.ac{text-decoration:none}
+.lv td.urg{color:var(--accink);font-weight:700}
+.lv td.ac{overflow:visible}
+.lv .sb{min-height:32px;padding:0 10px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:600 13px Inter,sans-serif;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;margin-right:4px}
+/* detalle */
+.uni{font-size:14px;font-weight:600}
+.uni.glob{color:var(--accink)}
+.det{font-size:14px;display:grid;gap:10px;padding:6px 0}
+.det h4{margin:6px 0 2px;font:600 14px Inter,sans-serif}
+.det table{border-collapse:collapse;width:100%}
+.det th,.det td{text-align:left;padding:4px 8px;border-bottom:1px solid var(--line);vertical-align:top;white-space:normal}
+.det th{font-weight:600;color:var(--soft)}
+.det td.n{text-align:right;white-space:nowrap}
+.det tr.hit td{background:var(--tint);font-weight:600}
+.det ul{margin:0;padding-left:1.2em}
+.det a{color:var(--ok)}
+.det .dim{color:var(--soft)}
+.lv tr.sub td{height:auto;white-space:normal;background:var(--bg);padding:4px 10px 12px;font-weight:400;color:var(--ink);text-decoration:none}
+.lv tr.sub .det{position:sticky;left:10px;max-width:min(900px,calc(100cqw - 20px))}
+.lv .sb.on{background:var(--ok);border-color:var(--ok);color:var(--bg)}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr));gap:14px;margin-top:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px;display:flex;flex-direction:column;gap:8px}
+.card.nueva{border-color:var(--ok);box-shadow:0 0 0 1px var(--ok) inset}
+.card.descartada{opacity:.6}
+.top{display:flex;justify-content:space-between;gap:10px;font-size:14px;color:var(--soft);flex-wrap:wrap}
+.when{font-weight:600;color:var(--ink)}
+.when.urg{color:var(--accink)}
+.card h3{font-size:18px;line-height:1.3;font-family:Inter,sans-serif;font-weight:600}
+.card.nueva h3::before{content:"Nueva";display:inline-block;font:600 12px Inter,sans-serif;background:var(--ok);color:var(--bg);padding:2px 8px;border-radius:10px;margin-right:8px;vertical-align:2px}
+.meta{font-size:14px;color:var(--soft)}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tag{font-size:13px;padding:2px 10px;border-radius:10px;background:var(--tint);color:var(--ink)}
+.ver{font-size:14px;font-weight:600}
+.ver.si{color:var(--ok)}.ver.no{color:var(--no)}.ver.duda{color:var(--accink)}
+.ver p{margin:.2em 0 0;font-weight:400;color:var(--ink)}
+.ver .q{display:block;margin-top:6px;padding:8px 10px;border-radius:10px;background:var(--tint);font-weight:500;color:var(--ink)}
+.card.v-aplica{border-left:5px solid var(--ok)}.card.v-duda{border-left:5px solid var(--acc)}
+.lv .vlink{all:unset;cursor:pointer;text-decoration:underline dotted;text-underline-offset:3px;min-height:32px}
+.lv td.v-aplica{color:var(--ok);font-weight:600}.lv td.v-duda{color:var(--accink);font-weight:600}.lv td.v-no_aplica{color:var(--no)}
+.ana{font-size:14px}
+.ana summary{cursor:pointer;color:var(--soft);min-height:32px}
+.ana ul{margin:.3em 0;padding-left:1.2em}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
+.btn{min-height:44px;padding:0 16px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:600 15px Inter,sans-serif;cursor:pointer;display:inline-flex;align-items:center;text-decoration:none}
+.btn.pri{background:var(--acc);border-color:var(--acc);color:#1d0d00}
+.btn.on{background:var(--ok);border-color:var(--ok);color:var(--bg)}
+.empty{border:2px dashed var(--line);border-radius:18px;padding:clamp(24px,5vw,48px);text-align:center;max-width:720px;margin:20px auto}
+.empty h2{font-size:26px;margin-bottom:8px}
+.empty p{color:var(--soft);margin:.4em 0}
+.empty q{display:inline-block;margin-top:10px;background:var(--tint);padding:8px 14px;border-radius:10px;font-weight:600;quotes:"«" "»"}
+.note{font-size:14px;color:var(--soft);max-width:70ch}
+.rev{border:1px solid var(--line);border-radius:14px;padding:16px 18px;background:var(--card);display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px 24px;max-width:900px}
+.rev div b{display:block;font:600 13px Inter,sans-serif;color:var(--soft);text-transform:uppercase;letter-spacing:.03em}
+.rev div span{font-size:17px;font-weight:600}
+.rev .off{color:var(--accink)}
+.rset{display:grid;gap:18px;max-width:900px;margin:8px 0 22px}
+.rset fieldset{border:0;padding:0;margin:0}
+.rset legend{font:600 13px Inter,sans-serif;color:var(--soft);text-transform:uppercase;letter-spacing:.03em;margin-bottom:8px}
+.rrow{display:flex;align-items:center;gap:12px}.rstate{font-weight:600}
+.days{display:flex;flex-wrap:wrap;gap:8px}.days .chip{min-width:56px;padding:0 12px}
+.hrs{display:flex;flex-wrap:wrap;gap:12px 20px}.hrs label{display:flex;align-items:center;gap:8px;font-weight:500}
+.hrs select{font:16px Inter,sans-serif;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:12px;padding:0 12px;min-height:44px}
+.rprev{margin:10px 0 0;font-size:15px}
+.rset.off fieldset{opacity:.55}
+.add{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
+.add input{flex:1 1 240px}
+.words{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:10px}
+.words li{display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:6px 8px 6px 14px}
+.words li.off{opacity:.55}
+.words code{flex:1;font:600 16px Inter,sans-serif;white-space:pre}
+.words code s{text-decoration:none;color:var(--acc)}
+.sw{width:52px;height:30px;border-radius:15px;border:0;background:var(--line);position:relative;cursor:pointer;flex:none}
+.sw::after{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;transition:left .15s}
+.sw[aria-checked=true]{background:var(--ok)}.sw[aria-checked=true]::after{left:25px}
+.x{width:44px;height:44px;border:0;background:none;color:var(--soft);font-size:22px;cursor:pointer;border-radius:10px;flex:none}
+.warn{font-size:14px;color:var(--accink);min-height:1.4em}
+textarea{width:100%;min-height:60vh;line-height:1.6;resize:vertical}
+.saved{font-size:14px;color:var(--soft);min-height:1.4em;margin-top:6px}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 12px 10px 18px;border-radius:14px;display:flex;gap:12px;align-items:center;max-width:calc(100% - 32px);box-shadow:0 6px 24px #0004}
+.toast[hidden]{display:none}
+.toast button{min-height:40px;background:none;border:1px solid currentColor;color:inherit;border-radius:10px;padding:0 12px;font:600 14px Inter,sans-serif;cursor:pointer}
+.status{padding:10px 14px;border-radius:12px;background:var(--tint);margin-bottom:16px}
+.status[hidden]{display:none}
+@media(max-width:600px){.figs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(prefers-reduced-motion:reduce){.sw::after,.grp>summary::before{transition:none}}
+</style>
+</head>
+<body>
+<header class="band"><div class="wrap">
+  <h1>Mi panel SERCOP</h1>
+  <div class="lastrow"><p id="last">Ínfimas cuantías que encuentra tu agente, ordenadas por fecha límite.</p></div>
+  <p class="nextrun" id="nextRun" hidden></p>
+  <p class="nextrun upd" id="updMsg" hidden></p>
+  <div class="figs">
+    <div class="fig"><b id="fApl">–</b><span>te aplican</span></div>
+    <div class="fig"><b id="fPend">–</b><span>por revisar</span></div>
+    <div class="fig hot"><b id="fHoy">–</b><span>vencen hoy</span></div>
+    <div class="fig"><b id="fInt">–</b><span>me interesan</span></div>
+  </div>
+  <nav aria-label="Secciones">
+    <a href="#bandeja" id="nBandeja">Bandeja</a>
+    <a href="#palabras" id="nPalabras">Mis palabras</a>
+    <a href="#reglas" id="nReglas">Reglas del negocio</a>
+    <a href="#revision" id="nRevision">Revisión</a>
+  </nav>
+</div></header>
+
+<main class="band"><div class="wrap">
+  <div class="status" id="status" hidden></div>
+
+  <section id="bandeja">
+    <div class="bar" role="group" aria-label="Filtro">
+      <button class="chip" data-f="pend" aria-pressed="true">Por revisar<i id="cPend"></i></button>
+      <button class="chip" data-f="apl" aria-pressed="false">Te aplican<i id="cApl"></i></button>
+      <button class="chip" data-f="int" aria-pressed="false">Me interesan<i id="cInt"></i></button>
+      <button class="chip" data-f="desc" aria-pressed="false">Descartadas<i id="cDesc"></i></button>
+      <button class="chip" data-f="all" aria-pressed="false">Todas<i id="cAll"></i></button>
+      <input type="search" id="q" placeholder="Buscar por objeto, entidad, provincia o código" aria-label="Buscar en la bandeja">
+      <div class="seg" role="group" aria-label="Vista"><button type="button" data-v="cards" aria-pressed="true">Tarjetas</button><button type="button" data-v="list" aria-pressed="false">Lista</button></div>
+      <button type="button" class="link" id="foldAll">Contraer todo</button>
+    </div>
+    <div id="list"></div>
+  </section>
+
+  <section id="palabras" hidden>
+    <h2>Mis palabras</h2>
+    <p class="note">Tu agente busca cada palabra activa en el portal. Mínimo 5 caracteres: para palabras cortas agrega espacios al final (se ven como <code>·</code>), por ejemplo <code>gel··</code>, que además evita traer «gelatina». El portal no reconoce tildes: el agente las quita al buscar.</p>
+    <form class="add" id="addForm">
+      <input type="text" id="newWord" placeholder="Nueva palabra, p. ej. mascarilla" aria-label="Nueva palabra" autocomplete="off">
+      <button class="btn pri" type="submit">Agregar</button>
+    </form>
+    <div class="warn" id="wordWarn" aria-live="polite"></div>
+    <ul class="words" id="words"></ul>
+  </section>
+
+  <section id="reglas" hidden>
+    <h2>Reglas del negocio</h2>
+    <p class="note">Escribe, como se lo explicarías a un colega, qué te conviene y qué no: qué vendes, cantidades mínimas, a dónde puedes entregar, requisitos que no cumples. Tu agente usará este texto para decirte si un proceso te aplica. Se guarda solo.</p>
+    <textarea id="rules" aria-label="Reglas del negocio" placeholder="Quiénes somos: …&#10;&#10;Qué vendemos: …&#10;&#10;Nos interesa: …&#10;&#10;No nos interesa / nos descalifica: …&#10;&#10;Capacidad y límites (cantidades, plazos): …&#10;&#10;Cobertura (provincias a las que entregamos): …&#10;&#10;Condiciones comerciales (formas de pago aceptables): …&#10;&#10;Señales de alerta: …"></textarea>
+    <div class="saved" id="saved" aria-live="polite"></div>
+  </section>
+
+  <section id="revision" hidden>
+    <h2>Revisión automática</h2>
+    <p class="note">Tu agente revisa el portal solo, busca tus palabras, analiza lo nuevo contra tus reglas y te avisa cuando algo te aplica o tiene una duda. Ajústala aquí: los cambios se guardan solos y valen en menos de 15 minutos.</p>
+    <div class="rset" id="revSet" hidden>
+      <div class="rrow"><button class="sw" role="switch" id="rAct" aria-checked="true" aria-labelledby="rActL"></button><span id="rActL" class="rstate">Activa</span></div>
+      <fieldset><legend>Días</legend><div class="days" id="rDias"></div></fieldset>
+      <fieldset><legend>Horario</legend>
+        <div class="hrs">
+          <label>Desde <select id="rDesde"></select></label>
+          <label>Hasta <select id="rHasta"></select></label>
+          <label>Cada <select id="rCada"><option value="15">15 minutos</option><option value="30">30 minutos</option><option value="45">45 minutos</option><option value="60">1 hora</option><option value="120">2 horas</option><option value="180">3 horas</option><option value="240">4 horas</option><option value="360">6 horas</option></select></label>
+        </div>
+        <p class="rprev" id="rPrev"></p>
+      </fieldset>
+      <fieldset><legend>Modelo</legend>
+        <div class="seg" role="group" aria-label="Modelo" id="rMod"><button type="button" data-m="opus" aria-pressed="false">Opus 5.5</button><button type="button" data-m="sonnet" aria-pressed="false">Sonnet 5.5</button></div>
+        <p class="note" id="rModNote"></p>
+      </fieldset>
+      <fieldset><legend>Anexos</legend>
+        <div class="rrow"><button class="sw" role="switch" id="rAnx" aria-checked="true" aria-labelledby="rAnxL"></button><span id="rAnxL">Leer los anexos de los que te aplican o tienen duda</span></div>
+        <p class="note">Así el aviso te llega con el veredicto confirmado por los documentos. Los que marcas «Me interesa» se leen siempre, aunque esto esté apagado. Cada lectura gasta bastante de tu plan: lee como máximo 5 procesos por revisión (primero los que marcaste); los demás quedan para la siguiente.</p>
+      </fieldset>
+      <div class="saved" id="rSaved" aria-live="polite"></div>
+    </div>
+    <div class="rev" id="revBox"><p class="note">Cargando…</p></div>
+    <p class="note">Corre mientras Claude de escritorio está abierto y el equipo encendido. Si estaba cerrado a la hora de una revisión, la hace al abrirlo.</p>
+    <p class="note" id="verTxt"></p>
+  </section>
+</div></main>
+
+<div class="toast" id="toast" role="status" hidden><span id="toastMsg"></span><button id="toastUndo" type="button">Deshacer</button></div>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const parseDT=s=>{const m=/^(\d{4})-(\d{2})-(\d{2})(?:[ T](\d{2}):(\d{2}))?/.exec(s||'');return m?new Date(+m[1],m[2]-1,+m[3],+(m[4]||0),+(m[5]||0)):null};
+const sameDay=(a,b)=>a.getFullYear()==b.getFullYear()&&a.getMonth()==b.getMonth()&&a.getDate()==b.getDate();
+const fmt=d=>d?d.toLocaleString('es-EC',{weekday:'short',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}):'';
+const strip=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'');
+
+const ls={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+let view=ls.get('panelVista','cards')==='list'?'list':'cards',folded=new Set(ls.get('panelPlegados',[]));
+let db=null,bReady=false,wReady=false,items=[],words=[],filter='pend',query='',undoFn=null,toastT=0;
+
+/* ---------- navegación ---------- */
+const views=['bandeja','palabras','reglas','revision'];
+const route=()=>{const v=views.includes(location.hash.slice(1))?location.hash.slice(1):'bandeja';
+  views.forEach(n=>{$(n).hidden=n!==v;$('n'+n[0].toUpperCase()+n.slice(1)).setAttribute('aria-current',n===v?'page':'false')})};
+addEventListener('hashchange',route);route();
+
+/* ---------- revisión automática ---------- */
+let rev=null,est=null,revT=0;
+const DIAS=['domingo','lunes','martes','miércoles','jueves','viernes','sábado'],DCORTO=['Dom','Lun','Mar','Mié','Jue','Vie','Sáb'];
+const MODS={opus:['Opus 5.5','Más fino para casos dudosos; consume más de tu plan en cada revisión.'],sonnet:['Sonnet 5.5','Suficiente para buscar y dar veredictos; consume menos de tu plan.']};
+const hh=h=>String(h).padStart(2,'0')+':00',hm=m=>String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0');
+const CADAS=[15,30,45,60,120,180,240,360],cadaTxt=m=>m<60?m+' minutos':m==60?'1 hora':(m/60)+' horas';
+const normRev=r=>{r=r||{};const hs=(r.horas||[]).slice().sort((a,b)=>a-b);
+  return{activa:r.activa!==false,dias:(r.dias||[1,2,3,4,5]).slice().sort(),desde:r.desde??(hs.length?hs[0]:7),hasta:r.hasta??(hs.length?hs[hs.length-1]:19),
+    cadaMin:CADAS.includes(r.cadaMin)?r.cadaMin:(r.cada??(hs.length>1?hs[1]-hs[0]:2))*60,leerAnexos:r.leerAnexos!==false,modelo:/sonnet/i.test(r.modelo||'')?'sonnet':'opus'}};
+const horasDe=r=>{const a=[];for(let m=r.desde*60;m<=r.hasta*60;m+=r.cadaMin)a.push(m);return a};
+const diasTxt=a=>{a=(a||[]).slice().sort();if(a.join()==='1,2,3,4,5')return'Lunes a viernes';if(a.join()==='1,2,3,4,5,6')return'Lunes a sábado';if(a.length===7)return'Todos los días';if(!a.length)return'Ningún día';return a.map(d=>DIAS[d]).join(', ').replace(/^./,c=>c.toUpperCase())};
+const nextRun=r=>{const hs=horasDe(r);if(!r.activa||!hs.length||!r.dias.length)return null;const now=new Date();
+  for(let i=0;i<8;i++){const d=new Date(now);d.setDate(d.getDate()+i);if(!r.dias.includes(d.getDay()))continue;for(const m of hs){const t=new Date(d);t.setHours(0,m,0,0);if(t>now)return t}}return null};
+(()=>{$('rDias').innerHTML=[1,2,3,4,5,6,0].map(d=>'<button type="button" class="chip" data-d="'+d+'" aria-pressed="false" aria-label="'+DIAS[d]+'">'+DCORTO[d]+'</button>').join('');
+  const opts=Array.from({length:24},(_,h)=>'<option value="'+h+'">'+hh(h)+'</option>').join('');$('rDesde').innerHTML=opts;$('rHasta').innerHTML=opts})();
+const renderRev=()=>{renderNext();const b=$('revBox');if(!b)return;
+  if(!rev){$('revSet').hidden=true;b.innerHTML='<p class="note">Todavía no tienes revisión automática. Pídele a tu agente: «activa la revisión automática».</p>';return}
+  const r=normRev(rev),hs=horasDe(r),nx=nextRun(r);$('revSet').hidden=false;$('revSet').classList.toggle('off',!r.activa);
+  $('rAct').setAttribute('aria-checked',r.activa);$('rActL').textContent=r.activa?'Activa':'En pausa';
+  $('rDias').querySelectorAll('[data-d]').forEach(x=>x.setAttribute('aria-pressed',r.dias.includes(+x.dataset.d)));
+  if(document.activeElement!==$('rDesde'))$('rDesde').value=r.desde;if(document.activeElement!==$('rHasta'))$('rHasta').value=r.hasta;if(document.activeElement!==$('rCada'))$('rCada').value=r.cadaMin;
+  $('rAnx').setAttribute('aria-checked',r.leerAnexos);
+  $('rMod').querySelectorAll('[data-m]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.m===r.modelo));$('rModNote').textContent=MODS[r.modelo][1];
+  $('rPrev').textContent=hs.length?(hs.length>16?'Revisará de '+hm(hs[0])+' a '+hm(hs[hs.length-1])+', cada '+cadaTxt(r.cadaMin):'Revisará a las '+hs.map(hm).join(' · '))+' — '+hs.length*r.dias.length+' revisiones por semana.'+(r.cadaMin<60&&r.modelo==='opus'?' Con revisiones tan seguidas te conviene Sonnet: con Opus gastarás tu plan rápido.':''):'Con este horario no habría revisiones: revisa «Desde» y «Hasta».';
+  const c=(t,v,cl)=>'<div><b>'+t+'</b><span'+(cl?' class="'+cl+'"':'')+'>'+esc(v)+'</span></div>';
+  b.innerHTML=c('Próxima revisión',r.activa?(nx?fmt(nx):'—'):'En pausa',r.activa?'':'off')+c('Resumen',r.activa?diasTxt(r.dias)+', '+(hs.length?hm(hs[0])+'–'+hm(hs[hs.length-1]):'')+', cada '+cadaTxt(r.cadaMin)+' · '+MODS[r.modelo][0]+(r.leerAnexos?' · lee anexos':''):'En pausa')
+    +c('Última revisión',est&&est.ultimaRevision?fmt(new Date(est.ultimaRevision))+(est.resumen?' · '+est.resumen:''):'—')};
+const saveRev=ch=>{if(!db||!rev)return;const r={...normRev(rev),...ch};if(r.hasta<r.desde)r.hasta=r.desde;
+  const data={activa:r.activa,dias:r.dias.slice().sort(),desde:r.desde,hasta:r.hasta,cadaMin:r.cadaMin,horarios:horasDe(r).map(hm),modelo:r.modelo,leerAnexos:r.leerAnexos,
+    frecuencia:'Cada '+cadaTxt(r.cadaMin),tarea:rev.tarea||'revision-sercop',actualizado:new Date().toISOString()};
+  rev=data;renderRev();clearTimeout(revT);
+  revT=setTimeout(()=>db.doc('ajustes/revision').set(data).then(()=>{$('rSaved').textContent='Guardado '+new Date().toLocaleTimeString('es-EC',{hour:'2-digit',minute:'2-digit'})}).catch(fail),500)};
+$('rAct').addEventListener('click',()=>saveRev({activa:!normRev(rev).activa}));
+$('rAnx').addEventListener('click',()=>saveRev({leerAnexos:!normRev(rev).leerAnexos}));
+$('rDias').addEventListener('click',e=>{const x=e.target.closest('[data-d]');if(!x)return;const d=+x.dataset.d,a=normRev(rev).dias;saveRev({dias:a.includes(d)?a.filter(v=>v!==d):[...a,d]})});
+['rDesde','rHasta','rCada'].forEach(id=>$(id).addEventListener('change',()=>saveRev({desde:+$('rDesde').value,hasta:+$('rHasta').value,cadaMin:+$('rCada').value})));
+$('rMod').addEventListener('click',e=>{const x=e.target.closest('[data-m]');if(x)saveRev({modelo:x.dataset.m})});
+
+/* ---------- avisos ---------- */
+const status=(msg)=>{const s=$('status');s.textContent=msg||'';s.hidden=!msg};
+const toast=(msg,undo)=>{$('toastMsg').textContent=msg;undoFn=undo||null;$('toastUndo').hidden=!undo;$('toast').hidden=false;clearTimeout(toastT);toastT=setTimeout(()=>{$('toast').hidden=true;undoFn=null},6000)};
+$('toastUndo').addEventListener('click',()=>{const f=undoFn;undoFn=null;$('toast').hidden=true;if(f)f()});
+const fail=e=>toast(e&&e.code==='quota_exceeded'?'Tu panel está lleno: pídele al agente que limpie procesos antiguos.':'No se pudo guardar. Revisa tu conexión e inténtalo de nuevo.');
+
+/* ---------- bandeja ---------- */
+const decorate=d=>{const lim=parseDT(d.limite);return{...d,_lim:lim}};
+const isOpen=d=>d._lim&&d._lim>new Date();
+const dec=v=>!v?'':v.decision||(v.aplica?'aplica':'no_aplica');
+const isApl=d=>isOpen(d)&&d.estado!=='descartada'&&['aplica','duda'].includes(dec(d.veredicto));
+const inFilter=d=>filter==='apl'?isApl(d):filter==='pend'?(d.estado==='nueva'||d.estado==='vista')&&isOpen(d)
+  :filter==='int'?d.estado==='interesa':filter==='desc'?d.estado==='descartada':true;
+const matches=d=>{if(!query)return true;const t=strip([d.objeto,d.entidad,d.provincia,d.canton,d.codigo,(d.palabras||[]).join(' ')].join(' ').toLowerCase());return t.includes(query)};
+const until=lim=>{const ms=lim-new Date(),h=Math.round(ms/36e5);
+  if(ms<0)return'venció '+fmt(lim);if(ms<36e5)return'vence en '+Math.max(1,Math.round(ms/6e4))+' min';
+  if(h<24)return'vence en '+h+' h';const dd=Math.round(ms/864e5);return'vence en '+dd+(dd==1?' día':' días')};
+const VTXT={aplica:'Te aplica',duda:'Tu agente tiene una duda',no_aplica:'No te aplica'};
+const verdict=v=>{if(!v)return'';const k=dec(v),cls=k==='aplica'?'si':k==='duda'?'duda':'no';const txt=VTXT[k];
+  const conf=v.confianza?' · confianza '+esc(v.confianza):'';
+  const li=(t,a)=>a&&a.length?'<p><b>'+t+'</b></p><ul>'+a.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>':'';
+  return'<div class="ver '+cls+'">'+txt+conf+'<p>'+esc(v.motivo)+'</p>'+(v.pregunta?'<span class="q">'+esc(v.pregunta)+' Respóndele marcando «Me interesa» o «Descartar».</span>':'')+'</div>'
+    +((v.tuyos||[]).length||(v.riesgos||[]).length||(v.requisitos||[]).length?'<details class="ana"><summary>Ver análisis completo</summary>'+li('Lo que piden de lo tuyo',v.tuyos)+li('Riesgos',v.riesgos)+li('Requisitos clave',v.requisitos)+'</details>':'')};
+const card=d=>{const urg=d._lim&&d._lim-new Date()<864e5&&isOpen(d);
+  const link=/^https:\/\//.test(d.enlace||'')?'<a class="btn" href="'+esc(d.enlace)+'" target="_blank" rel="noopener" data-act="open" data-id="'+esc(d.codigo)+'">Abrir en el portal</a>':'';
+  return'<article class="card '+esc(d.estado)+(d.veredicto?' v-'+esc(dec(d.veredicto)):'')+'" data-id="'+esc(d.codigo)+'">'
+  +'<div class="top"><span class="when'+(urg?' urg':'')+'">'+esc(d._lim?until(d._lim):'sin fecha límite')+'</span><span>'+esc(fmt(d._lim))+'</span></div>'
+  +'<h3>'+esc(d.objeto)+'</h3>'
+  +'<div class="meta">'+esc(d.entidad)+(d.provincia?' · '+esc(d.provincia)+(d.canton&&!String(d.provincia).includes(d.canton)?' – '+esc(d.canton):''):'')+'</div>'
+  +'<div class="tags">'+(d.palabras||[]).map(p=>'<span class="tag">'+esc(String(p).trim())+'</span>').join('')+'<span class="tag" title="Código de necesidad">'+esc(d.codigo)+'</span></div>'
+  +uniLine(d)+verdict(d.veredicto)+(d.estado==='interesa'&&pendAnx(d)&&isOpen(d)?'<div class="uni">📄 Leerá sus anexos en la próxima revisión</div>':'')
+  +(d.detalle||d.anexosLeidos?'<details class="ana"><summary>'+detLabel(d)+'</summary>'+detHTML(d)+'</details>':'')
+  +'<div class="acts">'+link
+  +'<button class="btn'+(d.estado==='interesa'?' on':'')+'" data-act="int" data-id="'+esc(d.codigo)+'" aria-pressed="'+(d.estado==='interesa')+'">'+(d.estado==='interesa'?'Me interesa ✓':'Me interesa')+'</button>'
+  +(d.estado==='descartada'?'<button class="btn" data-act="restore" data-id="'+esc(d.codigo)+'">Recuperar</button>':'<button class="btn" data-act="desc" data-id="'+esc(d.codigo)+'">Descartar</button>')
+  +'</div></article>'};
+const openRows=new Set();
+const pendAnx=d=>!d.anexosLeidos&&((d.detalle||{}).anexos||[]).length>0;
+const colaAnx=()=>{const r=normRev(rev),ok=d=>isOpen(d)&&pendAnx(d),byLim=(a,b)=>a._lim-b._lim;
+  const a=items.filter(d=>ok(d)&&d.estado==='interesa').sort(byLim),b=r.leerAnexos?items.filter(d=>ok(d)&&d.estado!=='interesa'&&d.estado!=='descartada'&&['aplica','duda'].includes(dec(d.veredicto))).sort(byLim):[];
+  return{int:a.length,total:a.length+b.length,lote:[...a,...b].slice(0,5)}};
+const cuando=t=>{const n=new Date(),m=new Date(n);m.setDate(n.getDate()+1);const hora=t.toLocaleTimeString('es-EC',{hour:'2-digit',minute:'2-digit'});
+  return t.toDateString()===n.toDateString()?'hoy a las '+hora:t.toDateString()===m.toDateString()?'mañana a las '+hora:t.toLocaleDateString('es-EC',{weekday:'long',day:'numeric'})+' a las '+hora};
+const renderNext=()=>{const el=$('nextRun');if(!el)return;if(!rev||!bReady){el.hidden=true;return}const r=normRev(rev);el.hidden=false;
+  if(!r.activa){el.textContent='⏸ La revisión automática está en pausa. Actívala en la pestaña Revisión.';return}
+  const nx=nextRun(r);if(!nx){el.textContent='No hay revisiones programadas: revisa tu horario en la pestaña Revisión.';return}
+  const c=colaAnx();let t='🕑 Próxima búsqueda '+cuando(nx);
+  if(c.total){const n=c.lote.length;t+=' · leerá las especificaciones de '+n+(n===1?' proceso':' procesos')+(c.int?' ('+(c.int>=n?(n===1?'el':'los')+' que marcaste «Me interesa»':'primero los que marcaste «Me interesa»')+')':'')+(c.total>n?'; '+(c.total-n)+' quedan para la siguiente':'')}
+  else t+=' · no hay especificaciones pendientes de leer';
+  el.textContent=t+'.'};
+setInterval(renderNext,60000);
+const num=n=>Number(n||0).toLocaleString('es-EC',{maximumFractionDigits:2});
+const uniTxt=d=>{const v=d.veredicto;if(v&&v.unidadesTuyas!=null)return v.unidadesTuyas?num(v.unidadesTuyas)+' u tuyas':'—';const t=d.detalle;if(!t)return'';if(t.loteGlobal)return'Lote global';const n=(t.items||[]).length;return num(t.unidades)+' u · '+(t.coinciden||[]).length+'/'+n+' ítems'};
+const uniLine=d=>{const v=d.veredicto;if(v&&v.unidadesTuyas!=null)return!v.unidadesTuyas?'':'<div class="uni">De lo que fabricas: '+esc(num(v.unidadesTuyas))+' unidades</div>';const t=d.detalle;if(!t)return'';const n=(t.items||[]).length;
+  return t.loteGlobal?'<div class="uni glob">Lote global de 1 ítem: las cantidades reales están en los anexos</div>'
+  :'<div class="uni">Tus productos: '+esc(num(t.unidades))+' unidades · '+esc((t.coinciden||[]).length)+' de '+esc(n)+' ítems</div>'};
+const detLabel=d=>{const t=d.detalle||{};return'Ver ítems ('+((t.items||[]).length)+') y anexos ('+((t.anexos||[]).length)+')'};
+const detHTML=d=>{const t=d.detalle||{},a=d.anexosLeidos,hit=new Set((t.coinciden||[]).map(String)),c=d.contacto||{};
+  const items=(t.items||[]).length?'<div><h4>Ítems solicitados</h4><div class="scroll"><table><thead><tr><th>N.º</th><th>Descripción</th><th>Unidad</th><th>Cantidad</th></tr></thead><tbody>'
+    +t.items.map(i=>'<tr class="'+(hit.has(String(i.n))?'hit':'')+'"><td class="n">'+esc(i.n)+'</td><td>'+esc(i.descripcion)+(i.cpc?' <span class="dim">CPC '+esc(i.cpc)+'</span>':'')+'</td><td>'+esc(i.unidad)+'</td><td class="n">'+esc(num(i.cantidad))+'</td></tr>').join('')
+    +'</tbody></table></div>'+(hit.size?'<p class="dim">Resaltados: los ítems que coinciden con tus palabras.</p>':'')+'</div>':'';
+  const pago=t.formaPago?'<div><h4>Forma de pago</h4>'+esc(t.formaPago)+'</div>':'';
+  const anx=(t.anexos||[]).length?'<div><h4>Documentos anexos</h4><ul>'+t.anexos.map(x=>'<li>'+(/^https:\/\//.test(x.enlace||'')?'<a href="'+esc(x.enlace)+'" target="_blank" rel="noopener">'+esc(x.nombre)+'</a>':esc(x.nombre))+'</li>').join('')+'</ul></div>':'';
+  const leido=a?'<div><h4>Lo que dicen los anexos</h4><p>'+esc(a.resumen)+'</p>'+((a.puntos||[]).length?'<ul>'+a.puntos.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>':'')+'</div>'
+    :(t.anexos||[]).length?(d.estado==='interesa'?'<p class="dim">Lo marcaste «Me interesa»: tu agente leerá sus anexos en la próxima revisión automática.</p>':'<p class="dim">Para que tu agente lea los anexos, márcalo «Me interesa» o pídeselo: «lee los anexos de '+esc(d.codigo)+'».</p>'):'';
+  const con=c.nombre||c.email?'<div><h4>Contacto en la entidad</h4>'+esc([c.nombre,c.email,c.telefono].filter(Boolean).join(' · '))+'</div>':'';
+  return'<div class="det">'+items+pago+anx+leido+con+'</div>'};
+const COLS=[['Fecha límite',185],['Vence',100],['Veredicto',110],['Objeto',380],['Entidad',230],['Provincia – cantón',200],['Palabras',130],['Tus unidades',150],['',330],['Código',250]];
+const TW=COLS.reduce((a,c)=>a+c[1],0);
+const row=d=>{const urg=d._lim&&d._lim-new Date()<864e5&&isOpen(d),v=d.veredicto,id=esc(d.codigo);
+  const prov=(d.provincia||'')+(d.canton&&!String(d.provincia||'').includes(d.canton)?' – '+d.canton:'');
+  const pal=(d.palabras||[]).map(p=>String(p).trim()).join(', ');
+  const ver=v?{aplica:'Te aplica',duda:'Duda',no_aplica:'No aplica'}[dec(v)]:'';
+  const td=(t,c)=>'<td'+(c?' class="'+c+'"':'')+' title="'+esc(t)+'">'+esc(t)+'</td>';
+  const link=/^https:\/\//.test(d.enlace||'')?'<a class="sb" href="'+esc(d.enlace)+'" target="_blank" rel="noopener" data-act="open" data-id="'+id+'">Abrir</a>':'';
+  return'<tr class="'+esc(d.estado)+'">'+td(d._lim?fmt(d._lim):'')+td(d._lim?until(d._lim).replace(/^vence en /,'en '):'',urg?'urg':'')+(v?'<td class="v-'+esc(dec(v))+' vc" title="'+esc(v.motivo||'')+'"><button class="vlink" data-act="det" data-id="'+id+'">'+esc(ver)+'</button></td>':td(''))+td(d.objeto)+td(d.entidad)+td(prov)+td(pal)+td(uniTxt(d),d.detalle&&d.detalle.loteGlobal?'urg':'')
+  +'<td class="ac">'+link+(d.detalle||d.anexosLeidos||d.veredicto?'<button class="sb" data-act="det" data-id="'+id+'" aria-expanded="'+openRows.has(d.codigo)+'">'+(openRows.has(d.codigo)?'Ocultar':'Ver detalle')+'</button>':'')+'<button class="sb'+(d.estado==='interesa'?' on':'')+'" data-act="int" data-id="'+id+'" aria-pressed="'+(d.estado==='interesa')+'">Me interesa</button>'
+  +(d.estado==='descartada'?'<button class="sb" data-act="restore" data-id="'+id+'">Recuperar</button>':'<button class="sb" data-act="desc" data-id="'+id+'">Descartar</button>')+'</td>'+td(d.codigo)+'</tr>'+(openRows.has(d.codigo)?'<tr class="sub"><td colspan="'+COLS.length+'"><div class="det">'+verdict(v)+'</div>'+detHTML(d)+'</td></tr>':'')};
+const table=g=>'<div class="scroll tbl"><table class="lv" style="width:max(100%,'+TW+'px)"><colgroup>'+COLS.map(c=>'<col style="width:'+c[1]+'px">').join('')+'</colgroup><thead><tr>'+COLS.map(c=>'<th>'+c[0]+'</th>').join('')+'</tr></thead><tbody>'+g.map(row).join('')+'</tbody></table></div>';
+const renderList=()=>{renderNext();
+  const open=items.filter(isOpen),now=new Date();
+  const c={pend:open.filter(d=>d.estado==='nueva'||d.estado==='vista').length,int:items.filter(d=>d.estado==='interesa').length,desc:items.filter(d=>d.estado==='descartada').length,all:items.length};
+  $('cPend').textContent=c.pend;$('cApl').textContent=items.filter(isApl).length;$('cInt').textContent=c.int;$('cDesc').textContent=c.desc;$('cAll').textContent=c.all;
+  $('fApl').textContent=items.filter(isApl).length;$('fPend').textContent=c.pend;
+  $('fHoy').textContent=open.filter(d=>d.estado!=='descartada'&&sameDay(d._lim,now)).length;$('fInt').textContent=open.filter(d=>d.estado==='interesa').length;
+  $('foldAll').hidden=true;
+  if(!bReady){$('list').innerHTML='<p class="note">Cargando tu bandeja…</p>';return}
+  if(!items.length){$('list').innerHTML='<div class="empty"><h2>Tu bandeja está vacía</h2><p>Aquí aparecerán los procesos que tu agente encuentre con tus palabras, ordenados por fecha límite.</p><p>Para llenarla, pídele en Claude:</p><q>Revisa mis palabras en el SERCOP</q></div>';return}
+  const vis=items.filter(d=>inFilter(d)&&matches(d)).sort((a,b)=>(a._lim||0)-(b._lim||0));
+  if(!vis.length){$('list').innerHTML='<div class="empty"><h2>Nada por aquí</h2><p>'+(query?'Ningún proceso coincide con la búsqueda.':filter==='pend'?'Revisaste todo lo pendiente. Buen trabajo.':'No hay procesos en este grupo.')+'</p></div>';return}
+  const end=new Date(now);end.setDate(end.getDate()+7);
+  const groups=[['hoy','Vencen hoy',d=>isOpen(d)&&sameDay(d._lim,now)],['sem','Próximos 7 días',d=>isOpen(d)&&!sameDay(d._lim,now)&&d._lim<=end],['mas','Más adelante',d=>isOpen(d)&&d._lim>end],['venc','Ya vencidas',d=>!isOpen(d)]];
+  $('list').innerHTML=groups.map(([k,t,f])=>{const g=vis.filter(f);if(k==='venc')g.reverse();return g.length?'<details class="grp '+k+'" data-g="'+k+'"'+(folded.has(k)?'':' open')+'><summary><h2>'+t+' <small>'+g.length+'</small></h2></summary>'+(view==='list'?table(g):'<div class="cards">'+g.map(card).join('')+'</div>')+'</details>':''}).join('');
+  syncFold();
+};
+const setEstado=(id,estado,msg)=>{const d=items.find(x=>x.codigo===id);if(!d||!db)return;const prev=d.estado;if(prev===estado)return;
+  db.doc('bandeja/'+id).update({estado}).then(()=>{if(msg)toast(msg,()=>db.doc('bandeja/'+id).update({estado:prev}).catch(fail))}).catch(fail)};
+$('list').addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b)return;const id=b.dataset.id,d=items.find(x=>x.codigo===id);if(!d)return;
+  if(b.dataset.act==='det'){openRows.has(id)?openRows.delete(id):openRows.add(id);renderList();return}
+  if(b.dataset.act==='open'){if(d.estado==='nueva')setEstado(id,'vista');return}
+  if(b.dataset.act==='int')setEstado(id,d.estado==='interesa'?'vista':'interesa',d.estado!=='interesa'&&pendAnx(d)?'Marcado. Tu agente leerá sus anexos en la próxima revisión.':'');
+  if(b.dataset.act==='desc')setEstado(id,'descartada','Proceso descartado');
+  if(b.dataset.act==='restore')setEstado(id,'vista','Proceso recuperado');});
+document.querySelectorAll('.chip[data-f]').forEach(b=>b.addEventListener('click',()=>{filter=b.dataset.f;document.querySelectorAll('.chip[data-f]').forEach(x=>x.setAttribute('aria-pressed',x===b));renderList()}));
+$('q').addEventListener('input',e=>{query=strip(e.target.value.trim().toLowerCase());renderList()});
+setInterval(renderList,6e4);
+const syncFold=()=>{const ds=[...document.querySelectorAll('#list details.grp')];$('foldAll').hidden=ds.length<2;$('foldAll').textContent=ds.some(d=>d.open)?'Contraer todo':'Expandir todo'};
+$('list').addEventListener('toggle',e=>{const d=e.target;if(!d.matches||!d.matches('details.grp'))return;if(d.open)folded.delete(d.dataset.g);else folded.add(d.dataset.g);ls.set('panelPlegados',[...folded]);syncFold()},true);
+$('foldAll').addEventListener('click',()=>{const ds=[...document.querySelectorAll('#list details.grp')],close=ds.some(d=>d.open);ds.forEach(d=>{d.open=!close})});
+const setView=v=>{view=v;ls.set('panelVista',v);document.querySelectorAll('.seg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v));renderList()};
+document.querySelectorAll('.seg button').forEach(b=>b.addEventListener('click',()=>setView(b.dataset.v)));
+document.querySelectorAll('.seg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===view));
+
+/* ---------- palabras ---------- */
+const show=t=>esc(t).replace(/ /g,'<s>·</s>');
+const renderWords=()=>{
+  if(!wReady){$('words').innerHTML='<li><span class="note">Cargando tus palabras…</span></li>';return}
+  if(!words.length){$('words').innerHTML='<li style="border-style:dashed"><span class="note">Aún no tienes palabras. Agrega la primera arriba.</span></li>';return}
+  $('words').innerHTML=words.map(w=>'<li class="'+(w.activa?'':'off')+'"><button class="sw" role="switch" aria-checked="'+!!w.activa+'" aria-label="'+(w.activa?'Pausar ':'Activar ')+esc(w.texto)+'" data-id="'+esc(w.id)+'" data-act="tog"></button><code>'+show(w.texto)+'</code><button class="x" aria-label="Quitar '+esc(w.texto)+'" data-id="'+esc(w.id)+'" data-act="del">×</button></li>').join('')};
+$('words').addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b||!db)return;const w=words.find(x=>x.id===b.dataset.id);if(!w)return;
+  if(b.dataset.act==='tog')db.doc('palabras/'+w.id).update({activa:!w.activa}).catch(fail);
+  if(b.dataset.act==='del'){const body={texto:w.texto,activa:w.activa,orden:w.orden};db.doc('palabras/'+w.id).delete().then(()=>toast('Quitaste «'+w.texto.trim()+'»',()=>db.doc('palabras/'+w.id).set(body).catch(fail))).catch(fail)}});
+$('newWord').addEventListener('input',e=>{const v=e.target.value;$('wordWarn').textContent=v&&v.length<5?'Necesita al menos 5 caracteres (puedes completar con espacios).':''});
+$('addForm').addEventListener('submit',e=>{e.preventDefault();if(!db)return;const t=$('newWord').value;
+  if(t.trim().length<2||t.length<5){$('wordWarn').textContent='Necesita al menos 5 caracteres (puedes completar con espacios).';return}
+  if(words.some(w=>strip(w.texto.toLowerCase())===strip(t.toLowerCase()))){$('wordWarn').textContent='Esa palabra ya está en tu lista.';return}
+  const orden=words.reduce((m,w)=>Math.max(m,w.orden||0),0)+1;
+  db.collection('palabras').add({texto:t,activa:true,orden}).then(()=>{$('newWord').value='';$('wordWarn').textContent=''}).catch(fail)});
+
+/* ---------- reglas ---------- */
+let rulesT=0,rulesLoaded=false,rulesDirty=false;
+$('rules').addEventListener('input',()=>{if(!rulesLoaded||!db)return;rulesDirty=true;$('saved').textContent='Guardando…';clearTimeout(rulesT);
+  rulesT=setTimeout(()=>{const texto=$('rules').value;db.doc('ajustes/reglas').set({texto,actualizado:new Date().toISOString()}).then(()=>{rulesDirty=false;$('saved').textContent='Guardado '+new Date().toLocaleTimeString('es-EC',{hour:'2-digit',minute:'2-digit'})}).catch(e=>{$('saved').textContent='';fail(e)})},1200)});
+
+/* ---------- conexión ---------- */
+const start=async()=>{
+  const timer=setTimeout(()=>status('Tu panel todavía no responde. Si sigue así, revisa tu conexión.'),10000);
+  db=await claude.use('db');
+  if(!db){clearTimeout(timer);status('Abre este panel desde Claude con tu sesión iniciada para ver tus datos.');return}
+  let loaded=0;const ok=snap=>{if(!snap.metadata.fromCache&&++loaded>=3){clearTimeout(timer);status('')}};
+  const err=e=>{clearTimeout(timer);status('No se pudo leer tu panel ('+e.code+').')};
+  db.collection('bandeja').onSnapshot(s=>{items=s.docs.map(x=>decorate(x.data()));bReady=true;renderList();ok(s)},err);
+  db.collection('palabras').orderBy('orden').onSnapshot(s=>{words=s.docs.map(x=>({id:x.id,...x.data()}));wReady=true;renderWords();ok(s)},err);
+  db.doc('ajustes/reglas').onSnapshot(s=>{if(!rulesDirty&&document.activeElement!==$('rules'))$('rules').value=s.exists?(s.data().texto||''):'';rulesLoaded=true;ok(s)},err);
+  db.doc('ajustes/revision').onSnapshot(s=>{rev=s.exists?s.data():null;renderRev()},()=>{});
+  db.doc('ajustes/agente').onSnapshot(s=>{const a=s.exists?s.data():{},u=$('updMsg');$('verTxt').textContent=a.version?'Versión del agente: '+a.version+'.':'';
+    u.hidden=!a.nueva;if(a.nueva)u.textContent='✨ Hay una versión nueva de tu agente ('+a.nueva+'). Para instalarla, abre la carpeta del agente en Claude (pestaña Code) y escribe «actualízate». Tus datos no se tocan.'},()=>{});
+  db.doc('ajustes/estado').onSnapshot(s=>{const d=s.exists?s.data():null;est=d;renderRev();if(d&&d.ultimaRevision){const t=new Date(d.ultimaRevision);$('last').textContent='Última revisión de tu agente: '+t.toLocaleString('es-EC',{weekday:'long',day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'})+(d.resumen?' · '+d.resumen:'')}},()=>{});
+};
+renderList();renderWords();
+if(window.claude&&claude.use)start();else status('Abre este panel desde Claude para ver tus datos.');
+}
+</script>
+</body>
+</html>

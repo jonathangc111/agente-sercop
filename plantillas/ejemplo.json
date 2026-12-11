@@ -1,0 +1,12 @@
+{
+ "nombre": "Ejemplo",
+ "descripcion": "Plantilla de ejemplo: muestra el formato. Copia este archivo con otro nombre para crear la plantilla de tu empresa.",
+ "palabras": [
+  {
+   "texto": "ejemplo de producto",
+   "activa": true,
+   "orden": 1
+  }
+ ],
+ "reglas": "1. QUIÉNES SOMOS Y QUÉ VENDEMOS:\n\n2. PRODUCTOS O SERVICIOS QUE OFRECEMOS:\n\n3. PROCESOS QUE NOS INTERESAN:\n\n4. REQUISITOS QUE NOS DESCALIFICAN:\n\n5. CAPACIDAD Y LÍMITES (montos, cantidades mínimas):\n\n6. COBERTURA GEOGRÁFICA:\n\n7. CONDICIONES COMERCIALES:\n\n8. OTROS CRITERIOS Y SEÑALES DE ALERTA:\n"
+}

@@ -1,0 +1,88 @@
+---
+name: detalle-sercop
+description: Abre el detalle de un proceso del SERCOP (ítems, cantidades, forma de pago, anexos) y lo guarda en el panel del usuario; bajo pedido, lee los documentos anexos y guarda un resumen. Usar cuando haya procesos nuevos en la bandeja sin detalle, o cuando el usuario pida ver ítems, cantidades, especificaciones, documentos o anexos de un proceso.
+---
+
+# Detalle, ítems y anexos de un proceso
+
+Dos niveles, del barato al caro:
+
+1. **Detalle** (una página HTML pequeña): ítems, cantidades, forma de pago y lista de anexos. Se hace **automáticamente para cada proceso nuevo** de la bandeja.
+2. **Lectura de anexos** (PDF/Word/Excel, pueden tener decenas de páginas): **solo bajo pedido** del usuario o cuando el análisis (skill `analizar-sercop`) lo necesite. Consume bastante del plan: avisa si son muchos documentos.
+
+## 1. Detalle
+
+### 1.1 Descargar
+
+El enlace del detalle está en `bandeja/<codigo>.enlace`. Una petición por proceso, una tras otra, con ~1,5 s de pausa:
+
+```
+curl.exe -s -m 60 -A "Mozilla/5.0" "ENLACE" -o "datos/detalle-CODIGO.html"
+```
+
+(`curl` en Mac/Linux.) No hace falta cookie.
+
+### 1.2 Extraer sin leer todo el HTML
+
+No leas el archivo completo (gasta mucho). Usa la herramienta **Grep** sobre `datos/detalle-CODIGO.html`:
+
+| Qué | Grep |
+|---|---|
+| Ítems | patrón `multiline-text`, modo `content`, `-B 0 -A 1`. Cada ítem sale en dos líneas: `<td>N</td><td>CPC</td><td>CATEGORÍA CPC</td><td class="multiline-text">DESCRIPCIÓN</td><td>UNIDAD</td>` y en la siguiente `<td>CANTIDAD</td>`. Si no hay coincidencias, prueba con el patrón `<td>\d+</td><td>\d{5,}</td>` y `-A 2` (formato antiguo de 5 columnas). |
+| Forma de pago | patrón `Forma de Pago`, `-A 5`: el texto está en el primer `<td>`. |
+| Anexos | patrón `<td> [^<]+ </td>\|ExeGENBajarArchivoGeneral\.cpe\?Archivo=[^"]+`, con `-o` (solo coincidencias). Salen en pares: la descripción del documento y luego su enlace. |
+
+Notas:
+- Hay caracteres mal codificados en algunos textos (ej. `2â` en vez de `2”`): límpialos con sentido común.
+- El enlace completo de un anexo es `https://www.compraspublicas.gob.ec/ProcesoContratacion/compras/GE/` + `ExeGENBajarArchivoGeneral.cpe?Archivo=...&idPath=...`. Cada lectura del detalle genera enlaces distintos, pero los anteriores siguen funcionando (verificado: válidos al menos varias horas). Si alguno falla, vuelve a descargar el detalle.
+
+### 1.3 Unidades de los productos del usuario
+
+- Un ítem **coincide** si su descripción contiene alguna palabra activa del panel (sin tildes, sin distinguir mayúsculas). Si la palabra tiene espacios al final (`gel  `), debe aparecer como palabra completa (no "gelatina").
+- `unidades` = suma de `cantidad` de los ítems que coinciden.
+- `loteGlobal` = `true` si el proceso tiene **un solo ítem**: entonces la cantidad del portal no es confiable (el detalle real suele estar en los anexos). Dilo así al usuario.
+
+### 1.4 Guardar en el panel
+
+`update` en `bandeja/<codigo>` (con su `ifVersion`), solo el campo `detalle`:
+
+```
+detalle: {
+  items: [{n, cpc, categoria, descripcion, unidad, cantidad}],   // cantidad como número
+  coinciden: [n, ...],          // números de ítem que coinciden
+  unidades: <número>,
+  loteGlobal: true|false,
+  formaPago: "...",
+  anexos: [{nombre, enlace}],
+  leidoEn: <ahora ISO>
+}
+```
+
+Nunca toques `estado`. Lotes de hasta 50 operaciones, un `db_write` a la vez.
+
+## 2. Leer los anexos (bajo pedido del usuario, o en la revisión automática si `ajustes/revision.leerAnexos` lo permite)
+
+1. Descarga cada anexo, uno por uno con pausa, a `datos/anexos/CODIGO/`:
+   ```
+   curl.exe -s -m 120 -A "Mozilla/5.0" -J -O --output-dir "datos/anexos/CODIGO" "ENLACE_COMPLETO"
+   ```
+   (`-J -O` usa el nombre real del archivo, ej. `8936689.pdf`.) Si la carpeta no existe, créala antes.
+2. Lee según el tipo:
+   - **PDF:** con la herramienta Read. Si es largo (más de ~20 páginas), lee por partes con `pages` y si eso falla por falta de herramientas, lee lo que se pueda y dilo.
+   - **DOCX / XLSX / PPTX:** son ZIP. Extrae con `tar -xf ARCHIVO -C CARPETA` (viene en Windows 10+ y Mac) y lee `word/document.xml`, `xl/sharedStrings.xml` o `ppt/slides/*.xml` ignorando las etiquetas.
+   - **.doc / .xls antiguos o PDF escaneados sin texto:** dilo al usuario; no inventes su contenido.
+3. Guarda en el panel solo un resumen corto (nunca el documento): `update` en `bandeja/<codigo>` del campo
+   ```
+   anexosLeidos: {
+     resumen: "2–4 frases: qué piden exactamente, presentación, concentraciones, plazos",
+     puntos: ["requisito o dato clave", ...],    // máximo 8, frases cortas
+     documentos: ["nombre del anexo", ...],
+     leidoEn: <ahora ISO>
+   }
+   ```
+   Destaca especialmente lo que toque los productos del usuario (presentación, concentración, cantidad real en lotes globales, registro sanitario, plazo de entrega, garantías, requisitos raros como "centro de servicio autorizado").
+4. Borra los archivos descargados de `datos/anexos/CODIGO/` al terminar.
+
+## 3. Contarle al usuario
+
+Breve y en lenguaje de negocio: qué piden de sus productos (descripción, cantidad, unidad), cuántas unidades suman, si es lote global, forma de pago y qué dicen los anexos si se leyeron. Termina con el enlace al panel.

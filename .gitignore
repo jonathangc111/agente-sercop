@@ -1,0 +1,10 @@
+# Datos y fichas de cada usuario: nunca se publican
+mi-panel.json
+datos/
+mis-palabras.md
+# Plantillas de cada empresa: se comparten aparte (solo ejemplo.json va en el paquete)
+plantillas/*.json
+!plantillas/ejemplo.json
+# Ajustes locales de Claude
+.claude/settings.local.json
+.claude/launch.json
