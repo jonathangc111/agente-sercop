@@ -32,7 +32,7 @@ Habla en español y en términos de negocio. **Solo actualiza cuando el usuario 
 
 Copia desde `agente-sercop-main/` a la carpeta del agente, reemplazando:
 
-- `CLAUDE.md`, `VERSION`, `NOVEDADES.md`, `README.md`, `tarea-revision.md`, `.gitignore`;
+- `CLAUDE.md`, `VERSION`, `NOVEDADES.md`, `README.md`, `Manual-Agente-SERCOP.pdf`, `tarea-revision.md`, `.gitignore`;
 - `panel/index.html`;
 - `plantillas/ejemplo.json`;
 - cada carpeta `.claude/skills/<nombre>/` que venga en el paquete (reemplázala completa). No borres otros skills que el usuario tenga.
