@@ -20,6 +20,8 @@ No usa servidores ni programas aparte: funciona dentro de Claude de escritorio, 
 - Una cuenta de Claude con plan **Pro o Max**.
 - **Claude de escritorio** (Windows o Mac) instalado, con tu sesión iniciada. Se descarga en https://claude.ai/download.
 
+> ⚠️ **La cuenta gratuita (Free) de Claude no sirve.** El agente usa la pestaña Code de Claude de escritorio, que es solo para planes de pago, y sus revisiones consumen más de lo que permite el plan gratuito. Con el plan **Pro** basta; consulta su precio en https://claude.ai/upgrade.
+
 ## Instalarlo (unos 10 minutos)
 
 1. En esta página, pulsa el botón verde **Code** y luego **Download ZIP**. No necesitas cuenta de GitHub.

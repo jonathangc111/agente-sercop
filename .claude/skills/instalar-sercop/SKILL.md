@@ -10,7 +10,7 @@ Habla en español y en términos de negocio: el usuario no revisa código. Cuén
 ## 0. Antes de empezar
 
 1. **¿Ya está instalado?** Si existe `mi-panel.json` en la carpeta del agente, o `list_artifacts` (query "Mi panel SERCOP") encuentra su panel, no instales otro: díselo, dale el enlace y ofrécele `actualizar-sercop` si quiere la última versión. Si el panel existe pero falta `mi-panel.json`, solo vuelve a escribir ese archivo (paso 4) y revisa que la tarea exista (paso 6).
-2. **¿Tiene lo necesario?** Necesitas las herramientas del conector de artifacts (`publish_files`, `declare_capabilities`, `db_write`) y las de tareas programadas (`create_scheduled_task`). Si faltan, explícale que el agente funciona en **Claude de escritorio, pestaña Code**, con su cuenta Pro o Max, abriendo esta carpeta; y detente.
+2. **¿Tiene lo necesario?** Necesitas las herramientas del conector de artifacts (`publish_files`, `declare_capabilities`, `db_write`) y las de tareas programadas (`create_scheduled_task`). Si faltan, explícale que el agente funciona en **Claude de escritorio, pestaña Code**, con su cuenta Pro o Max, abriendo esta carpeta; y detente. Si menciona que tiene la cuenta gratuita (Free), explícale que no alcanza: la pestaña Code es de los planes de pago y las revisiones consumen más de lo que permite el plan gratuito; con Pro basta.
 3. **Explícale en pocas líneas qué vas a hacer** y pide su visto bueno:
    - crear en su cuenta de Claude un panel privado «Mi panel SERCOP» (solo él lo ve);
    - cargar sus palabras de búsqueda y las reglas de su negocio;
