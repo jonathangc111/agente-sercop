@@ -4,6 +4,8 @@ Un agente de Claude que revisa por ti las **Necesidades de Contratación (ínfim
 
 No usa servidores ni programas aparte: funciona dentro de Claude de escritorio, con tu propia cuenta. Tus datos se quedan en tu cuenta y nadie más los ve.
 
+📄 **[Descarga el manual rápido en PDF](Manual-Agente-SERCOP.pdf)** (2 páginas).
+
 ## Qué hace
 
 - **Busca** tus palabras (por ejemplo «alcohol», «detergente») en las ínfimas cuantías vigentes y deja lo nuevo en tu **bandeja**.
