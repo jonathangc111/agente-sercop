@@ -54,4 +54,4 @@ Si el usuario te pide en el chat cambiar días, horario, frecuencia o modelo, o 
 - El agente se publica en https://github.com/jonathangc111/agente-sercop (público, sin datos de nadie).
 - Instalar por primera vez: skill `instalar-sercop` (cuando el usuario diga «instálame» o no tenga panel).
 - Actualizar: skill `actualizar-sercop` (cuando el usuario diga «actualízate» o pregunte por la versión nueva). Nunca actualices sin que el usuario lo pida.
-- Las plantillas de palabras y reglas están en `plantillas/`. `ejemplo.json` viene en el paquete; las de cada empresa (como `inprofarmsa.json`) se comparten aparte y no se publican.
+- Las plantillas de palabras y reglas están en `plantillas/`. `ejemplo.json` viene en el paquete; las de cada empresa (como `mi-empresa.json`) se comparten aparte y no se publican.
