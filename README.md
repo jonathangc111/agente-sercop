@@ -1,31 +1,62 @@
 # Agente SERCOP
 
-Un agente de Claude que revisa por ti las **Necesidades de Contratación (ínfimas cuantías)** del portal de compras públicas del Ecuador (SERCOP), te dice cuáles te convienen según las reglas de tu negocio y lo deja todo en tu panel privado dentro de Claude.
+Un agente de Claude que revisa por ti las **Necesidades de Contratación (ínfimas cuantías)** del portal de compras públicas del Ecuador (SERCOP). Te dice cuáles te convienen según las reglas de tu negocio, lee sus especificaciones técnicas y deja todo en tu panel privado dentro de Claude.
 
-No usa servidores ni programas aparte: funciona dentro de Claude de escritorio con tu propia cuenta. Tus datos se quedan en tu cuenta.
+No usa servidores ni programas aparte: funciona dentro de Claude de escritorio, con tu propia cuenta. Tus datos se quedan en tu cuenta y nadie más los ve.
+
+## Qué hace
+
+- **Busca** tus palabras (por ejemplo «alcohol», «detergente») en las ínfimas cuantías vigentes y deja lo nuevo en tu **bandeja**.
+- **Trae el detalle** de cada proceso: ítems, cantidades, forma de pago y documentos anexos.
+- **Da un veredicto** según tus reglas del negocio: *te aplica*, *tiene una duda* o *no te aplica*, con el motivo.
+- **Lee las especificaciones técnicas** de los que te interesan y rehace su veredicto con esa información.
+- **Revisa solo** en el horario que elijas (desde cada 15 minutos) y te avisa cuando algo te aplica.
+- **Aprende tu criterio**: cuando marcas «Me interesa» o «Descartar», te propone lecciones que tú apruebas.
 
 ## Qué necesitas
 
 - Una cuenta de Claude con plan **Pro o Max**.
-- **Claude de escritorio** (Windows o Mac) instalado, con tu sesión iniciada.
+- **Claude de escritorio** (Windows o Mac) instalado, con tu sesión iniciada. Se descarga en https://claude.ai/download.
 
-## Instalarlo (10 minutos)
+## Instalarlo (unos 10 minutos)
 
-1. En esta página, pulsa el botón verde **Code** y luego **Download ZIP**.
-2. Descomprime el ZIP en una carpeta que no vayas a mover, por ejemplo `Documentos\AgenteSercop`.
-3. Abre **Claude de escritorio**, ve a la pestaña **Code** y elige esa carpeta como carpeta de trabajo.
-4. Escribe: **instálame**.
+1. En esta página, pulsa el botón verde **Code** y luego **Download ZIP**. No necesitas cuenta de GitHub.
+2. Descomprime el ZIP en una carpeta que no vayas a mover ni borrar, por ejemplo `Documentos\AgenteSercop`.
+3. **Si te compartieron una plantilla** de tu empresa (un archivo `.json`), cópiala dentro de la subcarpeta `plantillas`.
+4. Abre **Claude de escritorio**, ve a la pestaña **Code** y elige esa carpeta como carpeta de trabajo.
+5. Escribe: **instálame**
 
-El agente te preguntará qué vende tu empresa (o usará la plantilla que te hayan compartido), creará tu panel «Mi panel SERCOP» y programará la revisión automática. Si te compartieron una plantilla (por ejemplo `inprofarmsa.json`), ponla en la carpeta `plantillas` antes de escribir «instálame».
+El agente te explicará lo que va a hacer y te pedirá tu visto bueno. Luego:
+
+- te preguntará si usas una plantilla o prefieres contarle qué vende tu empresa para armar tus palabras y reglas;
+- creará tu panel privado **«Mi panel SERCOP»** y te dará su enlace;
+- programará la revisión automática;
+- te ofrecerá hacer la primera búsqueda.
+
+Durante la instalación, Claude te pedirá permiso para algunas acciones (crear el panel, programar la tarea, consultar el portal). Acéptalas: son las que el agente necesita para funcionar.
 
 ## Usarlo
 
-- Abre tu panel desde el enlace que te da el agente.
-- En la pestaña **Revisión** eliges los días, el horario, cada cuánto revisa y con qué modelo.
-- En la carpeta, en Claude, puedes pedirle cosas como «busca alcohol en el SERCOP» o «lee los anexos de NIC-…».
-- La revisión automática funciona mientras Claude de escritorio está abierto y el equipo encendido.
-- Cada revisión consume de tu plan de Claude.
+- **Tu panel** tiene cuatro pestañas:
+  - **Bandeja:** los procesos encontrados, ordenados por fecha límite. Ahí los marcas con «Me interesa» o «Descartar».
+  - **Mis palabras:** lo que busca.
+  - **Reglas del negocio:** tu criterio y las lecciones que tu agente aprendió.
+  - **Revisión:** días, horario, frecuencia y modelo.
+- **Al marcar «Me interesa»**, tu agente lee las especificaciones técnicas de ese proceso en la próxima revisión.
+- **Puedes pedirle cosas en la carpeta**, en Claude, por ejemplo:
+  - «busca alcohol en el SERCOP»
+  - «lee los anexos de NIC-…»
+  - «¿qué procesos me aplican?»
+
+## Bueno saber
+
+- La revisión automática funciona **mientras Claude de escritorio está abierto y el equipo encendido**. Si estaba cerrado a la hora de una revisión, la hace al abrirlo.
+- Cada revisión y cada lectura de especificaciones **consume de tu plan de Claude**. Si revisas muy seguido, usa el modelo Sonnet en la pestaña Revisión.
+- **Si la revisión automática se queda esperando permiso**, abre la tarea «Revisión SERCOP» en la sección de tareas programadas de Claude y permítele trabajar sola.
+- El agente **solo consulta** el portal: nunca envía proformas ni formularios.
 
 ## Actualizarlo
 
-Cuando haya una versión nueva, lo verás en tu panel. Abre la carpeta en Claude (pestaña Code) y escribe: **actualízate**. Tus palabras, reglas y bandeja no se tocan.
+Cuando haya una versión nueva, verás un aviso amarillo en tu panel. Abre la carpeta en Claude (pestaña Code) y escribe: **actualízate**
+
+Tus palabras, reglas, bandeja y marcas no se tocan. Las novedades de cada versión están en [NOVEDADES.md](NOVEDADES.md).

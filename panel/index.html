@@ -24,6 +24,7 @@ header{background:var(--sky);color:var(--skyink);padding-block:clamp(22px,3.5vw,
 header h1{font-size:clamp(32px,5vw,48px)}
 header p{margin:.4em 0 0;color:var(--skyink);opacity:.85}
 .lastrow{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin-top:.4em}.lastrow p{margin:0}
+.nextrun[hidden]{display:none!important}
 .nextrun.upd{display:block;width:fit-content;background:#fff3c4;color:#5a4300}
 .nextrun{display:inline-block;margin-top:10px!important;padding:6px 12px;border-radius:10px;background:rgba(255,255,255,.55);font-size:15px;opacity:1!important}
 .figs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:22px}
@@ -100,6 +101,8 @@ input[type=search]{flex:1 1 220px}
 .tags{display:flex;flex-wrap:wrap;gap:6px}
 .tag{font-size:13px;padding:2px 10px;border-radius:10px;background:var(--tint);color:var(--ink)}
 .ver{font-size:14px;font-weight:600}
+.vcod{font:600 14px Inter,sans-serif;color:var(--ink);user-select:all;white-space:nowrap}.ver .cp{min-height:30px;padding:0 10px;margin-left:6px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:600 13px Inter,sans-serif;cursor:pointer;vertical-align:middle}
+td.cod{font-variant-numeric:tabular-nums;user-select:all}
 .ver.si{color:var(--ok)}.ver.no{color:var(--no)}.ver.duda{color:var(--accink)}
 .ver p{margin:.2em 0 0;font-weight:400;color:var(--ink)}
 .ver .q{display:block;margin-top:6px;padding:8px 10px;border-radius:10px;background:var(--tint);font-weight:500;color:var(--ink)}
@@ -355,10 +358,10 @@ const until=lim=>{const ms=lim-new Date(),h=Math.round(ms/36e5);
   if(ms<0)return'venció '+fmt(lim);if(ms<36e5)return'vence en '+Math.max(1,Math.round(ms/6e4))+' min';
   if(h<24)return'vence en '+h+' h';const dd=Math.round(ms/864e5);return'vence en '+dd+(dd==1?' día':' días')};
 const VTXT={aplica:'Te aplica',duda:'Tu agente tiene una duda',no_aplica:'No te aplica'};
-const verdict=v=>{if(!v)return'';const k=dec(v),cls=k==='aplica'?'si':k==='duda'?'duda':'no';const txt=VTXT[k];
+const verdict=(v,cod)=>{if(!v)return'';const k=dec(v),cls=k==='aplica'?'si':k==='duda'?'duda':'no';const txt=VTXT[k];
   const conf=v.confianza?' · confianza '+esc(v.confianza):'';
   const li=(t,a)=>a&&a.length?'<p><b>'+t+'</b></p><ul>'+a.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>':'';
-  return'<div class="ver '+cls+'">'+txt+conf+'<p>'+esc(v.motivo)+'</p>'+(v.pregunta?'<span class="q">'+esc(v.pregunta)+' Respóndele marcando «Me interesa» o «Descartar».</span>':'')+'</div>'
+  return'<div class="ver '+cls+'">'+txt+conf+(cod?' · <span class="vcod" title="Código de la ínfima cuantía">'+esc(cod)+'</span><button type="button" class="cp" data-copy="'+esc(cod)+'">Copiar</button>':'')+'<p>'+esc(v.motivo)+'</p>'+(v.pregunta?'<span class="q">'+esc(v.pregunta)+' Respóndele marcando «Me interesa» o «Descartar».</span>':'')+'</div>'
     +((v.tuyos||[]).length||(v.riesgos||[]).length||(v.requisitos||[]).length?'<details class="ana"><summary>Ver análisis completo</summary>'+li('Lo que piden de lo tuyo',v.tuyos)+li('Riesgos',v.riesgos)+li('Requisitos clave',v.requisitos)+'</details>':'')};
 const card=d=>{const urg=d._lim&&d._lim-new Date()<864e5&&isOpen(d);
   const link=/^https:\/\//.test(d.enlace||'')?'<a class="btn" href="'+esc(d.enlace)+'" target="_blank" rel="noopener" data-act="open" data-id="'+esc(d.codigo)+'">Abrir en el portal</a>':'';
@@ -367,7 +370,7 @@ const card=d=>{const urg=d._lim&&d._lim-new Date()<864e5&&isOpen(d);
   +'<h3>'+esc(d.objeto)+'</h3>'
   +'<div class="meta">'+esc(d.entidad)+(d.provincia?' · '+esc(d.provincia)+(d.canton&&!String(d.provincia).includes(d.canton)?' – '+esc(d.canton):''):'')+'</div>'
   +'<div class="tags">'+(d.palabras||[]).map(p=>'<span class="tag">'+esc(String(p).trim())+'</span>').join('')+'<span class="tag" title="Código de necesidad">'+esc(d.codigo)+'</span></div>'
-  +uniLine(d)+verdict(d.veredicto)+(d.estado==='interesa'&&pendAnx(d)&&isOpen(d)?'<div class="uni">📄 Leerá sus anexos en la próxima revisión</div>':'')
+  +uniLine(d)+verdict(d.veredicto,d.codigo)+(d.estado==='interesa'&&pendAnx(d)&&isOpen(d)?'<div class="uni">📄 Leerá sus anexos en la próxima revisión</div>':'')
   +(d.detalle||d.anexosLeidos?'<details class="ana"><summary>'+detLabel(d)+'</summary>'+detHTML(d)+'</details>':'')
   +'<div class="acts">'+link
   +'<button class="btn'+(d.estado==='interesa'?' on':'')+'" data-act="int" data-id="'+esc(d.codigo)+'" aria-pressed="'+(d.estado==='interesa')+'">'+(d.estado==='interesa'?'Me interesa ✓':'Me interesa')+'</button>'
@@ -404,7 +407,7 @@ const detHTML=d=>{const t=d.detalle||{},a=d.anexosLeidos,hit=new Set((t.coincide
     :(t.anexos||[]).length?(d.estado==='interesa'?'<p class="dim">Lo marcaste «Me interesa»: tu agente leerá sus anexos en la próxima revisión automática.</p>':'<p class="dim">Para que tu agente lea los anexos, márcalo «Me interesa» o pídeselo: «lee los anexos de '+esc(d.codigo)+'».</p>'):'';
   const con=c.nombre||c.email?'<div><h4>Contacto en la entidad</h4>'+esc([c.nombre,c.email,c.telefono].filter(Boolean).join(' · '))+'</div>':'';
   return'<div class="det">'+items+pago+anx+leido+con+'</div>'};
-const COLS=[['Fecha límite',185],['Vence',100],['Veredicto',110],['Objeto',380],['Entidad',230],['Provincia – cantón',200],['Palabras',130],['Tus unidades',150],['',330],['Código',250]];
+const COLS=[['Fecha límite',185],['Vence',100],['Veredicto',110],['Objeto',360],['Código',320],['Entidad',230],['Provincia – cantón',200],['Palabras',130],['Tus unidades',150],['',330]];
 const TW=COLS.reduce((a,c)=>a+c[1],0);
 const row=d=>{const urg=d._lim&&d._lim-new Date()<864e5&&isOpen(d),v=d.veredicto,id=esc(d.codigo);
   const prov=(d.provincia||'')+(d.canton&&!String(d.provincia||'').includes(d.canton)?' – '+d.canton:'');
@@ -412,9 +415,9 @@ const row=d=>{const urg=d._lim&&d._lim-new Date()<864e5&&isOpen(d),v=d.veredicto
   const ver=v?{aplica:'Te aplica',duda:'Duda',no_aplica:'No aplica'}[dec(v)]:'';
   const td=(t,c)=>'<td'+(c?' class="'+c+'"':'')+' title="'+esc(t)+'">'+esc(t)+'</td>';
   const link=/^https:\/\//.test(d.enlace||'')?'<a class="sb" href="'+esc(d.enlace)+'" target="_blank" rel="noopener" data-act="open" data-id="'+id+'">Abrir</a>':'';
-  return'<tr class="'+esc(d.estado)+'">'+td(d._lim?fmt(d._lim):'')+td(d._lim?until(d._lim).replace(/^vence en /,'en '):'',urg?'urg':'')+(v?'<td class="v-'+esc(dec(v))+' vc" title="'+esc(v.motivo||'')+'"><button class="vlink" data-act="det" data-id="'+id+'">'+esc(ver)+'</button></td>':td(''))+td(d.objeto)+td(d.entidad)+td(prov)+td(pal)+td(uniTxt(d),d.detalle&&d.detalle.loteGlobal?'urg':'')
+  return'<tr class="'+esc(d.estado)+'">'+td(d._lim?fmt(d._lim):'')+td(d._lim?until(d._lim).replace(/^vence en /,'en '):'',urg?'urg':'')+(v?'<td class="v-'+esc(dec(v))+' vc" title="'+esc(v.motivo||'')+'"><button class="vlink" data-act="det" data-id="'+id+'">'+esc(ver)+'</button></td>':td(''))+td(d.objeto)+td(d.codigo,'cod')+td(d.entidad)+td(prov)+td(pal)+td(uniTxt(d),d.detalle&&d.detalle.loteGlobal?'urg':'')
   +'<td class="ac">'+link+(d.detalle||d.anexosLeidos||d.veredicto?'<button class="sb" data-act="det" data-id="'+id+'" aria-expanded="'+openRows.has(d.codigo)+'">'+(openRows.has(d.codigo)?'Ocultar':'Ver detalle')+'</button>':'')+'<button class="sb'+(d.estado==='interesa'?' on':'')+'" data-act="int" data-id="'+id+'" aria-pressed="'+(d.estado==='interesa')+'">Me interesa</button>'
-  +(d.estado==='descartada'?'<button class="sb" data-act="restore" data-id="'+id+'">Recuperar</button>':'<button class="sb" data-act="desc" data-id="'+id+'">Descartar</button>')+'</td>'+td(d.codigo)+'</tr>'+(openRows.has(d.codigo)?'<tr class="sub"><td colspan="'+COLS.length+'"><div class="det">'+verdict(v)+'</div>'+detHTML(d)+'</td></tr>':'')};
+  +(d.estado==='descartada'?'<button class="sb" data-act="restore" data-id="'+id+'">Recuperar</button>':'<button class="sb" data-act="desc" data-id="'+id+'">Descartar</button>')+'</td></tr>'+(openRows.has(d.codigo)?'<tr class="sub"><td colspan="'+COLS.length+'"><div class="det">'+verdict(v,d.codigo)+'</div>'+detHTML(d)+'</td></tr>':'')};
 const table=g=>'<div class="scroll tbl"><table class="lv" style="width:max(100%,'+TW+'px)"><colgroup>'+COLS.map(c=>'<col style="width:'+c[1]+'px">').join('')+'</colgroup><thead><tr>'+COLS.map(c=>'<th>'+c[0]+'</th>').join('')+'</tr></thead><tbody>'+g.map(row).join('')+'</tbody></table></div>';
 const renderList=()=>{renderNext();renderLearn();
   const open=items.filter(isOpen),now=new Date();
@@ -455,7 +458,9 @@ $('askUndo').addEventListener('click',()=>{const id=askId,prev=$('ask').dataset.
 const setEstado=(id,estado,msg,ask)=>{const d=items.find(x=>x.codigo===id);if(!d||!db)return;const prev=d.estado;if(prev===estado)return;
   const ch={estado};if(estado==='interesa'||estado==='descartada'){ch.marcadoEn=new Date().toISOString()}
   db.doc('bandeja/'+id).update(ch).then(()=>{if(ask)askShow(d,ask,prev);else if(msg)toast(msg,()=>db.doc('bandeja/'+id).update({estado:prev}).catch(fail))}).catch(fail)};
-$('list').addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b)return;const id=b.dataset.id,d=items.find(x=>x.codigo===id);if(!d)return;
+$('list').addEventListener('click',e=>{const c=e.target.closest('[data-copy]');if(c){const t=c.dataset.copy,done=()=>toast('Código copiado: '+t),sel=()=>{const r=document.createRange();r.selectNodeContents(c.previousElementSibling);const s=getSelection();s.removeAllRanges();s.addRange(r);try{document.execCommand('copy')?done():toast('Código seleccionado: cópialo con Ctrl+C')}catch(_){toast('Código seleccionado: cópialo con Ctrl+C')}};
+    navigator.clipboard&&navigator.clipboard.writeText?navigator.clipboard.writeText(t).then(done,sel):sel();return}
+  const b=e.target.closest('[data-act]');if(!b)return;const id=b.dataset.id,d=items.find(x=>x.codigo===id);if(!d)return;
   if(b.dataset.act==='det'){openRows.has(id)?openRows.delete(id):openRows.add(id);renderList();return}
   if(b.dataset.act==='open'){if(d.estado==='nueva')setEstado(id,'vista');return}
   if(b.dataset.act==='int'){const on=d.estado!=='interesa',v=dec(d.veredicto);setEstado(id,on?'interesa':'vista',on&&pendAnx(d)?'Marcado. Tu agente leerá sus anexos en la próxima revisión.':'',on&&(v==='no_aplica'||v==='duda')?'int':null)}

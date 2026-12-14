@@ -1,5 +1,11 @@
 # Novedades del agente SERCOP
 
+## 1.1.1
+- El código de la ínfima cuantía aparece junto al veredicto, con un botón para copiarlo.
+- En la vista de lista, la columna **Código** está antes de **Entidad** y se ve completa.
+- Ya no aparecen recuadros vacíos arriba del panel cuando no hay avisos.
+- Guía de instalación más clara.
+
 ## 1.1.0
 Tu agente aprende de tus marcas.
 - Al descartar un proceso, o al marcar «Me interesa» uno que tu agente creía que no te aplicaba, el panel te pregunta el motivo con un clic (opcional).
