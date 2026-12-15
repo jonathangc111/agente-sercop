@@ -57,7 +57,8 @@ El portal busca la palabra también dentro de los ítems del proceso, así que e
     contacto: {nombre, email, telefono}, estado: "nueva", detectado: <ahora ISO>}
    ```
    (`publicado` y `limite` tal cual los da el portal; `palabras` con el texto de la palabra del panel).
-3. **Proceso que ya existe:** si coincidió con alguna palabra nueva, `update` solo el campo `palabras` (unión) con su `ifVersion`. **Nunca toques `estado`**: lo decide el usuario.
+3. **Nunca borres procesos de la bandeja**, tampoco los que no aplican ni los vencidos: su código guardado es lo que evita traer su detalle y analizarlos otra vez en cada búsqueda. Si el usuario activó `ajustes/bandeja.ocultarNoAplica`, el panel solo los esconde.
+   **Proceso que ya existe:** si coincidió con alguna palabra nueva, `update` solo el campo `palabras` (unión) con su `ifVersion`. **Nunca toques `estado`**: lo decide el usuario.
 4. Escribe en lotes de hasta 50 operaciones, un `db_write` a la vez y ~2 s entre lotes.
 5. **Detalle de los nuevos:** para cada proceso nuevo, sigue el skill `detalle-sercop` (solo la parte 1, el detalle; no leas anexos aquí). Luego analízalos con el skill `analizar-sercop` (pasos 1 a 3).
 6. En una revisión completa, termina con `merge` en `ajustes/estado`: `{ultimaRevision: <ahora ISO>, resumen: "N nuevas · M palabras revisadas"}` (usa `ifVersion` si el documento ya existe).
@@ -66,7 +67,7 @@ El portal busca la palabra también dentro de los ítems del proceso, así que e
 
 Breve, en lenguaje de negocio:
 - Cuántos procesos **nuevos** entraron a su bandeja y cuántos vencen en menos de 24 horas (⚠).
-- Cuántos le aplican, cuántos tienen duda y cuántos no.
+- Cuántos le aplican, cuántos tienen duda y cuántos no. Si `ajustes/bandeja.ocultarNoAplica` está activo, no detalles los que no aplican: di solo «N no te aplican y quedaron ocultos».
 - Los que le aplican, por urgencia, en una tabla corta: fecha límite, objeto resumido, entidad, lo suyo y unidades.
 - Las preguntas de los que tienen duda.
 - El enlace a su panel para revisarlos, marcarlos como "Me interesa" o descartarlos.

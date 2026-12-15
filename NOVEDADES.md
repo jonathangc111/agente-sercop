@@ -1,5 +1,9 @@
 # Novedades del agente SERCOP
 
+## 1.1.2
+- Nuevo interruptor en **Reglas del negocio**: «Ocultar los procesos que no te aplican». Con él, tu bandeja muestra solo los que te aplican y los que tienen duda (los que marcaste «Me interesa» siempre se ven). Tu agente guarda sus códigos y no los vuelve a analizar.
+- En la vista de lista, cada tabla tiene su barra para moverse a la derecha siempre visible y los títulos de las columnas quedan fijos.
+
 ## 1.1.1
 - El código de la ínfima cuantía aparece junto al veredicto, con un botón para copiarlo.
 - En la vista de lista, la columna **Código** está antes de **Entidad** y se ve completa.

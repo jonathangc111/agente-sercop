@@ -16,6 +16,7 @@ Todo lo del usuario está en su artifact **"Mi panel SERCOP"** (privado, en su c
 | `palabras/<id>` | `{texto, activa, orden}`: palabras de búsqueda. El texto exacto importa (espacios al final incluidos). |
 | `ajustes/reglas` | `{texto, actualizado}`: reglas del negocio en lenguaje natural. |
 | `ajustes/estado` | `{ultimaRevision, resumen, enCurso}`: lo escribe el agente al empezar (`enCurso`) y al terminar cada revisión. |
+| `ajustes/bandeja` | `{ocultarNoAplica, actualizado}`: con `ocultarNoAplica: true` (interruptor en la pestaña Reglas del negocio) el panel no muestra los procesos con veredicto «no aplica», salvo los marcados «Me interesa». Solo los oculta: siguen guardados en la bandeja. |
 | `ajustes/revision` | Parámetros de la revisión automática que el usuario edita en la pestaña Revisión (ver abajo). |
 | `aprendizaje/<id>` | Lecciones aprendidas de las marcas del usuario: `{texto, motivo, ejemplos, estado: "propuesta"|"aceptada"|"rechazada", creada, resuelta, origen}` (ver el skill `aprender-sercop`). Solo las aceptadas cuentan como reglas. |
 | `ajustes/aprendizaje` | `{revisado, actualizado}`: cuándo el agente revisó las marcas por última vez y cuándo cambiaron las lecciones aceptadas. |
