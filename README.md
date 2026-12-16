@@ -14,6 +14,7 @@ No usa servidores ni programas aparte: funciona dentro de Claude de escritorio, 
 - **Lee las especificaciones técnicas** de los que te interesan y rehace su veredicto con esa información.
 - **Revisa solo** en el horario que elijas (desde cada 15 minutos) y te avisa cuando algo te aplica.
 - **Aprende tu criterio**: cuando marcas «Me interesa» o «Descartar», te propone lecciones que tú apruebas.
+- **Varios negocios**: si manejas varias empresas, cada una tiene sus propias palabras, reglas y bandeja, sin mezclarse, con una sola revisión automática.
 
 ## Qué necesitas
 
@@ -26,13 +27,13 @@ No usa servidores ni programas aparte: funciona dentro de Claude de escritorio, 
 
 1. En esta página, pulsa el botón verde **Code** y luego **Download ZIP**. No necesitas cuenta de GitHub.
 2. Descomprime el ZIP en una carpeta que no vayas a mover ni borrar, por ejemplo `Documentos\AgenteSercop`.
-3. **Si te compartieron una plantilla** de tu empresa (un archivo `.json`), cópiala dentro de la subcarpeta `plantillas`.
+3. **Si te compartieron plantillas** de tu empresa (archivos `.json`, uno por negocio), cópialas dentro de la subcarpeta `plantillas`.
 4. Abre **Claude de escritorio**, ve a la pestaña **Code** y elige esa carpeta como carpeta de trabajo.
 5. Escribe: **instálame**
 
 El agente te explicará lo que va a hacer y te pedirá tu visto bueno. Luego:
 
-- te preguntará si usas una plantilla o prefieres contarle qué vende tu empresa para armar tus palabras y reglas;
+- te preguntará cuántos negocios quieres seguir y, para cada uno, si usas una plantilla o prefieres contarle qué vende para armar sus palabras y reglas;
 - creará tu panel privado **«Mi panel SERCOP»** y te dará su enlace;
 - programará la revisión automática;
 - te ofrecerá hacer la primera búsqueda.
@@ -46,6 +47,7 @@ Durante la instalación, Claude te pedirá permiso para algunas acciones (crear 
   - **Mis palabras:** lo que busca.
   - **Reglas del negocio:** tu criterio y las lecciones que tu agente aprendió.
   - **Revisión:** días, horario, frecuencia y modelo.
+- **Si tienes varios negocios**, los eliges arriba, en la franja azul: cada uno tiene su bandeja, sus palabras y sus reglas. Para agregar uno, ve a **Reglas del negocio → Tus negocios**.
 - **Al marcar «Me interesa»**, tu agente lee las especificaciones técnicas de ese proceso en la próxima revisión.
 - **Puedes pedirle cosas en la carpeta**, en Claude, por ejemplo:
   - «busca alcohol en el SERCOP»
@@ -63,4 +65,4 @@ Durante la instalación, Claude te pedirá permiso para algunas acciones (crear 
 
 Cuando haya una versión nueva, verás un aviso amarillo en tu panel. Abre la carpeta en Claude (pestaña Code) y escribe: **actualízate**
 
-Tus palabras, reglas, bandeja y marcas no se tocan. Las novedades de cada versión están en [NOVEDADES.md](NOVEDADES.md).
+Tus palabras, reglas, bandeja y marcas no se pierden. Las novedades de cada versión están en [NOVEDADES.md](NOVEDADES.md).

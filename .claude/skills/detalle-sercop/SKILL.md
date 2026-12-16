@@ -38,7 +38,7 @@ Notas:
 
 ### 1.3 Unidades de los productos del usuario
 
-- Un ítem **coincide** si su descripción contiene alguna palabra activa del panel (sin tildes, sin distinguir mayúsculas). Si la palabra tiene espacios al final (`gel  `), debe aparecer como palabra completa (no "gelatina").
+- Un ítem **coincide** si su descripción contiene alguna palabra activa del panel, de cualquiera de los negocios del proceso (sin tildes, sin distinguir mayúsculas). Si la palabra tiene espacios al final (`gel  `), debe aparecer como palabra completa (no "gelatina").
 - `unidades` = suma de `cantidad` de los ítems que coinciden.
 - `loteGlobal` = `true` si el proceso tiene **un solo ítem**: entonces la cantidad del portal no es confiable (el detalle real suele estar en los anexos). Dilo así al usuario.
 
@@ -58,7 +58,7 @@ detalle: {
 }
 ```
 
-Nunca toques `estado`. Lotes de hasta 50 operaciones, un `db_write` a la vez.
+El detalle es común a todos los negocios: se trae una sola vez por proceso. Nunca toques `porNegocio` (estado, veredicto, marcas). Lotes de hasta 50 operaciones, un `db_write` a la vez.
 
 ## 2. Leer los anexos (bajo pedido del usuario, o en la revisión automática si `ajustes/revision.leerAnexos` lo permite)
 

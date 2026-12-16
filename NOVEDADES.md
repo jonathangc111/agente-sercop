@@ -1,5 +1,12 @@
 # Novedades del agente SERCOP
 
+## 2.0.0
+Varios negocios en un mismo panel.
+- Si manejas varios negocios o empresas, cada uno tiene **sus propias palabras, reglas, bandeja, marcas y lecciones**, sin mezclarse. Los eliges arriba del panel, en la franja azul, con cuántos procesos te aplican en cada uno.
+- Agrega, renombra o quita negocios en **Reglas del negocio → Tus negocios**.
+- Una sola revisión automática para todos: cada proceso se trae y sus anexos se leen una sola vez, y se analiza por separado para cada negocio cuyas palabras coincidieron.
+- Al actualizar, tus datos pasan a tu primer negocio sin perder nada. Si tienes un solo negocio, el panel se ve igual que antes.
+
 ## 1.1.2
 - Nuevo interruptor en **Reglas del negocio**: «Ocultar los procesos que no te aplican». Con él, tu bandeja muestra solo los que te aplican y los que tienen duda (los que marcaste «Me interesa» siempre se ven). Tu agente guarda sus códigos y no los vuelve a analizar.
 - En la vista de lista, cada tabla tiene su barra para moverse a la derecha siempre visible y los títulos de las columnas quedan fijos.
