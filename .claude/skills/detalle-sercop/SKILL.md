@@ -70,16 +70,22 @@ El detalle es común a todos los negocios: se trae una sola vez por proceso. Nun
 2. Lee según el tipo:
    - **PDF:** con la herramienta Read. Si es largo (más de ~20 páginas), lee por partes con `pages` y si eso falla por falta de herramientas, lee lo que se pueda y dilo.
    - **DOCX / XLSX / PPTX:** son ZIP. Extrae con `tar -xf ARCHIVO -C CARPETA` (viene en Windows 10+ y Mac) y lee `word/document.xml`, `xl/sharedStrings.xml` o `ppt/slides/*.xml` ignorando las etiquetas.
-   - **.doc / .xls antiguos o PDF escaneados sin texto:** dilo al usuario; no inventes su contenido.
+   - **Imágenes (JPG, PNG):** con la herramienta Read, que las muestra; lee lo que diga la imagen (tablas, cantidades).
+   - **Texto (TXT, CSV):** con la herramienta Read.
+   - **.doc / .xls antiguos o PDF escaneados sin texto:** si no puedes leerlos, márcalos como no leídos (`leido: false`) con el motivo; no inventes su contenido.
 3. Guarda en el panel solo un resumen corto (nunca el documento): `update` en `bandeja/<codigo>` del campo
    ```
    anexosLeidos: {
      resumen: "2–4 frases: qué piden exactamente, presentación, concentraciones, plazos",
      puntos: ["requisito o dato clave", ...],    // máximo 8, frases cortas
-     documentos: ["nombre del anexo", ...],
+     documentos: [{nombre, tipo: "PDF" | "Word" | "Excel" | "Imagen" | "Texto" | "Otro", leido: true | false, nota: "solo si no se leyó: por qué"}],
+     items: [{descripcion, unidad, cantidad, documento}],   // los ítems con cantidades tal como los dicen los anexos
      leidoEn: <ahora ISO>
    }
    ```
+   - `documentos`: **todos** los anexos del proceso, leídos o no, para que el usuario vea qué se revisó.
+   - `items`: cada ítem que las especificaciones piden con su cantidad (descripción corta con presentación y concentración, unidad, cantidad como número, y de qué documento salió). Hasta 40 ítems; si hay más, los 40 más relevantes para los negocios del usuario. Si los anexos no traen cantidades, deja la lista vacía.
+
    Destaca especialmente lo que toque los productos del usuario (presentación, concentración, cantidad real en lotes globales, registro sanitario, plazo de entrega, garantías, requisitos raros como "centro de servicio autorizado").
 4. Borra los archivos descargados de `datos/anexos/CODIGO/` al terminar.
 

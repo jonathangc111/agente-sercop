@@ -17,7 +17,7 @@ El veredicto lo das tú, leyendo; no hay API ni fórmula. Sé concreto y honesto
    - el proceso tiene `detalle` (si no, corre antes el paso 1 de `detalle-sercop`);
    - la entrada no tiene `veredicto`, o el usuario pidió volver a analizar, o `reglasActualizado` o `aprendizajeActualizado` de ese negocio, o `anexosLeidos.leidoEn` del proceso, son posteriores a su `veredicto.analizadoEn`;
    - no están vencidos (`limite` ya pasó), salvo que el usuario lo pida.
-3. Si el proceso tiene `anexosLeidos`, úsalo: manda sobre la descripción del ítem.
+3. Si el proceso tiene `anexosLeidos`, úsalo: manda sobre la descripción del ítem, y sus `items` mandan sobre las cantidades del detalle.
 
 ## 2. Cómo decidir
 
@@ -48,12 +48,18 @@ Un `update` por proceso a `bandeja/<codigo>` con su `ifVersion` (del `db_list`),
   "riesgos":["…"],
   "requisitos":["…"],
   "pregunta":"Solo si decision es duda.",
+  "modelo":"Opus 5.5",
+  "conEspecificaciones":true,
+  "deEspecificaciones":{"items":[{"descripcion":"Alcohol antiséptico 70 % galón","unidad":"galón","cantidad":40,"documento":"ET-001.pdf"}],"total":40},
   "analizadoEn":"<ISO UTC>"
 }}}
 ```
 
 - `aplica` es `true` solo si `decision` es `aplica` (lo usan versiones viejas del panel).
 - Omite `pregunta` si no hay duda; `riesgos` y `requisitos` pueden ir vacíos.
+- `modelo`: el nombre del modelo que eres tú, el que está haciendo este análisis, tal como lo conoces (por ejemplo «Opus 5.5» o «Sonnet 5.5»). El usuario lo ve en el panel.
+- `conEspecificaciones`: `true` solo si usaste `anexosLeidos` en este análisis; si no, `false`.
+- `deEspecificaciones`: solo si usaste `anexosLeidos` y sus `items` traen cantidades. Pon ahí **los ítems de los anexos que son productos de este negocio**, con unidad y cantidad tal como dicen los anexos, y en `total` la suma de esas cantidades. Si ninguno es suyo, `items` vacío y `total` 0. Si no usaste anexos, omite el campo.
 - **No toques `estado`, `marcadoEn` ni `motivoUsuario`** de ninguna entrada. Si el usuario marcó «interesa» y tu veredicto es `no_aplica`, guárdalo igual y coméntaselo en el reporte (puede saber algo que tú no; el skill `aprender-sercop` lo convertirá en una lección si hay respaldo).
 - Hasta 50 ops por llamada, una llamada a la vez.
 

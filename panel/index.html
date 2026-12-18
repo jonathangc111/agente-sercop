@@ -119,6 +119,12 @@ input[type=search]{flex:1 1 220px}
 td.cod{font-variant-numeric:tabular-nums;user-select:all}
 .ver.si{color:var(--ok)}.ver.no{color:var(--no)}.ver.duda{color:var(--accink)}
 .ver p{margin:.2em 0 0;font-weight:400;color:var(--ink)}
+.vmeta{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:8px;font:500 13px Inter,sans-serif;color:var(--soft)}
+.spec.ok{color:var(--ok)}.spec.pend{color:var(--accink)}.spec.none{color:var(--soft)}
+.vspec{margin-top:10px;font-weight:400;color:var(--ink)}.vspec h5{margin:0 0 4px;font:600 14px Inter,sans-serif}
+.vspec table{border-collapse:collapse;width:100%;font-size:14px}.vspec th,.vspec td{text-align:left;padding:4px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+.vspec th{font-weight:600;background:var(--tint)}.vspec td.n,.vspec th.n{text-align:right;white-space:nowrap}.vspec tfoot td{font-weight:700;border-bottom:0}
+.vspec .dim{font-size:13px;color:var(--soft);margin:4px 0 0}
 .ver .q{display:block;margin-top:6px;padding:8px 10px;border-radius:10px;background:var(--tint);font-weight:500;color:var(--ink)}
 .card.v-aplica{border-left:5px solid var(--ok)}.card.v-duda{border-left:5px solid var(--acc)}
 .lv .vlink{all:unset;cursor:pointer;text-decoration:underline dotted;text-underline-offset:3px;min-height:32px}
@@ -435,10 +441,29 @@ const until=lim=>{const ms=lim-new Date(),h=Math.round(ms/36e5);
   if(ms<0)return'venció '+fmt(lim);if(ms<36e5)return'vence en '+Math.max(1,Math.round(ms/6e4))+' min';
   if(h<24)return'vence en '+h+' h';const dd=Math.round(ms/864e5);return'vence en '+dd+(dd==1?' día':' días')};
 const VTXT={aplica:'Te aplica',duda:'Tu agente tiene una duda',no_aplica:'No te aplica'};
-const verdict=(v,cod)=>{if(!v)return'';const k=dec(v),cls=k==='aplica'?'si':k==='duda'?'duda':'no';const txt=VTXT[k];
+const docsOf=a=>(a&&a.documentos||[]).map(x=>typeof x==='string'?{nombre:x,leido:true}:x||{});
+const specInfo=(v,d)=>{const anx=((d.detalle||{}).anexos||[]).length,a=d.anexosLeidos;
+  if(a){const usado=v.conEspecificaciones===true||(v.conEspecificaciones==null&&v.analizadoEn&&a.leidoEn&&v.analizadoEn>=a.leidoEn);
+    const docs=docsOf(a),ok=docs.filter(x=>x.leido!==false).length;
+    if(usado)return{cls:'ok',txt:'✓ Revisó las especificaciones técnicas'+(docs.length?' ('+ok+' de '+docs.length+(docs.length==1?' archivo)':' archivos)'):''),no:docs.filter(x=>x.leido===false)};
+    return{cls:'pend',txt:'⏳ Ya leyó las especificaciones técnicas: actualizará este veredicto en la próxima revisión',no:[]}}
+  if(anx)return{cls:'pend',txt:'⚠ Todavía no revisó las especificaciones técnicas ('+anx+(anx==1?' archivo adjunto)':' archivos adjuntos)'),no:[]};
+  return{cls:'none',txt:'Sin especificaciones técnicas adjuntas',no:[]}};
+const specTable=(rows,total)=>'<table><thead><tr><th>Descripción</th><th>Unidad</th><th class="n">Cantidad</th><th>Archivo</th></tr></thead><tbody>'
+  +rows.map(i=>'<tr><td>'+esc(i.descripcion)+'</td><td>'+esc(i.unidad||'')+'</td><td class="n">'+esc(i.cantidad!=null?num(i.cantidad):'')+'</td><td>'+esc(i.documento||'')+'</td></tr>').join('')+'</tbody>'
+  +(total!=null?'<tfoot><tr><td colspan="2">Total</td><td class="n">'+esc(num(total))+'</td><td></td></tr></tfoot>':'')+'</table>';
+const specBlock=(v,d)=>{const a=d.anexosLeidos,de=v.deEspecificaciones,all=(a&&a.items)||[];let h='';
+  if(de&&v.conEspecificaciones!==false){const it=de.items||[];
+    h+='<div class="vspec"><h5>Unidades tomadas de las especificaciones técnicas</h5>'+(it.length?specTable(it,de.total!=null?de.total:it.reduce((t,i)=>t+(+i.cantidad||0),0)):'<p class="dim">Las especificaciones no piden productos de este negocio.</p>')+'</div>'}
+  if(all.length&&(!de||(de.items||[]).length!==all.length))h+='<details class="ana"><summary>Ver todos los ítems de las especificaciones ('+all.length+')</summary><div class="vspec">'+specTable(all,null)+'</div></details>';
+  const no=specInfo(v,d).no||[];if(no.length)h+='<p class="dim" style="font-weight:400">No se pudo leer: '+esc(no.map(x=>x.nombre+(x.nota?' ('+x.nota+')':'')).join(' · '))+'</p>';
+  return h};
+const verdict=(v,d)=>{if(!v)return'';const cod=d.codigo,k=dec(v),cls=k==='aplica'?'si':k==='duda'?'duda':'no';const txt=VTXT[k];const si=specInfo(v,d);
   const conf=v.confianza?' · confianza '+esc(v.confianza):'';
   const li=(t,a)=>a&&a.length?'<p><b>'+t+'</b></p><ul>'+a.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>':'';
-  return'<div class="ver '+cls+'">'+txt+conf+(cod?' · <span class="vcod" title="Código de la ínfima cuantía">'+esc(cod)+'</span><button type="button" class="cp" data-copy="'+esc(cod)+'">Copiar</button>':'')+'<p>'+esc(v.motivo)+'</p>'+(v.pregunta?'<span class="q">'+esc(v.pregunta)+' Respóndele marcando «Me interesa» o «Descartar».</span>':'')+'</div>'
+  return'<div class="ver '+cls+'">'+txt+conf+(cod?' · <span class="vcod" title="Código de la ínfima cuantía">'+esc(cod)+'</span><button type="button" class="cp" data-copy="'+esc(cod)+'">Copiar</button>':'')+'<p>'+esc(v.motivo)+'</p>'+(v.pregunta?'<span class="q">'+esc(v.pregunta)+' Respóndele marcando «Me interesa» o «Descartar».</span>':'')
+    +'<div class="vmeta"><span class="spec '+si.cls+'">'+esc(si.txt)+'</span><span>'+esc(v.modelo?'Analizado con '+v.modelo+(v.analizadoEn?' · '+fmt(new Date(v.analizadoEn)):''):v.analizadoEn?'Analizado el '+fmt(new Date(v.analizadoEn)):'')+'</span></div>'
+    +specBlock(v,d)+'</div>'
     +((v.tuyos||[]).length||(v.riesgos||[]).length||(v.requisitos||[]).length?'<details class="ana"><summary>Ver análisis completo</summary>'+li('Lo que piden de lo tuyo',v.tuyos)+li('Riesgos',v.riesgos)+li('Requisitos clave',v.requisitos)+'</details>':'')};
 const card=d=>{const urg=d._lim&&d._lim-new Date()<864e5&&isOpen(d);
   const link=/^https:\/\//.test(d.enlace||'')?'<a class="btn" href="'+esc(d.enlace)+'" target="_blank" rel="noopener" data-act="open" data-id="'+esc(d.codigo)+'">Abrir en el portal</a>':'';
@@ -447,7 +472,7 @@ const card=d=>{const urg=d._lim&&d._lim-new Date()<864e5&&isOpen(d);
   +'<h3>'+esc(d.objeto)+'</h3>'
   +'<div class="meta">'+esc(d.entidad)+(d.provincia?' · '+esc(d.provincia)+(d.canton&&!String(d.provincia).includes(d.canton)?' – '+esc(d.canton):''):'')+'</div>'
   +'<div class="tags">'+(d.palabras||[]).map(p=>'<span class="tag">'+esc(String(p).trim())+'</span>').join('')+'<span class="tag" title="Código de necesidad">'+esc(d.codigo)+'</span></div>'
-  +uniLine(d)+verdict(d.veredicto,d.codigo)+(d.estado==='interesa'&&pendAnx(d)&&isOpen(d)?'<div class="uni">📄 Leerá sus anexos en la próxima revisión</div>':'')
+  +uniLine(d)+verdict(d.veredicto,d)+(d.estado==='interesa'&&pendAnx(d)&&isOpen(d)?'<div class="uni">📄 Leerá sus anexos en la próxima revisión</div>':'')
   +(d.detalle||d.anexosLeidos?'<details class="ana"><summary>'+detLabel(d)+'</summary>'+detHTML(d)+'</details>':'')
   +'<div class="acts">'+link
   +'<button class="btn'+(d.estado==='interesa'?' on':'')+'" data-act="int" data-id="'+esc(d.codigo)+'" aria-pressed="'+(d.estado==='interesa')+'">'+(d.estado==='interesa'?'Me interesa ✓':'Me interesa')+'</button>'
@@ -470,8 +495,8 @@ const renderNext=()=>{const el=$('nextRun');if(!el)return;if(!rev||!bReady){el.h
   el.textContent=t+'.'};
 setInterval(renderNext,60000);
 const num=n=>Number(n||0).toLocaleString('es-EC',{maximumFractionDigits:2});
-const uniTxt=d=>{const v=d.veredicto;if(v&&v.unidadesTuyas!=null)return v.unidadesTuyas?num(v.unidadesTuyas)+' u tuyas':'—';const t=d.detalle;if(!t)return'';if(t.loteGlobal)return'Lote global';const n=(t.items||[]).length;return num(t.unidades)+' u · '+(t.coinciden||[]).length+'/'+n+' ítems'};
-const uniLine=d=>{const v=d.veredicto;if(v&&v.unidadesTuyas!=null)return!v.unidadesTuyas?'':'<div class="uni">De lo que fabricas: '+esc(num(v.unidadesTuyas))+' unidades</div>';const t=d.detalle;if(!t)return'';const n=(t.items||[]).length;
+const uniTxt=d=>{const v=d.veredicto;if(v&&v.deEspecificaciones&&v.conEspecificaciones!==false&&v.deEspecificaciones.total!=null)return v.deEspecificaciones.total?num(v.deEspecificaciones.total)+' u tuyas 📄':'—';if(v&&v.unidadesTuyas!=null)return v.unidadesTuyas?num(v.unidadesTuyas)+' u tuyas':'—';const t=d.detalle;if(!t)return'';if(t.loteGlobal)return'Lote global';const n=(t.items||[]).length;return num(t.unidades)+' u · '+(t.coinciden||[]).length+'/'+n+' ítems'};
+const uniLine=d=>{const v=d.veredicto;if(v&&v.deEspecificaciones&&v.conEspecificaciones!==false&&v.deEspecificaciones.total)return'<div class="uni">De lo que fabricas: '+esc(num(v.deEspecificaciones.total))+' unidades, según las especificaciones técnicas</div>';if(v&&v.unidadesTuyas!=null)return!v.unidadesTuyas?'':'<div class="uni">De lo que fabricas: '+esc(num(v.unidadesTuyas))+' unidades</div>';const t=d.detalle;if(!t)return'';const n=(t.items||[]).length;
   return t.loteGlobal?'<div class="uni glob">Lote global de 1 ítem: las cantidades reales están en los anexos</div>'
   :'<div class="uni">Tus productos: '+esc(num(t.unidades))+' unidades · '+esc((t.coinciden||[]).length)+' de '+esc(n)+' ítems</div>'};
 const detLabel=d=>{const t=d.detalle||{};return'Ver ítems ('+((t.items||[]).length)+') y anexos ('+((t.anexos||[]).length)+')'};
@@ -490,12 +515,12 @@ const TW=COLS.reduce((a,c)=>a+c[1],0);
 const row=d=>{const urg=d._lim&&d._lim-new Date()<864e5&&isOpen(d),v=d.veredicto,id=esc(d.codigo);
   const prov=(d.provincia||'')+(d.canton&&!String(d.provincia||'').includes(d.canton)?' – '+d.canton:'');
   const pal=(d.palabras||[]).map(p=>String(p).trim()).join(', ');
-  const ver=v?{aplica:'Te aplica',duda:'Duda',no_aplica:'No aplica'}[dec(v)]:'';
+  const ver=v?{aplica:'Te aplica',duda:'Duda',no_aplica:'No aplica'}[dec(v)]+(specInfo(v,d).cls==='ok'?' 📄':''):'';
   const td=(t,c)=>'<td'+(c?' class="'+c+'"':'')+' title="'+esc(t)+'">'+esc(t)+'</td>';
   const link=/^https:\/\//.test(d.enlace||'')?'<a class="sb" href="'+esc(d.enlace)+'" target="_blank" rel="noopener" data-act="open" data-id="'+id+'">Abrir</a>':'';
   return'<tr class="'+esc(d.estado)+'">'+td(d._lim?fmt(d._lim):'')+td(d._lim?until(d._lim).replace(/^vence en /,'en '):'',urg?'urg':'')+(v?'<td class="v-'+esc(dec(v))+' vc" title="'+esc(v.motivo||'')+'"><button class="vlink" data-act="det" data-id="'+id+'">'+esc(ver)+'</button></td>':td(''))+td(d.objeto)+td(d.codigo,'cod')+td(d.entidad)+td(prov)+td(pal)+td(uniTxt(d),d.detalle&&d.detalle.loteGlobal?'urg':'')
   +'<td class="ac">'+link+(d.detalle||d.anexosLeidos||d.veredicto?'<button class="sb" data-act="det" data-id="'+id+'" aria-expanded="'+openRows.has(d.codigo)+'">'+(openRows.has(d.codigo)?'Ocultar':'Ver detalle')+'</button>':'')+'<button class="sb'+(d.estado==='interesa'?' on':'')+'" data-act="int" data-id="'+id+'" aria-pressed="'+(d.estado==='interesa')+'">Me interesa</button>'
-  +(d.estado==='descartada'?'<button class="sb" data-act="restore" data-id="'+id+'">Recuperar</button>':'<button class="sb" data-act="desc" data-id="'+id+'">Descartar</button>')+'</td></tr>'+(openRows.has(d.codigo)?'<tr class="sub"><td colspan="'+COLS.length+'"><div class="det">'+verdict(v,d.codigo)+'</div>'+detHTML(d)+'</td></tr>':'')};
+  +(d.estado==='descartada'?'<button class="sb" data-act="restore" data-id="'+id+'">Recuperar</button>':'<button class="sb" data-act="desc" data-id="'+id+'">Descartar</button>')+'</td></tr>'+(openRows.has(d.codigo)?'<tr class="sub"><td colspan="'+COLS.length+'"><div class="det">'+verdict(v,d)+'</div>'+detHTML(d)+'</td></tr>':'')};
 const table=g=>'<div class="scroll tbl"><table class="lv" style="width:max(100%,'+TW+'px)"><colgroup>'+COLS.map(c=>'<col style="width:'+c[1]+'px">').join('')+'</colgroup><thead><tr>'+COLS.map(c=>'<th>'+c[0]+'</th>').join('')+'</tr></thead><tbody>'+g.map(row).join('')+'</tbody></table></div>';
 const hid=d=>!!curN().ocultarNoAplica&&dec(d.veredicto)==='no_aplica'&&d.estado!=='interesa';
 const SHOWN=()=>items.filter(d=>!hid(d));
