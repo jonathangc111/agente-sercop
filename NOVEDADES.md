@@ -1,5 +1,11 @@
 # Novedades del agente SERCOP
 
+## 2.2.0
+Nueva bandeja «Aplicar» para dar seguimiento a las ínfimas que vas a cotizar.
+- Nuevo estado **«Aplicar»**: en cualquier ínfima de tu bandeja (nueva o marcada «Me interesa») pulsa «Aplicar» y pasa a su propia bandeja, **Aplicar**, separada de las demás, para darle seguimiento. Esa bandeja se ve en lista, con fecha límite, veredicto, objeto, entidad, provincia y, por cada ínfima, sus artículos con unidad de medida y total de unidades (de las especificaciones técnicas si ya se leyeron; si no, del portal). Si te equivocas, pulsa «Aplicando ✓» y vuelve como «Me interesa».
+- Nuevo ajuste por negocio **«Agrupar ítems al aplicar»** en Reglas del negocio. En la bandeja «Aplicar»: apagado, ves cada artículo en su fila; encendido, una sola fila por ínfima con su ítem general y el total de unidades.
+- Las especificaciones técnicas de cada ínfima se leen **una sola vez**: el agente guarda en tu panel, con el código de la ínfima, cada artículo con su nombre, número de unidades y unidad de medida, y después usa lo guardado en vez de volver a leer los archivos.
+
 ## 2.1.0
 Veredictos más claros sobre las especificaciones técnicas.
 - Cada veredicto dice **con qué modelo se analizó** (Opus o Sonnet) y cuándo.

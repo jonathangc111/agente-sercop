@@ -62,6 +62,8 @@ El detalle es común a todos los negocios: se trae una sola vez por proceso. Nun
 
 ## 2. Leer los anexos (bajo pedido del usuario, o en la revisión automática si `ajustes/revision.leerAnexos` lo permite)
 
+**Se leen una sola vez por proceso.** Lo leído queda guardado en el panel, en `bandeja/<codigo>.anexosLeidos`, identificado por el código de la ínfima. Antes de descargar nada, revisa ese campo: si ya existe, **no vuelvas a leer los anexos**; usa lo guardado (ítems, unidades, resumen) para el detalle, el veredicto y lo que le cuentes al usuario. Solo se vuelven a leer si el usuario lo pide expresamente («vuelve a leer los anexos de …») o si el portal agregó anexos nuevos que no están en `anexosLeidos.documentos`; en ese caso lee solo los nuevos y suma sus ítems a los guardados.
+
 1. Descarga cada anexo, uno por uno con pausa, a `datos/anexos/CODIGO/`:
    ```
    curl.exe -s -m 120 -A "Mozilla/5.0" -J -O --output-dir "datos/anexos/CODIGO" "ENLACE_COMPLETO"
@@ -79,12 +81,12 @@ El detalle es común a todos los negocios: se trae una sola vez por proceso. Nun
      resumen: "2–4 frases: qué piden exactamente, presentación, concentraciones, plazos",
      puntos: ["requisito o dato clave", ...],    // máximo 8, frases cortas
      documentos: [{nombre, tipo: "PDF" | "Word" | "Excel" | "Imagen" | "Texto" | "Otro", leido: true | false, nota: "solo si no se leyó: por qué"}],
-     items: [{descripcion, unidad, cantidad, documento}],   // los ítems con cantidades tal como los dicen los anexos
+     items: [{descripcion, unidad, cantidad, documento}],   // cada artículo tal como lo piden los anexos
      leidoEn: <ahora ISO>
    }
    ```
    - `documentos`: **todos** los anexos del proceso, leídos o no, para que el usuario vea qué se revisó.
-   - `items`: cada ítem que las especificaciones piden con su cantidad (descripción corta con presentación y concentración, unidad, cantidad como número, y de qué documento salió). Hasta 40 ítems; si hay más, los 40 más relevantes para los negocios del usuario. Si los anexos no traen cantidades, deja la lista vacía.
+   - `items`: **cada artículo o ítem** que piden las especificaciones: `descripcion` = el nombre específico del artículo como lo dice el documento (con presentación y concentración si las trae), `cantidad` = número de unidades (número, o `null` si no lo dice), `unidad` = unidad de medida (`null` si no la dice), `documento` = de qué archivo salió. Guarda todos los ítems (hasta 150); si hay más, los 150 más relevantes para los negocios del usuario y dilo en `puntos`. Si los anexos no nombran artículos, deja la lista vacía.
 
    Destaca especialmente lo que toque los productos del usuario (presentación, concentración, cantidad real en lotes globales, registro sanitario, plazo de entrega, garantías, requisitos raros como "centro de servicio autorizado").
 4. Borra los archivos descargados de `datos/anexos/CODIGO/` al terminar.

@@ -88,7 +88,7 @@ Cuando corres como revisión automática (lanzada por la tarea programada «Revi
 - **Al empezar**, haz `merge` en `ajustes/estado` con `{enCurso: <ahora ISO>}`: el panel muestra «Revisando…».
 - Haz una **revisión completa**: todas las palabras activas de todos los negocios, el detalle de los procesos nuevos y su veredicto (`analizar-sercop`).
 - **Anexos:** toma los procesos vigentes que tengan anexos y todavía no tengan `anexosLeidos`, en este orden, **como máximo 5 en total**:
-  1. los que el usuario marcó `estado: "interesa"` en algún negocio (es un pedido explícito suyo: van siempre, aunque `leerAnexos` esté apagado o el veredicto sea `no_aplica`);
+  1. los que el usuario marcó `estado: "aplicar"` o `"interesa"` en algún negocio (primero los de «aplicar») (es un pedido explícito suyo: van siempre, aunque `leerAnexos` esté apagado o el veredicto sea `no_aplica`);
   2. si `ajustes/revision.leerAnexos` no es `false`, los que tienen veredicto `aplica` o `duda` en algún negocio donde no estén descartados.
 
   Dentro de cada grupo, del que vence antes al que vence después. Para cada uno, sigue la parte 2 de `detalle-sercop` (los anexos se leen una sola vez) y luego **rehaz su veredicto en cada negocio del proceso** con `analizar-sercop`, ahora con lo que dicen los anexos. Los que no alcancen quedan para la siguiente revisión.
