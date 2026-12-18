@@ -1,6 +1,14 @@
 {
  "nombre": "Ejemplo",
  "descripcion": "Plantilla de ejemplo: muestra el formato. Copia este archivo con otro nombre para crear la plantilla de tu empresa.",
+ "datos": {
+  "ruc": "0000000000001",
+  "razonSocial": "Nombre legal de la empresa",
+  "direccion": "Dirección de la empresa",
+  "telefono": "0999999999",
+  "email": "ventas@empresa.com",
+  "emailCotizador": "cotizaciones@empresa.com"
+ },
  "palabras": [
   {
    "texto": "ejemplo de producto",

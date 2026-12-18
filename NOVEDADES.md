@@ -6,6 +6,7 @@ Veredictos más claros sobre las especificaciones técnicas.
 - Un indicador muestra si tu agente **revisó las especificaciones técnicas** adjuntas (cuántos archivos de cuántos), si aún no las revisó o si no hay archivos. Si un archivo no se pudo leer, dice cuál y por qué.
 - Nueva sección **«Unidades tomadas de las especificaciones técnicas»**: los ítems de los archivos adjuntos que son tuyos, con unidad, cantidad, de qué archivo salió y el total. También puedes ver todos los ítems que piden los archivos.
 - Ahora también lee imágenes y archivos de texto adjuntos, además de PDF, Word y Excel.
+- Nueva sección **«Datos de la empresa»** en Reglas del negocio, para cada negocio: RUC, razón social, dirección, teléfono, email y email cotizador. Vienen con valores por defecto: cámbialos por los tuyos.
 
 ## 2.0.0
 Varios negocios en un mismo panel.

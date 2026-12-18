@@ -31,6 +31,10 @@ header p{margin:.4em 0 0;color:var(--skyink);opacity:.85}
 .biz button{min-height:42px;padding:0 16px;border-radius:21px;border:1.5px solid var(--skyink);background:transparent;color:var(--skyink);font:600 15px Inter,sans-serif;cursor:pointer}
 .biz button[aria-pressed=true]{background:var(--skyink);color:var(--sky)}
 .biz button i{font-style:normal;font-weight:500;opacity:.8;margin-left:6px}
+.empresa{max-width:900px;margin:8px 0 26px;display:grid;gap:10px}.empresa h3{font-size:22px}
+.egrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:10px 14px}
+.egrid label{display:grid;gap:4px;font:600 14px Inter,sans-serif}.egrid .wide{grid-column:1/-1}
+.ewarn{font-size:14px;color:var(--accink);min-height:1.2em}
 .bizset{max-width:900px;margin-top:34px;display:grid;gap:10px}.bizset h3{font-size:22px}
 .bizl{list-style:none;padding:0;margin:0;display:grid;gap:8px}
 .bizl li{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.bizl input{flex:1 1 240px}
@@ -51,7 +55,7 @@ section[hidden]{display:none}
 .chip{min-height:44px;padding:0 16px;border-radius:22px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:500 15px Inter,sans-serif;cursor:pointer}
 .chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .chip i{font-style:normal;opacity:.7;margin-left:6px}
-input[type=search],input[type=text],textarea{font:16px Inter,sans-serif;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px;min-height:44px}
+input[type=search],input[type=text],input[type=email],input[type=tel],textarea{font:16px Inter,sans-serif;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px;min-height:44px}
 input[type=search]{flex:1 1 220px}
 .grp{margin-top:22px}
 .grp>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:12px;min-height:44px;border-radius:10px}
@@ -238,6 +242,20 @@ textarea{width:100%;min-height:45vh;line-height:1.6;resize:vertical}
 
   <section id="reglas" hidden>
     <h2>Reglas del negocio<span class="bizn"></span></h2>
+    <div class="empresa" id="empresa">
+      <h3>Datos de la empresa</h3>
+      <div class="egrid">
+        <label>RUC<input type="text" data-k="ruc" inputmode="numeric" maxlength="13" autocomplete="off"></label>
+        <label>Razón social<input type="text" data-k="razonSocial" autocomplete="off"></label>
+        <label class="wide">Dirección<input type="text" data-k="direccion" autocomplete="off"></label>
+        <label>Teléfono<input type="tel" data-k="telefono" autocomplete="off"></label>
+        <label>Email<input type="email" data-k="email" autocomplete="off"></label>
+        <label>Email cotizador<input type="email" data-k="emailCotizador" autocomplete="off"></label>
+      </div>
+      <div class="ewarn" id="eWarn" aria-live="polite"></div>
+      <div class="saved" id="eSaved" aria-live="polite"></div>
+    </div>
+    <h3 style="font-size:22px">Reglas</h3>
     <p class="note">Escribe, como se lo explicarías a un colega, qué te conviene y qué no: qué vendes, cantidades mínimas, a dónde puedes entregar, requisitos que no cumples. Tu agente usará este texto para decirte si un proceso te aplica. Se guarda solo.</p>
     <textarea id="rules" aria-label="Reglas del negocio" placeholder="Quiénes somos: …&#10;&#10;Qué vendemos: …&#10;&#10;Nos interesa: …&#10;&#10;No nos interesa / nos descalifica: …&#10;&#10;Capacidad y límites (cantidades, plazos): …&#10;&#10;Cobertura (provincias a las que entregamos): …&#10;&#10;Condiciones comerciales (formas de pago aceptables): …&#10;&#10;Señales de alerta: …"></textarea>
     <div class="saved" id="saved" aria-live="polite"></div>
@@ -340,8 +358,20 @@ const migrar=async()=>{if(migrando||!db||!nReady||negs.length||!bReady||!wReady|
     status('');toast('Tu panel se actualizó: tus datos quedaron en el negocio «Mi negocio». Cámbiale el nombre en Reglas del negocio → Tus negocios.');
   }catch(e){status('No se pudo terminar de actualizar tu panel. Ciérralo y vuelve a abrirlo para reintentar.')}
   migrando=false};
-const renderAll=()=>{project();renderBiz();renderList();renderWords();renderRules()};
-const setNeg=id=>{if(id===CID())return;flushRules();cur=id;ls.set('panelNegocio',id);openRows.clear();query='';$('q').value='';rulesDirty=false;renderAll()};
+const DEFDATOS=n=>({ruc:'0000000000001',razonSocial:n.nombre||'Mi empresa',direccion:'Por completar',telefono:'Por completar',email:'ventas@empresa.com',emailCotizador:'cotizaciones@empresa.com'});
+const datosOf=n=>({...DEFDATOS(n),...(n.datos||{})});
+const seeded=new Set();
+const seedDatos=()=>{if(!db)return;negs.forEach(n=>{if(!n.datos&&!seeded.has(n.id)){seeded.add(n.id);saveNeg(n.id,{datos:DEFDATOS(n)}).catch(()=>seeded.delete(n.id))}})};
+const avisoDatos=d=>{const w=[];if(!/^\d{13}$/.test(d.ruc||''))w.push('El RUC debe tener 13 dígitos.');
+  ['email','emailCotizador'].forEach(k=>{if(d[k]&&!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(d[k]))w.push((k==='email'?'El email':'El email cotizador')+' no parece válido.')});return w.join(' ')};
+let datosT=0,datosFor=null;
+const leerDatos=()=>{const d={};document.querySelectorAll('#empresa [data-k]').forEach(x=>d[x.dataset.k]=x.value.trim());return d};
+const renderDatos=()=>{if(datosFor)return;const d=datosOf(curN());document.querySelectorAll('#empresa [data-k]').forEach(i=>{if(document.activeElement!==i)i.value=d[i.dataset.k]||''});$('eWarn').textContent=avisoDatos(d)};
+const flushDatos=()=>{if(!datosFor)return;clearTimeout(datosT);const id=datosFor,d=leerDatos();datosFor=null;saveNeg(id,{datos:d}).catch(fail)};
+$('empresa').addEventListener('input',e=>{if(!e.target.closest('[data-k]')||!db)return;datosFor=CID();$('eSaved').textContent='Guardando…';$('eWarn').textContent=avisoDatos(leerDatos());clearTimeout(datosT);
+  datosT=setTimeout(()=>{const id=datosFor,d=leerDatos();datosFor=null;if(!id)return;saveNeg(id,{datos:d}).then(()=>{$('eSaved').textContent='Guardado '+new Date().toLocaleTimeString('es-EC',{hour:'2-digit',minute:'2-digit'})}).catch(e=>{$('eSaved').textContent='';fail(e)})},900)});
+const renderAll=()=>{project();renderBiz();renderList();renderWords();renderRules();renderDatos()};
+const setNeg=id=>{if(id===CID())return;flushRules();flushDatos();if($('empresa').contains(document.activeElement))document.activeElement.blur();$('eSaved').textContent='';cur=id;ls.set('panelNegocio',id);openRows.clear();query='';$('q').value='';rulesDirty=false;renderAll()};
 $('biz').addEventListener('click',e=>{const b=e.target.closest('[data-n]');if(b)setNeg(b.dataset.n)});
 let delArm=null,delT=0;
 $('bizList').addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b||!db)return;const id=b.closest('[data-n]').dataset.n,n=NB().find(x=>x.id===id);if(!n)return;
@@ -355,7 +385,7 @@ $('bizForm').addEventListener('submit',e=>{e.preventDefault();if(!db)return;cons
   if(NB().some(n=>(n.nombre||'').toLowerCase()===nombre.toLowerCase())){toast('Ya tienes un negocio con ese nombre.');return}
   const id='n'+Date.now().toString(36),orden=NB().reduce((m,n)=>Math.max(m,n.orden||0),0)+1,now=new Date().toISOString();
   const first=negs.length?Promise.resolve():db.doc('negocios/principal').set({nombre:'Mi negocio',orden:1,reglas:legacyRules,reglasActualizado:now,ocultarNoAplica:false});
-  first.then(()=>db.doc('negocios/'+id).set({nombre,orden,reglas:'',reglasActualizado:now,ocultarNoAplica:false})).then(()=>{$('bizNew').value='';flushRules();cur=id;ls.set('panelNegocio',id);renderAll();toast('Agregaste «'+nombre+'». Ahora agrega sus palabras y sus reglas.')}).catch(fail)});
+  first.then(()=>db.doc('negocios/'+id).set({nombre,orden,reglas:'',reglasActualizado:now,ocultarNoAplica:false,datos:DEFDATOS({nombre})})).then(()=>{$('bizNew').value='';flushRules();flushDatos();cur=id;ls.set('panelNegocio',id);renderAll();toast('Agregaste «'+nombre+'». Ahora agrega sus palabras y sus reglas.')}).catch(fail)});
 
 /* ---------- navegación ---------- */
 const views=['bandeja','palabras','reglas','revision'];
@@ -617,7 +647,7 @@ const start=async()=>{
   if(!db){clearTimeout(timer);status('Abre este panel desde Claude con tu sesión iniciada para ver tus datos.');return}
   let loaded=0;const ok=snap=>{if(!snap.metadata.fromCache&&++loaded>=3){clearTimeout(timer);status('')}};
   const err=e=>{clearTimeout(timer);status('No se pudo leer tu panel ('+e.code+').')};
-  db.collection('negocios').orderBy('orden').onSnapshot(s=>{negs=s.docs.map(x=>({id:x.id,...x.data()}));nReady=true;renderAll();migrar()},()=>{});
+  db.collection('negocios').orderBy('orden').onSnapshot(s=>{negs=s.docs.map(x=>({id:x.id,...x.data()}));nReady=true;renderAll();migrar();seedDatos()},()=>{});
   db.doc('ajustes/bandeja').onSnapshot(s=>{legacy.ocultar=!!(s.exists&&s.data().ocultarNoAplica);legacy.bOk=true;migrar()},()=>{});
   db.doc('ajustes/aprendizaje').onSnapshot(s=>{legacy.aprAt=s.exists?s.data().actualizado||null:null;legacy.aOk=true;migrar()},()=>{});
   db.collection('bandeja').onSnapshot(s=>{raw=s.docs.map(x=>x.data());project();bReady=true;renderBiz();renderList();ok(s);migrar()},err);
