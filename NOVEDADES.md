@@ -1,5 +1,8 @@
 # Novedades del agente SERCOP
 
+## 2.3.0
+- Nuevo botón **«Exportar a Excel»** en la bandeja «Aplicar»: descarga la misma tabla que ves en pantalla (con tu búsqueda y el ajuste «Agrupar ítems al aplicar»), con el código del proceso como primera columna.
+
 ## 2.2.0
 Nueva bandeja «Aplicar» para dar seguimiento a las ínfimas que vas a cotizar.
 - Nuevo estado **«Aplicar»**: en cualquier ínfima de tu bandeja (nueva o marcada «Me interesa») pulsa «Aplicar» y pasa a su propia bandeja, **Aplicar**, separada de las demás, para darle seguimiento. Esa bandeja se ve en lista, con fecha límite, veredicto, objeto, entidad, provincia y, por cada ínfima, sus artículos con unidad de medida y total de unidades (de las especificaciones técnicas si ya se leyeron; si no, del portal). Si te equivocas, pulsa «Aplicando ✓» y vuelve como «Me interesa».

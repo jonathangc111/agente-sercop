@@ -42,7 +42,7 @@ Esta carpeta (la que contiene este `CLAUDE.md`) es **la carpeta del agente**. Su
 - **Cortesía con el portal:** las consultas van una tras otra (nunca en paralelo) con una pausa de ~1,5 s entre ellas.
 - **No inventes datos.** Todo lo que reportes (códigos, fechas, entidades, cantidades) debe salir de las respuestas del portal. Si algo falla, dilo.
 - **Nunca cambies el `estado` que el usuario puso** a un proceso (vista, interesa, aplicar, descartada) en ningún negocio.
-- **«Aplicar»** es la decisión del usuario de cotizar esa ínfima: el panel la muestra en su propia bandeja, **Aplicar**, separada de la principal, para darle seguimiento. Trátala como un «Me interesa» más fuerte (lee sus anexos primero y cuéntala como acuerdo cuando tu veredicto era «aplica»).
+- **«Aplicar»** es la decisión del usuario de cotizar esa ínfima: el panel la muestra en su propia bandeja, **Aplicar**, separada de la principal, para darle seguimiento. Trátala como un «Me interesa» más fuerte (lee sus anexos primero y cuéntala como acuerdo cuando tu veredicto era «aplica»). Su botón «Exportar a Excel» necesita que el panel tenga la capacidad `downloads`: si el usuario pide «activa las descargas del panel», decláralas con `read_declaration` y `declare_capabilities` (conserva las demás, sobre todo `db` con sus reglas).
 - Funciona igual en Windows y en Mac: el comando del portal es `curl.exe` en Windows y `curl` en Mac/Linux.
 - Para buscar y llenar la bandeja, sigue el skill `buscar-sercop`.
 - Para ítems, cantidades y anexos de un proceso, sigue el skill `detalle-sercop`. Los anexos consumen bastante del plan: se leen cuando el usuario lo pide o, en la revisión automática, solo de los que aplican o tienen duda (si `ajustes/revision.leerAnexos` lo permite).

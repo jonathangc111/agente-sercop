@@ -41,9 +41,9 @@ Copia desde `agente-sercop-main/` a la carpeta del agente, reemplazando:
 
 ## 4. Actualizar su panel
 
-1. Lee `mi-panel.json` (slug). Con `get_artifact` obtén la `version` viva y su modo `read`.
+1. Lee `mi-panel.json` (slug). Con `read_declaration` obtén la `version` viva, su modo `read` y las capacidades declaradas. Si falta `db` o `downloads`, decláralas antes de publicar con `declare_capabilities`, como en `instalar-sercop` (paso 2.2), **conservando** las que ya tenga; usa la `version` que devuelva.
 2. Publica el panel nuevo con `publish_files`: `slug`, `base_version` = esa versión, `files` = `[{as: "index.html", path: <ruta absoluta a panel/index.html>}]`, y `shared_live` si `read` no es `owner`. No cambies título ni icono.
-3. Si el resultado no trae la capacidad `db`, vuelve a declararla como en `instalar-sercop` (paso 2.2).
+3. Si el resultado no trae las capacidades `db` y `downloads`, vuelve a declararlas como en `instalar-sercop` (paso 2.2).
 
 ## 4b. Pasar los datos a la versión 2 (varios negocios)
 

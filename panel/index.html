@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mi panel SERCOP</title>
-<meta name="claude:search" content="Panel personal para seguir necesidades de contratación pública (ínfimas cuantías) del SERCOP de Ecuador. Muestra una bandeja de procesos agrupados en secciones plegables por cercanía de la fecha límite, que se ve como tarjetas o como una tabla de filas y columnas, con los ítems solicitados, unidades y anexos de cada proceso, un veredicto del agente (te aplica, duda o no te aplica) según las reglas del negocio, con acciones para marcar interés o descartar, y permite editar las palabras de búsqueda y las reglas del negocio. Funciona como una bandeja de entrada de oportunidades de compras públicas.">
+<meta name="claude:search" content="Panel personal para seguir necesidades de contratación pública (ínfimas cuantías) del SERCOP de Ecuador. Muestra una bandeja de procesos agrupados en secciones plegables por cercanía de la fecha límite, que se ve como tarjetas o como una tabla de filas y columnas, con los ítems solicitados, unidades y anexos de cada proceso, un veredicto del agente (te aplica, duda o no te aplica) según las reglas del negocio, con acciones para marcar interés, aplicar o descartar; las que se van a aplicar tienen su propia tabla tipo hoja de cálculo, que se exporta a Excel. También permite editar las palabras de búsqueda y las reglas del negocio. Funciona como una bandeja de entrada de oportunidades de compras públicas.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700&family=Inter:wght@400;500;600&display=swap">
 <style>
@@ -146,6 +146,7 @@ td.cod{font-variant-numeric:tabular-nums;user-select:all}
 .acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
 .btn{min-height:44px;padding:0 16px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:600 15px Inter,sans-serif;cursor:pointer;display:inline-flex;align-items:center;text-decoration:none}
 .btn.pri{background:var(--acc);border-color:var(--acc);color:#1d0d00}
+.btn:disabled{opacity:.5;cursor:default}
 .btn.on{background:var(--ok);border-color:var(--ok);color:var(--bg)}
 .empty{border:2px dashed var(--line);border-radius:18px;padding:clamp(24px,5vw,48px);text-align:center;max-width:720px;margin:20px auto}
 .empty h2{font-size:26px;margin-bottom:8px}
@@ -241,6 +242,7 @@ textarea{width:100%;min-height:45vh;line-height:1.6;resize:vertical}
     <div class="bar">
       <h2 style="margin-right:auto">Aplicar<span class="bizn"></span></h2>
       <input type="search" id="qA" placeholder="Buscar por objeto, entidad, provincia o código" aria-label="Buscar en Aplicar">
+      <button type="button" class="btn" id="xls" disabled>Exportar a Excel</button>
     </div>
     <p class="note">Las ínfimas que decidiste aplicar, separadas de tu bandeja, para darles seguimiento. Si te equivocas, pulsa «Aplicando ✓» y vuelve a tu bandeja como «Me interesa».</p>
     <div id="aplList"></div>
@@ -595,11 +597,46 @@ const renderHide=()=>{renderAgr();const ocultar=!!curN().ocultarNoAplica;$('oNoA
   $('oNoAc').textContent=ocultar?(n?(n==1?'Ahora hay 1 proceso oculto.':'Ahora hay '+n+' procesos ocultos.')+' Apaga este ajuste para volver a verlos.':'Ahora no hay procesos ocultos.'):''};
 const aplBtn=(d,c)=>d.estado==='descartada'?'':'<button class="'+c+' apl'+(d.estado==='aplicar'?' on':'')+'" data-act="apl" data-id="'+esc(d.codigo)+'" aria-pressed="'+(d.estado==='aplicar')+'" title="'+(d.estado==='aplicar'?'Devolverla a tu bandeja como «Me interesa»':'Pasarla a la bandeja «Aplicar»')+'">'+(d.estado==='aplicar'?'Aplicando ✓':'Aplicar')+'</button>';
 let queryA='';
-const renderApl=()=>{const a=items.filter(d=>d.estado==='aplicar');
+const aplVis=()=>items.filter(d=>{if(d.estado!=='aplicar')return false;if(!queryA)return true;const t=strip([d.objeto,d.entidad,d.provincia,d.canton,d.codigo,(d.palabras||[]).join(' ')].join(' ').toLowerCase());return t.includes(queryA)}).sort((x,y)=>(x._lim||0)-(y._lim||0));
+const provTxt=d=>(d.provincia||'')+(d.canton&&!String(d.provincia||'').includes(d.canton)?' – '+d.canton:'');
+/* ---------- exportar la bandeja Aplicar a Excel ---------- */
+let xlsBusy=false,xlsLib=null,dlP=null;
+const loadXls=()=>xlsLib||(xlsLib=new Promise((ok,no)=>{const e=document.createElement('script');e.src='https://cdnjs.cloudflare.com/ajax/libs/exceljs/4.4.0/exceljs.min.js';e.integrity='sha384-Pqp51FUN2/qzfxZxBCtF0stpc9ONI6MYZpVqmo8m20SoaQCzf+arZvACkLkirlPz';e.crossOrigin='anonymous';e.onload=()=>ok(window.ExcelJS);e.onerror=()=>{xlsLib=null;e.remove();no(new Error('lib'))};document.head.append(e)}));
+const getDl=()=>dlP||(dlP=claude.use('downloads').catch(()=>null));
+const buildXls=async(X,vis,n)=>{const wb=new X.Workbook(),ws=wb.addWorksheet((String(n.nombre||'').replace(/[\\/*?:\[\]]/g,' ').replace(/^'+|'+$/g,'').trim()||'Aplicar').slice(0,31),{views:[{state:'frozen',ySplit:1}],pageSetup:{orientation:'landscape',paperSize:9,fitToPage:true,fitToWidth:1,fitToHeight:0,printTitlesRow:'1:1'}});
+  ws.columns=[28,18,12,12,40,32,24,60,16,14].map(width=>({width}));
+  const line={style:'thin',color:{argb:'FF9AA7B5'}},border={top:line,left:line,bottom:line,right:line},fill=c=>({type:'pattern',pattern:'solid',fgColor:{argb:c}});
+  const cell=(r,c,v,o={})=>{const x=ws.getCell(r,c);x.value=v===''?null:v;x.border=border;x.alignment={vertical:'middle',wrapText:true,horizontal:o.h||'left'};if(o.f)x.numFmt=o.f;if(o.bg)x.fill=fill(o.bg);if(o.b)x.font={bold:true};return x};
+  ['Proceso',...COLS_APL.filter(c=>c[2]!=='ac').map(c=>c[0])].forEach((t,i)=>cell(1,i+1,t,{bg:'FFFFFF00',b:true,h:'center'}));ws.getRow(1).height=32;
+  const lines=(t,w)=>String(t||'').split('\n').reduce((a,l)=>a+Math.max(1,Math.ceil(l.length*1.15/w)),0);
+  let r=2;vis.forEach((d,k)=>{const g=curN().agruparItems?groupedOf(d):itemsOf(d),l=g.l,m=Math.max(1,l.length),bg=k%2?'FFEAF5FD':'';
+    const note=g.src==='por'?'Ítems del portal: aún sin especificaciones técnicas':g.note||'',v=d.veredicto,L=d._lim;
+    const obj=(d.objeto||'')+(note?'\n('+note+')':'');
+    const head=[d.codigo||'',L?new Date(Date.UTC(L.getFullYear(),L.getMonth(),L.getDate(),L.getHours(),L.getMinutes())):'',L?until(L).replace(/^vence en /,'en '):'',v?{aplica:'Te aplica',duda:'Duda',no_aplica:'No aplica'}[dec(v)]||'':'',obj,d.entidad||'',provTxt(d)];
+    const need=Math.max(lines(obj,40),lines(d.entidad,32),lines(provTxt(d),24),2),hs=Array.from({length:m},(_,i)=>l[i]?Math.max(lines(l[i].descripcion,60),lines(l[i].unidad,16)):1),sum=hs.reduce((a,b)=>a+b,0),extra=Math.max(0,need-sum)/m;
+    for(let i=0;i<m;i++){const R=r+i,it=l[i];head.forEach((h,c)=>cell(R,c+1,i?'':h,{bg,h:c<4?'center':'left',f:c===1?'dd/mm/yyyy hh:mm':''}));
+      const q=it&&it.cantidad!=null&&it.cantidad!==''?Number(it.cantidad):null;
+      cell(R,8,it?it.descripcion||'':(d.anexosLeidos?'Las especificaciones no nombran artículos':'Sin ítems todavía'),{bg});
+      cell(R,9,it?it.unidad||'—':'',{bg,h:'center'});cell(R,10,it?(q==null?'—':Number.isFinite(q)?q:String(it.cantidad)):'',{bg,h:'right',f:Number.isInteger(q)?'#,##0':'#,##0.00'});
+      ws.getRow(R).height=Math.min(400,(hs[i]+extra)*15+5)}
+    if(m>1)for(let c=1;c<=7;c++)ws.mergeCells(r,c,r+m-1,c);
+    r+=m});
+  return wb.xlsx.writeBuffer()};
+const exportXls=async()=>{if(xlsBusy)return;const vis=aplVis(),n=curN();if(!vis.length)return;
+  xlsBusy=true;$('xls').disabled=true;$('xls').textContent='Preparando…';
+  try{const dl=await getDl();if(!dl){dlP=null;toast('Este panel todavía no puede descargar archivos. Ábrelo desde Claude o escríbele a tu agente: «activa las descargas del panel».');return}
+    const buf=await buildXls(await loadXls(),vis,n),t=new Date(),p2=x=>String(x).padStart(2,'0');
+    const name=strip(String(n.nombre||'')).replace(/[^\w\- ]+/g,' ').replace(/\s+/g,' ').trim();
+    await dl.save({filename:'Aplicar'+(name?' - '+name:'')+' - '+t.getFullYear()+'-'+p2(t.getMonth()+1)+'-'+p2(t.getDate())+'.xlsx',data:buf});toast('Excel listo: '+vis.length+(vis.length===1?' ínfima.':' ínfimas.'))}
+  catch(e){const c=e&&e.code;toast(c==='declined'?'No se descargó el archivo.':c==='rate_limited'?'Ya hay una descarga abierta. Espera un momento y vuelve a intentarlo.':c==='host_unavailable'?'Esta app no puede guardar archivos. Abre tu panel en una computadora.':c?'No se pudo descargar el Excel desde aquí.':'No se pudo crear el Excel. Revisa tu conexión e inténtalo de nuevo.')}
+  finally{xlsBusy=false;$('xls').textContent='Exportar a Excel';$('xls').disabled=!aplVis().length}};
+$('xls').addEventListener('click',exportXls);
+$('xls').addEventListener('pointerenter',()=>loadXls().catch(()=>{}));
+const renderApl=()=>{const a=items.filter(d=>d.estado==='aplicar');$('xls').disabled=xlsBusy||!bReady||!aplVis().length;
   $('nAplicar').innerHTML='Aplicar'+(a.length?'<span class="ncount" aria-label="'+a.length+(a.length==1?' ínfima':' ínfimas')+'">'+a.length+'</span>':'');
   const el=$('aplList');if(!bReady){el.innerHTML='<p class="note">Cargando…</p>';return}
   if(!a.length){el.innerHTML='<div class="empty"><h2>Todavía no hay ínfimas para aplicar</h2><p>En tu bandeja, pulsa «Aplicar» en las que vas a cotizar (puede ser una nueva o una que ya marcaste «Me interesa»). Pasarán a esta bandeja, separadas de las demás.</p></div>';return}
-  const vis=a.filter(d=>{if(!queryA)return true;const t=strip([d.objeto,d.entidad,d.provincia,d.canton,d.codigo,(d.palabras||[]).join(' ')].join(' ').toLowerCase());return t.includes(queryA)}).sort((x,y)=>(x._lim||0)-(y._lim||0));
+  const vis=aplVis();
   if(!vis.length){el.innerHTML='<div class="empty"><h2>Nada por aquí</h2><p>Ninguna ínfima coincide con la búsqueda.</p></div>';return}
   el.innerHTML=(TWA>innerWidth-40?'<p class="hint">La lista tiene más columnas a la derecha: usa la barra de abajo de cada tabla o Mayús + rueda del ratón.</p>':'')+table(vis,COLS_APL)};
 const renderList=()=>{renderNext();renderLearn();renderHide();renderApl();const items=SHOWN().filter(d=>d.estado!=='aplicar');
@@ -693,6 +730,7 @@ $('rules').addEventListener('input',()=>{if(!rulesLoaded||!db)return;rulesDirty=
 /* ---------- conexión ---------- */
 const start=async()=>{
   const timer=setTimeout(()=>status('Tu panel todavía no responde. Si sigue así, revisa tu conexión.'),10000);
+  getDl();
   db=await claude.use('db');
   if(!db){clearTimeout(timer);status('Abre este panel desde Claude con tu sesión iniciada para ver tus datos.');return}
   let loaded=0;const ok=snap=>{if(!snap.metadata.fromCache&&++loaded>=3){clearTimeout(timer);status('')}};

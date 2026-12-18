@@ -38,9 +38,9 @@ Lista los archivos `plantillas/*.json` (cada uno trae `nombre`, `descripcion`, `
 1. Publica `panel/index.html` de la carpeta del agente como **artifact nuevo** con `publish_files`: título `Mi panel SERCOP`, icono `Mailbox`, archivo `{as: "index.html", path: <ruta absoluta a panel/index.html>}`. Guarda el `slug`, la `url` y la `version` que devuelve.
 2. Dale base de datos: `declare_capabilities` con ese `slug`, `base_version` = la versión recién publicada y
    ```
-   {"db": {"rules": [{"path": "", "read": "admin", "write": "admin"}]}}
+   {"db": {"rules": [{"path": "", "read": "admin", "write": "admin"}]}, "downloads": true}
    ```
-   (así solo el dueño lee y escribe sus datos).
+   (así solo el dueño lee y escribe sus datos, y el botón «Exportar a Excel» puede descargar el archivo).
 
 ## 3. Cargar sus datos
 
