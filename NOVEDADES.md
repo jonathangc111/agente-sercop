@@ -1,5 +1,19 @@
 # Novedades del agente SERCOP
 
+## 2.4.0
+El archivo adjunto manda.
+- Tu agente lee **siempre** las especificaciones técnicas antes de decirte que algo te aplica o tiene duda, sin el máximo de 5 por revisión. Ya no es un ajuste que se pueda apagar. Puede consumir más de tu plan.
+- Productos, unidades y cantidades salen del **archivo adjunto**. Si el portal dice otra cosa, vale el archivo y el veredicto te muestra la diferencia.
+- Ya no descarta por «poca cantidad» según el portal: primero lee el archivo. Solo descarta sin leer lo que es evidente por el tipo de compra.
+- Si una especificación aún no se pudo leer, verás **«Por confirmar»** en vez de «Te aplica» o «Duda».
+- Al abrir un veredicto o el enlace al portal, la ínfima queda como leída: se quita la negrita y baja el número **«Por revisar»**, que ahora cuenta solo las que aún no abres. Las leídas siguen en «Todas».
+- **Precios sugeridos:** tu agente recuerda los precios que pones y, cuando llega un producto igual o equivalente, te sugiere uno según las unidades que piden. Sale en violeta, con el motivo, y solo cuenta cuando pulsas «Usar». Si lo corriges, aprende.
+- **IVA por producto:** en «Aplicar» marcas qué productos cobran IVA, y el porcentaje lo pones en «Reglas del negocio». La cotización separa lo que lleva IVA de lo que no, y tu agente recuerda la marca para la próxima vez.
+- Nuevo botón **«Enviar cotización»** en la bandeja «Aplicar»: crea el PDF con los datos de tu empresa, los productos y el total, te lo manda a tu «Email cotizador» (nunca a la entidad) y marca la ínfima como «Cotización enviada». Necesita **Gmail conectado** en Claude (Configuración → Conectores).
+- Nueva columna **«Precio a cotizar»** en la bandeja «Aplicar»: escribe el precio total por las unidades de cada fila, en dólares, se guarda solo y sale en el Excel.
+- Nuevo campo **«Plantilla para cotizaciones»** en las Reglas de cada negocio: elige tu documento de Word (.docx, hasta 3 MB), cámbialo, descárgalo o quítalo. Por ahora solo se guarda.
+- En las listas, el icono de la hojita junto al veredicto ahora es un texto claro: **«✓ Especificaciones leídas»**.
+
 ## 2.3.0
 - Nuevo botón **«Exportar a Excel»** en la bandeja «Aplicar»: descarga la misma tabla que ves en pantalla (con tu búsqueda y el ajuste «Agrupar ítems al aplicar»), con el código del proceso como primera columna.
 

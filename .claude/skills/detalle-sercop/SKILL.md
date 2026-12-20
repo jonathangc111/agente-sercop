@@ -1,6 +1,6 @@
 ---
 name: detalle-sercop
-description: Abre el detalle de un proceso del SERCOP (ítems, cantidades, forma de pago, anexos) y lo guarda en el panel del usuario; bajo pedido, lee los documentos anexos y guarda un resumen. Usar cuando haya procesos nuevos en la bandeja sin detalle, o cuando el usuario pida ver ítems, cantidades, especificaciones, documentos o anexos de un proceso.
+description: Abre el detalle de un proceso del SERCOP (ítems, cantidades, forma de pago, anexos) y lo guarda en el panel del usuario; lee las especificaciones técnicas adjuntas (obligatorio antes de decir que un proceso aplica o tiene duda) y guarda sus artículos. Usar cuando haya procesos nuevos en la bandeja sin detalle, o cuando el usuario pida ver ítems, cantidades, especificaciones, documentos o anexos de un proceso.
 ---
 
 # Detalle, ítems y anexos de un proceso
@@ -8,7 +8,7 @@ description: Abre el detalle de un proceso del SERCOP (ítems, cantidades, forma
 Dos niveles, del barato al caro:
 
 1. **Detalle** (una página HTML pequeña): ítems, cantidades, forma de pago y lista de anexos. Se hace **automáticamente para cada proceso nuevo** de la bandeja.
-2. **Lectura de anexos** (PDF/Word/Excel, pueden tener decenas de páginas): **solo bajo pedido** del usuario o cuando el análisis (skill `analizar-sercop`) lo necesite. Consume bastante del plan: avisa si son muchos documentos.
+2. **Lectura de las especificaciones** (PDF/Word/Excel/imágenes, pueden tener decenas de páginas): **obligatoria** para todo proceso que no sea un descarte claro (criba del skill `analizar-sercop`), antes de dar el veredicto; y cuando el usuario la pida. **Lo que dice el archivo manda sobre el detalle del portal.**
 
 ## 1. Detalle
 
@@ -60,9 +60,11 @@ detalle: {
 
 El detalle es común a todos los negocios: se trae una sola vez por proceso. Nunca toques `porNegocio` (estado, veredicto, marcas). Lotes de hasta 50 operaciones, un `db_write` a la vez.
 
-## 2. Leer los anexos (bajo pedido del usuario, o en la revisión automática si `ajustes/revision.leerAnexos` lo permite)
+## 2. Leer las especificaciones técnicas (obligatorio antes de un «aplica» o una «duda»)
 
-**Se leen una sola vez por proceso.** Lo leído queda guardado en el panel, en `bandeja/<codigo>.anexosLeidos`, identificado por el código de la ínfima. Antes de descargar nada, revisa ese campo: si ya existe, **no vuelvas a leer los anexos**; usa lo guardado (ítems, unidades, resumen) para el detalle, el veredicto y lo que le cuentes al usuario. Solo se vuelven a leer si el usuario lo pide expresamente («vuelve a leer los anexos de …») o si el portal agregó anexos nuevos que no están en `anexosLeidos.documentos`; en ese caso lee solo los nuevos y suma sus ítems a los guardados.
+**Se leen una sola vez por proceso.** Lo leído queda guardado en el panel, en `bandeja/<codigo>.anexosLeidos`, identificado por el código de la ínfima. Antes de descargar nada, revisa ese campo: si ya existe y tiene el campo `items` (aunque esté vacío), **no vuelvas a leer los anexos**; usa lo guardado (ítems, unidades, resumen) para el detalle, el veredicto y lo que le cuentes al usuario. Solo se vuelven a leer si la lectura es antigua y no tiene el campo `items`, si el usuario lo pide expresamente («vuelve a leer los anexos de …») o si el portal agregó anexos nuevos que no están en `anexosLeidos.documentos`; en ese caso lee solo los nuevos y suma sus ítems a los guardados.
+
+**Lee todos los adjuntos, completos.** Los artículos suelen estar en una tabla en medio o al final del documento: no te quedes con las primeras páginas. Si un archivo no se descarga (error del portal, archivo vacío o una página HTML en su lugar), vuelve a bajar el detalle para tener un enlace nuevo y reintenta una vez; si ninguno se pudo descargar, **no guardes `anexosLeidos`**, para que la próxima revisión lo intente otra vez.
 
 1. Descarga cada anexo, uno por uno con pausa, a `datos/anexos/CODIGO/`:
    ```
@@ -70,11 +72,13 @@ El detalle es común a todos los negocios: se trae una sola vez por proceso. Nun
    ```
    (`-J -O` usa el nombre real del archivo, ej. `8936689.pdf`.) Si la carpeta no existe, créala antes.
 2. Lee según el tipo:
-   - **PDF:** con la herramienta Read. Si es largo (más de ~20 páginas), lee por partes con `pages` y si eso falla por falta de herramientas, lee lo que se pueda y dilo.
+   - **PDF:** con la herramienta Read. Si es largo o Read no puede con él, saca su texto completo con `pdftotext -layout -enc UTF-8 ARCHIVO.pdf ARCHIVO.txt` (desde Git Bash; viene con Git para Windows) y lee el `.txt`; si no está, lee por partes con `pages`. Si aun así solo pudiste leer una parte y no llegaste a la tabla de artículos, márcalo `leido: false` con la nota «solo se pudo leer una parte»: no lo des por revisado.
    - **DOCX / XLSX / PPTX:** son ZIP. Extrae con `tar -xf ARCHIVO -C CARPETA` (viene en Windows 10+ y Mac) y lee `word/document.xml`, `xl/sharedStrings.xml` o `ppt/slides/*.xml` ignorando las etiquetas.
+   - **ZIP:** extráelo y lee lo que trae con estas mismas reglas.
+   - **PDF escaneado:** Read muestra las páginas como imagen; lee ahí las tablas.
    - **Imágenes (JPG, PNG):** con la herramienta Read, que las muestra; lee lo que diga la imagen (tablas, cantidades).
    - **Texto (TXT, CSV):** con la herramienta Read.
-   - **.doc / .xls antiguos o PDF escaneados sin texto:** si no puedes leerlos, márcalos como no leídos (`leido: false`) con el motivo; no inventes su contenido.
+   - **.doc / .xls antiguos, o un archivo que no abre:** si no puedes leerlos, márcalos como no leídos (`leido: false`) con el motivo; no inventes su contenido.
 3. Guarda en el panel solo un resumen corto (nunca el documento): `update` en `bandeja/<codigo>` del campo
    ```
    anexosLeidos: {
@@ -86,11 +90,11 @@ El detalle es común a todos los negocios: se trae una sola vez por proceso. Nun
    }
    ```
    - `documentos`: **todos** los anexos del proceso, leídos o no, para que el usuario vea qué se revisó.
-   - `items`: **cada artículo o ítem** que piden las especificaciones: `descripcion` = el nombre específico del artículo como lo dice el documento (con presentación y concentración si las trae), `cantidad` = número de unidades (número, o `null` si no lo dice), `unidad` = unidad de medida (`null` si no la dice), `documento` = de qué archivo salió. Guarda todos los ítems (hasta 150); si hay más, los 150 más relevantes para los negocios del usuario y dilo en `puntos`. Si los anexos no nombran artículos, deja la lista vacía.
+   - `items`: **cada artículo o ítem** que piden las especificaciones: `descripcion` = el nombre específico del artículo como lo dice el documento (con presentación y concentración si las trae), `cantidad` = número de unidades (número, o `null` si no lo dice), `unidad` = unidad de medida (`null` si no la dice), `documento` = de qué archivo salió. Guarda todos los ítems (hasta 150); si hay más, los 150 más relevantes para los negocios del usuario y dilo en `puntos`. Copia cantidades y unidades del archivo, **nunca las completes con las del portal**. Si los anexos no nombran artículos, guarda la lista vacía (`[]`), no omitas el campo.
 
    Destaca especialmente lo que toque los productos del usuario (presentación, concentración, cantidad real en lotes globales, registro sanitario, plazo de entrega, garantías, requisitos raros como "centro de servicio autorizado").
 4. Borra los archivos descargados de `datos/anexos/CODIGO/` al terminar.
 
 ## 3. Contarle al usuario
 
-Breve y en lenguaje de negocio: qué piden de sus productos (descripción, cantidad, unidad), cuántas unidades suman, si es lote global, forma de pago y qué dicen los anexos si se leyeron. Termina con el enlace al panel.
+Breve y en lenguaje de negocio: qué piden de sus productos (descripción, cantidad, unidad), cuántas unidades suman, si es lote global, si el archivo dice algo distinto del portal (vale el archivo), forma de pago y qué dicen los anexos si se leyeron. Termina con el enlace al panel.

@@ -38,15 +38,16 @@ Lista los archivos `plantillas/*.json` (cada uno trae `nombre`, `descripcion`, `
 1. Publica `panel/index.html` de la carpeta del agente como **artifact nuevo** con `publish_files`: título `Mi panel SERCOP`, icono `Mailbox`, archivo `{as: "index.html", path: <ruta absoluta a panel/index.html>}`. Guarda el `slug`, la `url` y la `version` que devuelve.
 2. Dale base de datos: `declare_capabilities` con ese `slug`, `base_version` = la versión recién publicada y
    ```
-   {"db": {"rules": [{"path": "", "read": "admin", "write": "admin"}]}, "downloads": true}
+   {"db": {"rules": [{"path": "", "read": "admin", "write": "admin"}]}, "downloads": true,
+    "mcp": {"servers": [{"server": "Gmail", "tools": ["send_message"]}]}}
    ```
-   (así solo el dueño lee y escribe sus datos, y el botón «Exportar a Excel» puede descargar el archivo).
+   (así solo el dueño lee y escribe sus datos, el botón «Exportar a Excel» puede descargar el archivo y «Enviar cotización» puede usar el Gmail del usuario). Dile que, para enviar cotizaciones, conecte **Gmail** en Claude (Configuración → Conectores); lo demás funciona sin eso.
 
 ## 3. Cargar sus datos
 
 Con `db_write` (un llamado a la vez, hasta 50 operaciones cada uno, ~2 s entre llamados):
 
-- Por cada negocio, `negocios/<id>`: `set` con `{nombre, orden, reglas: <texto de sus reglas>, reglasActualizado: <ahora ISO>, ocultarNoAplica: false, agruparItems: false, datos}`. `datos` = `{ruc, razonSocial, direccion, telefono, email, emailCotizador}`: tómalos de la plantilla si los trae (campo `datos`); si no, usa los valores por defecto `{ruc: "0000000000001", razonSocial: <nombre>, direccion: "Por completar", telefono: "Por completar", email: "ventas@empresa.com", emailCotizador: "cotizaciones@empresa.com"}` y dile que los complete en **Reglas del negocio → Datos de la empresa**. El primer negocio usa el id `principal`; los demás, un id corto sin espacios (`n2`, `n3`, …). `nombre` es el nombre de la empresa (de la plantilla o el que diga el usuario).
+- Por cada negocio, `negocios/<id>`: `set` con `{nombre, orden, reglas: <texto de sus reglas>, reglasActualizado: <ahora ISO>, ocultarNoAplica: false, agruparItems: false, iva: {pct: 15}, datos}`. Dile que confirme el porcentaje de IVA en **Reglas del negocio**; qué productos lo cobran se marca en la bandeja Aplicar. `datos` = `{ruc, razonSocial, direccion, telefono, email, emailCotizador}`: tómalos de la plantilla si los trae (campo `datos`); si no, usa los valores por defecto `{ruc: "0000000000001", razonSocial: <nombre>, direccion: "Por completar", telefono: "Por completar", email: "ventas@empresa.com", emailCotizador: "cotizaciones@empresa.com"}` y dile que los complete en **Reglas del negocio → Datos de la empresa**. El primer negocio usa el id `principal`; los demás, un id corto sin espacios (`n2`, `n3`, …). `nombre` es el nombre de la empresa (de la plantilla o el que diga el usuario).
 - `palabras/p01`, `palabras/p02`, …: `set` con `{texto, activa: true, orden, negocio: <id del negocio>}`. Los ids de palabra no se repiten entre negocios.
 - `ajustes/revision`: `set` con la revisión por defecto (de lunes a viernes, de 07:00 a 19:00, cada 2 horas, con Sonnet, que consume menos):
   ```

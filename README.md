@@ -10,6 +10,7 @@ No usa servidores ni programas aparte: funciona dentro de Claude de escritorio, 
 
 - **Busca** tus palabras (por ejemplo «alcohol», «detergente») en las ínfimas cuantías vigentes y deja lo nuevo en tu **bandeja**.
 - **Trae el detalle** de cada proceso: ítems, cantidades, forma de pago y documentos anexos.
+- **Lee siempre las especificaciones técnicas** antes de decirte que algo te aplica o tiene duda. Si el portal dice una cosa y el archivo otra, vale el archivo.
 - **Da un veredicto** según tus reglas del negocio: *te aplica*, *tiene una duda* o *no te aplica*, con el motivo.
 - **Lee las especificaciones técnicas** de los que te interesan y rehace su veredicto con esa información.
 - **Revisa solo** en el horario que elijas (desde cada 15 minutos) y te avisa cuando algo te aplica.
