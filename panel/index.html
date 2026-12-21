@@ -939,7 +939,7 @@ const llenarPlantilla=(X,x,extra,hoy=new Date())=>{const d=x.d,v=impuestos(x.c.l
     if(/direccion|^lugar|ciudad|provincia|canton/.test(l))return lugarDe(d);
     if(ENT.test(l)||(e&&/^(nombre|razon social)/.test(l)))return d.entidad+(ruc&&/ruc/.test(l)?' - RUC '+ruc:'');return''};
   const etiqueta=(c,sig,ref,lado)=>{const l=wNorm(wTxt(c));if(!l||l.length>60)return;const val=wTxt(sig);
-    if(NUMC.test(l)){if(extra.num&&/^[_.\s]*$|^[a-z]{0,5}[-\s]?[\d\-\/]+$/i.test(val)){wCelda(sig,extra.num,ref);res.num=true}return}
+    if(NUMC.test(l)){const q=val.match(/^[_.\s]*$|^((?:[a-z]{1,8}[-\/ ]?)*)\d[\d\-\/]*$/i);if(extra.num&&q){wCelda(sig,(q[1]||'')+extra.num,ref);res.num=true}return}
 
     if(/plazo/.test(l)&&/^(_+\s*)?d[ií]as/i.test(val)){res.pide.plazo=true;if(extra.plazo)wT(sig,'p').forEach(p=>wCambia(p,/^\s*_*\s*(?=d[ií]as)/i,extra.plazo+' '))}
     else if(/plazo/.test(l)&&/:$/.test(l)&&!val){res.pide.plazo=true;if(extra.plazo)wCelda(sig,extra.plazo+' días',ref)}
@@ -952,8 +952,12 @@ const llenarPlantilla=(X,x,extra,hoy=new Date())=>{const d=x.d,v=impuestos(x.c.l
   // frases «Plazo de entrega: ___ días» y «Vigencia de la oferta: ___ días» en cualquier parte
   wT(X,'p').forEach(p=>{const t=wT(p,'t').map(k=>k.textContent).join('');[['plazo','plazo de entrega'],['vigencia','(?:vigencia|validez)[^:|]{0,30}']].forEach(([k,f])=>{const re=new RegExp('('+f+'\\s*:)\\s*_*\\s*(?=d[ií]as)','i');if(re.test(t)){res.pide[k]=true;if(extra[k])wCambia(p,re,(a,b)=>b+' '+extra[k]+' ')}})});
   // número: «Proforma N.º ____» en una frase o, si la plantilla no tiene dónde ponerlo, un renglón debajo del título
-  if(extra.num&&!res.num){const NF=/((?:cotizaci[oó]n|proforma)\s*(?:n(?:[.°ºo]+|ro\.?|[uú]m(?:ero)?\.?))\s*:?|n(?:[.°ºo]+|ro\.?|[uú]m(?:ero)?\.?)\s*(?:de\s+)?(?:la\s+)?(?:cotizaci[oó]n|proforma)\s*:?)[\s_.]*[\d\-]*\s*$/i,ps=wT(X,'p').filter(p=>!(tp&&tp.t.contains(p))),pt=p=>wT(p,'t').map(k=>k.textContent).join('');
-    const h=ps.find(p=>NF.test(pt(p)));if(h){const ts=wT(h,'t'),v=pt(h).replace(NF,(a,b)=>b+' '+extra.num);wPon(ts[0],v);ts.slice(1).forEach(t=>wPon(t,''));res.num=true}
+  // Si ya trae uno de ejemplo («N° COT-2026-026»), se cambia por el que toca y se conservan sus letras («COT-»).
+  if(extra.num){const NF=/((?:cotizaci[oó]n|proforma)\s*(?:n(?:[.°ºo]+|ro\.?|[uú]m(?:ero)?\.?)|#)\s*:?|n(?:[.°ºo]+|ro\.?|[uú]m(?:ero)?\.?)\s*(?:de\s+)?(?:la\s+)?(?:cotizaci[oó]n|proforma)\s*:?)(?:[\s_.]*((?:[a-z]{1,8}[-\/ ]?)*)\d[\d\-\/]*(?![\wáéíóúñ])|[\s_.]*(?=$|\|))/i,ps=wT(X,'p').filter(p=>!(tp&&tp.t.contains(p))),pt=p=>wT(p,'t').map(k=>k.textContent).join('');
+    // cambia solo ese tramo, sin perder la letra de cada parte del renglón
+    const hs=ps.filter(p=>NF.test(pt(p)));hs.forEach(h=>{const m=pt(h).match(NF),a=m.index+m[1].length,z=m.index+m[0].length,nv=(/\s$/.test(m[1])?'':' ')+(m[2]||'')+extra.num+(pt(h)[z]==='|'?' ':'');let o=0,ok=false;const ts=wT(h,'t');
+      ts.forEach((t,i)=>{const v=t.textContent,x=o,y=o+v.length;o=y;const toca=!ok&&(a<y||i===ts.length-1);if(y<=a&&!toca)return;wPon(t,v.slice(0,Math.max(0,a-x))+(toca?nv:'')+v.slice(Math.max(0,z-x)));if(toca)ok=true})});
+    if(hs.length||res.num)res.num=true;
     else{const ti=ps.find(p=>{const t=pt(p).trim();return t.length<90&&!/:\s*$/.test(t)&&/cotizaci[oó]n|proforma/i.test(t)}),sib=ti&&ti.nextElementSibling,mo=sib&&sib.localName==='p'&&pt(sib).trim()?sib:ti,q=X.createElementNS(WNS,'w:p'),r=X.createElementNS(WNS,'w:r'),t=X.createElementNS(WNS,'w:t');
       const rr=mo&&wT(mo,'r').find(k=>wT(k,'t').length),pr=mo&&w1(mo,'pPr');if(pr){const c=pr.cloneNode(true);['sectPr','numPr'].forEach(k=>{const z=w1(c,k);if(z)z.remove()});q.append(c)}if(rr&&w1(rr,'rPr'))r.append(w1(rr,'rPr').cloneNode(true));wPon(t,'COTIZACIÓN N.º '+extra.num);r.append(t);q.append(r);
       if(ti)ti.after(q);else w1(X.documentElement,'body').prepend(q);res.num=true}}

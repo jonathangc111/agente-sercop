@@ -1,5 +1,8 @@
 # Novedades del agente SERCOP
 
+## 2.6.1
+- La cotización lleva un solo número: si tu plantilla ya trae uno escrito (por ejemplo «N° COT-2026-026»), se reemplaza por el que toca y se conservan sus letras («COT-2026-0001»).
+
 ## 2.6.0
 - **Cada negocio numera sus cotizaciones por separado** (2026-0001, 2026-0002…) y vuelve a empezar cada año. El número sale en el PDF, el Word, el nombre del archivo y el correo.
 - La ínfima toma su número la primera vez que envías o descargas su cotización y lo conserva si la envías de nuevo.
