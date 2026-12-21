@@ -5,16 +5,16 @@ description: Sugiere al usuario un precio a cotizar para los productos de una í
 
 # Sugerir precios a cotizar
 
-El usuario escribe en la bandeja Aplicar el **total por todas las unidades** de cada producto. De ahí sale su precio por unidad, y con él puedes sugerirle precio cuando llega un producto parecido. Es una **sugerencia**: el panel la muestra en otro color y solo cuenta cuando el usuario la acepta.
+El usuario escribe en la bandeja Aplicar el **precio unitario sin IVA** de cada producto. Con él puedes sugerirle precio cuando llega un producto parecido. Es una **sugerencia**: el panel la muestra en otro color y solo cuenta cuando el usuario la acepta.
 
 **Nunca** escribas en `precios` ni en `cotizacion`, ni uses precios de otro negocio, de internet o de tu memoria. Sin un precio suyo que lo respalde, no hay sugerencia.
 
 ## 1. ¿Hace falta?
 
 1. `db_list bandeja` (`limit` 1000). Por cada negocio, arma su **historial** con las entradas `porNegocio.<negocio>.precios` de todos los procesos, también los vencidos:
-   - `unitario` = `precio` ÷ cantidad. La cantidad es la de la propia entrada (`cantidad`); si no la tiene, la del artículo con esa descripción y unidad en `anexosLeidos.items` (o en `detalle.items` si no hay especificaciones).
+   - El precio por unidad es `unitario`. Las entradas antiguas (versión 2.4) no lo tienen: ahí `precio` es el total de la fila, y el unitario es `precio` ÷ cantidad. La cantidad es la de la propia entrada (`cantidad`); si no la tiene, la del artículo con esa descripción y unidad en `anexosLeidos.items` (o en `detalle.items` si no hay especificaciones).
    - Una entrada con `clave: "general"` solo sirve si la ínfima tiene **un único** artículo. Si agrupa varios, sáltala: no se sabe cuánto vale cada uno.
-   - Sin cantidad mayor que cero, sáltala.
+   - En una entrada antigua, sin cantidad mayor que cero, sáltala.
 2. Si un negocio no tiene historial, no hagas nada para él.
 3. Procesos que necesitan sugerencia en ese negocio: vigentes, con `anexosLeidos.items`, `estado` `aplicar` o `interesa`, o `nueva`/`vista` con veredicto `aplica` o `duda`; con algún artículo sin precio del usuario; y sin `sugeridosEn`, o con algún precio del historial (`en`) posterior a `sugeridosEn`.
 
@@ -29,7 +29,7 @@ Compara por **significado**, no por texto: «alcohol antiséptico 70 %» y «alc
 
 Ante la duda, **no sugieras**: un precio equivocado cuesta más que un campo vacío.
 
-Si hay varios precios del mismo producto, usa el **más reciente**. Si el usuario corrigió una sugerencia (la entrada tiene `sugerido` distinto de `precio`), manda su corrección.
+Si hay varios precios del mismo producto, usa el **más reciente**. Si el usuario corrigió una sugerencia (la entrada tiene `sugerido` distinto de su precio), manda su corrección.
 
 ## 3. Guardar
 

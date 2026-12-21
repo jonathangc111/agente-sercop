@@ -1,5 +1,12 @@
 # Novedades del agente SERCOP
 
+## 2.5.0
+- En «Aplicar» ahora escribes el **precio unitario sin IVA** de cada producto, y la nueva columna **«Total sin IVA»** lo multiplica por las unidades. El Excel y la cotización en PDF muestran las dos columnas.
+- Los precios que ya tenías se convierten solos: el total no cambia y el unitario sale de dividirlo para las unidades. Revísalos.
+- Los precios sugeridos también son por unidad.
+- **La cotización ya usa tu plantilla de Word** (la que subes en «Reglas del negocio»): se llena con la entidad, el código, los productos, los subtotales, el IVA y el total. Te llega en PDF y también en Word, por si quieres cambiar algo.
+- Antes de enviar puedes revisar el plazo de entrega y la vigencia de la oferta. Si la plantilla no se puede usar, el panel te avisa y usa el formato del agente.
+
 ## 2.4.0
 El archivo adjunto manda.
 - Tu agente lee **siempre** las especificaciones técnicas antes de decirte que algo te aplica o tiene duda, sin el máximo de 5 por revisión. Ya no es un ajuste que se pueda apagar. Puede consumir más de tu plan.
