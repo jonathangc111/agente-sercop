@@ -1,5 +1,9 @@
 # Novedades del agente SERCOP
 
+## 2.5.1
+- La cotización con tu plantilla reconoce más nombres de campo: ahora también llena el nombre, el RUC, el correo y el teléfono de la entidad, aunque tu plantilla los llame distinto («Nombre Entidad», «Correo Electrónico Entidad», «RUC Entidad / Ínfima»…).
+- Los datos de la entidad nunca se escriben en la columna de tu empresa.
+
 ## 2.5.0
 - En «Aplicar» ahora escribes el **precio unitario sin IVA** de cada producto, y la nueva columna **«Total sin IVA»** lo multiplica por las unidades. El Excel y la cotización en PDF muestran las dos columnas.
 - Los precios que ya tenías se convierten solos: el total no cambia y el unitario sale de dividirlo para las unidades. Revísalos.

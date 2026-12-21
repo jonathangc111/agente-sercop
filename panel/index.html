@@ -899,14 +899,28 @@ const llenarPlantilla=(X,x,extra,hoy=new Date())=>{const d=x.d,v=impuestos(x.c.l
   tbls.forEach(t=>wH(t,'tr').forEach(r=>{const cs=wH(r,'tc');if(cs.length<2||(tp&&r===tp.rs[tp.i]))return;const c=cs[cs.length-1],e=cs[cs.length-2],l=wNorm(wTxt(e));if(!l||!MON.test(wTxt(c)))return;const y=l.length<70&&VT(l);if(!y||puestas.has(r))return;
     if(y[0]!=='z'&&y[0]!=='s')pct(e);wCelda(c,usdP(y[1]),e);if(y[0]==='total')res.total=true}));
   // etiquetas con su espacio a la derecha
-  const con=d.contacto||{},ruc=rucEntidad(d),ETQ=[[/codigo|proceso|infima|necesidad/,()=>d.codigo],[/^(cliente|entidad|institucion|senores|contratante)/,l=>d.entidad+(ruc&&/ruc/.test(l)?' - RUC '+ruc:'')],[/^objeto/,()=>d.objeto],[/^direccion|^lugar|^ciudad|^provincia|^canton/,()=>lugarDe(d)],[/^(contacto|atencion|funcionario)/,()=>con.nombre||''],[/^fecha/,()=>hoyT]];
-  const etiqueta=(c,sig,ref)=>{const l=wNorm(wTxt(c));if(!l||l.length>60)return;const val=wTxt(sig);
+  // Cada plantilla nombra distinto los mismos datos. «lado» es el título de la columna: 'e' entidad, 'p' proveedor, '' sin título.
+  // Los datos de la entidad nunca se escriben en la columna del proveedor.
+  const con=d.contacto||{},ruc=rucEntidad(d),ENT=/entidad|cliente|institucion|contratante|comprador|senores|solicitante|requirente/,PRO=/proveedor|oferente|cotizante|vendedor|nuestra empresa/;
+  const datoDe=(l,lado)=>{if(/^fecha/.test(l))return/limite|entrega|caducidad|vence/.test(l)?'':hoyT;const e=ENT.test(l)||(lado==='e'&&!PRO.test(l));if(PRO.test(l)||(lado==='p'&&!ENT.test(l)))return'';
+    const infima=/codigo|proceso|infima|necesidad|\bnic\b/.test(l)&&!/objeto|descripcion|cpc|postal/.test(l);
+    if(/correo|e-?mail/.test(l))return e||/contacto|funcionario/.test(l)?con.email:'';
+    if(/telefono|celular|telf/.test(l))return e||/contacto|funcionario/.test(l)?con.telefono:'';
+    if(/^objeto|objeto de/.test(l))return d.objeto;
+    if(/^ruc|^r\.u\.c/.test(l))return infima?[ruc,d.codigo].filter(Boolean).join(' / '):e?ruc:'';
+    if(infima)return d.codigo;
+    if(/contacto|atencion|funcionario|responsable|administrador/.test(l))return con.nombre;
+    if(/direccion|^lugar|ciudad|provincia|canton/.test(l))return lugarDe(d);
+    if(ENT.test(l)||(e&&/^(nombre|razon social)/.test(l)))return d.entidad+(ruc&&/ruc/.test(l)?' - RUC '+ruc:'');return''};
+  const etiqueta=(c,sig,ref,lado)=>{const l=wNorm(wTxt(c));if(!l||l.length>60)return;const val=wTxt(sig);
     if(/plazo/.test(l)&&/^(_+\s*)?d[ií]as/i.test(val)){res.pide.plazo=true;if(extra.plazo)wT(sig,'p').forEach(p=>wCambia(p,/^\s*_*\s*(?=d[ií]as)/i,extra.plazo+' '))}
     else if(/plazo/.test(l)&&/:$/.test(l)&&!val){res.pide.plazo=true;if(extra.plazo)wCelda(sig,extra.plazo+' días',ref)}
     else if(/^(vigencia|validez)/.test(l)&&(!val||/^(_+\s*)?d[ií]as/i.test(val))){res.pide.vigencia=true;if(extra.vigencia)val?wT(sig,'p').forEach(p=>wCambia(p,/^\s*_*\s*(?=d[ií]as)/i,extra.vigencia+' ')):wCelda(sig,extra.vigencia+' días',ref)}
     if(/^fecha/.test(l)&&val){wT(sig,'p').forEach(p=>wCambia(p,/\b\d{1,2}\/\d{1,2}\/\d{4}\b/,hoyT));return}
-    if(!val&&/:$/.test(l)){const y=ETQ.find(([re])=>re.test(l)),t=y?String(y[1](l)||'').trim():'';if(t)wCelda(sig,t,ref);if(!wTxt(sig))res.vacios.push([sig,wTxt(c).replace(/\s*:\s*$/,'')])}};
-  tbls.forEach(t=>{if(tp&&t===tp.t)return;const llenas=wT(t,'tc');wH(t,'tr').forEach(r=>{const cs=wH(r,'tc');for(let i=0;i+1<cs.length;i++)if(/:\s*$/.test(wTxt(cs[i]))||(!wTxt(cs[i+1])&&/^(codigo|entidad|cliente|objeto|contacto|direccion|fecha)/.test(wNorm(wTxt(cs[i])))))etiqueta(cs[i],cs[i+1],llenas.find(c=>wT(c,'r').length&&!/:\s*$/.test(wTxt(c))&&!w1(wT(c,'r')[0],'rPr','b'))||cs[i])})});
+    if(!val&&/:$/.test(l)){const t=String(datoDe(l,lado)||'').trim();if(t)wCelda(sig,t,ref);if(!wTxt(sig))res.vacios.push([sig,wTxt(c).replace(/\s*:\s*$/,'')])}};
+  tbls.forEach(t=>{if(tp&&t===tp.t)return;const llenas=wT(t,'tc');let lados=[];wH(t,'tr').forEach(r=>{const cs=wH(r,'tc');let g=0;const pos=cs.map(c=>{const n=Number(wA(w1(c,'tcPr','gridSpan'),'val')||1),o=[g,g+n];g+=n;return o});
+      cs.forEach((c,i)=>{const l=wNorm(wTxt(c)),k=/:$/.test(l)||!/^[\d.\s-]*(datos|informacion)\b/.test(l)?'':PRO.test(l)?'p':ENT.test(l)?'e':'';if(k)lados=[...lados.filter(q=>q.b<=pos[i][0]||q.a>=pos[i][1]),{a:pos[i][0],b:pos[i][1],k}]});
+      const ladoDe=i=>(lados.find(q=>pos[i][0]>=q.a&&pos[i][0]<q.b)||{k:''}).k;for(let i=0;i+1<cs.length;i++)if(/:\s*$/.test(wTxt(cs[i]))||(!wTxt(cs[i+1])&&/^(codigo|entidad|cliente|nombre|ruc|correo|e-?mail|telefono|objeto|contacto|direccion|lugar|fecha)/.test(wNorm(wTxt(cs[i])))))etiqueta(cs[i],cs[i+1],llenas.find(c=>wT(c,'r').length&&!/:\s*$/.test(wTxt(c))&&!w1(wT(c,'r')[0],'rPr','b'))||cs[i],ladoDe(i))})});
   // frases «Plazo de entrega: ___ días» y «Vigencia de la oferta: ___ días» en cualquier parte
   wT(X,'p').forEach(p=>{const t=wT(p,'t').map(k=>k.textContent).join('');[['plazo','plazo de entrega'],['vigencia','(?:vigencia|validez)[^:|]{0,30}']].forEach(([k,f])=>{const re=new RegExp('('+f+'\\s*:)\\s*_*\\s*(?=d[ií]as)','i');if(re.test(t)){res.pide[k]=true;if(extra[k])wCambia(p,re,(a,b)=>b+' '+extra[k]+' ')}})});
   res.vacios=res.vacios.filter(([c])=>!wTxt(c)).map(k=>k[1]);res.texto=todo;return res};
