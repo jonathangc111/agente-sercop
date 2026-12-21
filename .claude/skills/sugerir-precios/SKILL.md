@@ -5,7 +5,7 @@ description: Sugiere al usuario un precio a cotizar para los productos de una í
 
 # Sugerir precios a cotizar
 
-El usuario escribe en la bandeja Aplicar el **precio unitario sin IVA** de cada producto. Con él puedes sugerirle precio cuando llega un producto parecido. Es una **sugerencia**: el panel la muestra en otro color y solo cuenta cuando el usuario la acepta.
+En la bandeja Aplicar, cada producto tiene su **Precio Unitario Ofertado** (sin IVA). Si el negocio tiene encendido «Ingresar Precio Proveedor» (`negocios/<id>.precioProveedor`, encendido si falta), el usuario escribe el costo de su proveedor y el panel calcula el ofertado con su margen. Con él puedes sugerirle precio cuando llega un producto parecido. Es una **sugerencia**: el panel la muestra en otro color y solo cuenta cuando el usuario la acepta.
 
 **Nunca** escribas en `precios` ni en `cotizacion`, ni uses precios de otro negocio, de internet o de tu memoria. Sin un precio suyo que lo respalde, no hay sugerencia.
 
@@ -13,6 +13,8 @@ El usuario escribe en la bandeja Aplicar el **precio unitario sin IVA** de cada 
 
 1. `db_list bandeja` (`limit` 1000). Por cada negocio, arma su **historial** con las entradas `porNegocio.<negocio>.precios` de todos los procesos, también los vencidos:
    - El precio por unidad es `unitario`. Las entradas antiguas (versión 2.4) no lo tienen: ahí `precio` es el total de la fila, y el unitario es `precio` ÷ cantidad. La cantidad es la de la propia entrada (`cantidad`); si no la tiene, la del artículo con esa descripción y unidad en `anexosLeidos.items` (o en `detalle.items` si no hay especificaciones).
+   - Si la entrada trae `proveedor`, ese es el costo por unidad que le cobró su proveedor: guárdalo también en el historial.
+   - Una entrada sin `unitario` ni `precio` (solo tiene `margen`) no es un precio: sáltala.
    - Una entrada con `clave: "general"` solo sirve si la ínfima tiene **un único** artículo. Si agrupa varios, sáltala: no se sabe cuánto vale cada uno.
    - En una entrada antigua, sin cantidad mayor que cero, sáltala.
 2. Si un negocio no tiene historial, no hagas nada para él.
@@ -44,6 +46,7 @@ Un `update` por proceso, con su `ifVersion`, del campo `porNegocio` **completo**
 
 - Guarda una entrada por **cada artículo** de `anexosLeidos.items`, en el mismo orden; en los que no tengan sugerencia, `unitario: null` y sin los demás campos. Así el panel sabe a cuál corresponde aunque haya artículos repetidos.
 - `unitario` es por la unidad del artículo **nuevo**. No calcules el total: lo hace el panel con las unidades que piden.
+- Si el negocio usa el precio del proveedor y la entrada en que te basas trae `proveedor`, agrega `"proveedor": <costo por la unidad del artículo nuevo>` y habla de ese costo en el `motivo` («Tu proveedor te cobró $ 2,00 por litro el 3 de diciembre»). El panel calcula el ofertado con el margen actual. Si no trae `proveedor`, no lo inventes ni lo deduzcas del ofertado.
 - `motivo`: una frase corta, para el usuario, con el precio por unidad, la fecha y, si convertiste la presentación, cómo.
 - Si no encontraste ninguna, guarda `sugeridos: []` con `sugeridosEn`, para no repetir el trabajo.
 

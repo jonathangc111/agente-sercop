@@ -85,12 +85,15 @@ El detalle es común a todos los negocios: se trae una sola vez por proceso. Nun
      resumen: "2–4 frases: qué piden exactamente, presentación, concentraciones, plazos",
      puntos: ["requisito o dato clave", ...],    // máximo 8, frases cortas
      documentos: [{nombre, tipo: "PDF" | "Word" | "Excel" | "Imagen" | "Texto" | "Otro", leido: true | false, nota: "solo si no se leyó: por qué"}],
-     items: [{descripcion, unidad, cantidad, documento}],   // cada artículo tal como lo piden los anexos
+     items: [{descripcion, unidad, cantidad, cpc, documento}],   // cada artículo tal como lo piden los anexos
+     plazo: {dias: 5, tipo: "calendario" | "laborables" | "hábiles" | "término" | null, texto: "frase del documento"},   // o null
+     vigencia: 60,   // días de vigencia de la oferta que exigen, o null
      leidoEn: <ahora ISO>
    }
    ```
+   - `plazo` y `vigencia` van en la cotización del usuario. `plazo` es el de **entrega o ejecución** (no el de pago ni el de garantía): `tipo` con la palabra que usa el documento («laborales» = `laborables`), y `null` si no la dice: **no la supongas**. Búscalo en las especificaciones y, si no está, en la forma de pago del portal. Si hay varios plazos distintos o no hay ninguno, `plazo: null` y explícalo en `puntos`. En `puntos` y `resumen` escribe siempre el tipo de días si el documento lo dice («5 días laborables»), nunca solo «5 días».
    - `documentos`: **todos** los anexos del proceso, leídos o no, para que el usuario vea qué se revisó.
-   - `items`: **cada artículo o ítem** que piden las especificaciones: `descripcion` = el nombre específico del artículo como lo dice el documento (con presentación y concentración si las trae), `cantidad` = número de unidades (número, o `null` si no lo dice), `unidad` = unidad de medida (`null` si no la dice), `documento` = de qué archivo salió. Guarda todos los ítems (hasta 150); si hay más, los 150 más relevantes para los negocios del usuario y dilo en `puntos`. Copia cantidades y unidades del archivo, **nunca las completes con las del portal**. Si los anexos no nombran artículos, guarda la lista vacía (`[]`), no omitas el campo.
+   - `items`: **cada artículo o ítem** que piden las especificaciones: `descripcion` = el nombre específico del artículo como lo dice el documento (con presentación y concentración si las trae), `cantidad` = número de unidades (número, o `null` si no lo dice), `unidad` = unidad de medida (`null` si no la dice), `cpc` = su código CPC, solo dígitos (va en la cotización del usuario): el que diga el archivo para ese artículo; si no lo dice, el del ítem del portal que le corresponde (`detalle.items`), comparando descripción y cantidad; `null` si no está claro cuál es, nunca lo inventes. `documento` = de qué archivo salió. Guarda todos los ítems (hasta 150); si hay más, los 150 más relevantes para los negocios del usuario y dilo en `puntos`. Copia cantidades y unidades del archivo, **nunca las completes con las del portal** (el CPC es lo único que se toma del portal). Si los anexos no nombran artículos, guarda la lista vacía (`[]`), no omitas el campo.
 
    Destaca especialmente lo que toque los productos del usuario (presentación, concentración, cantidad real en lotes globales, registro sanitario, plazo de entrega, garantías, requisitos raros como "centro de servicio autorizado").
 4. Borra los archivos descargados de `datos/anexos/CODIGO/` al terminar.

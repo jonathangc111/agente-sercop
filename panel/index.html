@@ -36,9 +36,10 @@ header p{margin:.4em 0 0;color:var(--skyink);opacity:.85}
 .egrid label{display:grid;gap:4px;font:600 14px Inter,sans-serif}.egrid .wide{grid-column:1/-1}
 [hidden]{display:none!important}
 .ivap{display:block;font-size:14px;font-weight:600}.ivap span{display:flex;align-items:center;gap:8px;margin-top:4px;font-size:16px}.ivap input{width:96px;text-align:right;font:inherit;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink)}
-.lv.xl td.tt b{font-weight:600}.lv.xl td.tt.sug b{color:var(--sug)}.lv.xl td.tt small{display:block;font-size:12px;color:var(--soft)}.lv.xl td.ivt{text-align:center;padding:0}.ivt label{display:flex;align-items:center;justify-content:center;min-height:42px;cursor:pointer}.ivk{width:20px;height:20px;accent-color:var(--ok);cursor:pointer}
+.lv.xl td.tt b{font-weight:600}.lv.xl td.ct.sug,.lv.xl td.tt.sug b{color:var(--sug)}.lv.xl td.tt small{display:block;font-size:12px;color:var(--soft)}.lv.xl td.ivt{text-align:center;padding:0}.ivt label{display:flex;align-items:center;justify-content:center;min-height:42px;cursor:pointer}.ivk{width:20px;height:20px;accent-color:var(--ok);cursor:pointer}
 :root{--sug:light-dark(#6a3cc2,#cdb6ff);--sugbg:light-dark(#f3ecff,#2b2248)}
 .sugn{max-width:900px;margin:10px 0 0;padding:10px 14px;border-radius:12px;background:var(--sugbg);color:var(--sug);font-size:15px;font-weight:600}
+.lv.xl input.pre[readonly]{border-color:transparent;background:transparent;cursor:default}.mgn{display:block;font-size:12px;line-height:1.35;color:var(--soft);margin-top:4px;text-align:right}.mgn .sb{display:block;margin:4px 0 0 auto}
 .lv.xl input.pre.sug{border:2px dashed var(--sug);background:var(--sugbg);color:var(--sug)}.sugm{font-size:12px;line-height:1.35;margin-top:4px;color:var(--soft)}.sugm b{display:block;font-weight:600}.sugm.on b{color:var(--sug);font-weight:700}.sugm small{display:block;font-size:12px;overflow-wrap:anywhere}.lv.xl .sugm .sb,.lv.xl .sb.usat{border-color:var(--sug);color:var(--sug);background:var(--sugbg);margin-top:4px}
 .pfile{font-size:16px;overflow-wrap:anywhere}.pfile small{display:block;color:var(--soft);font-size:14px}.pbtns{display:flex;flex-wrap:wrap;gap:8px}
 .ewarn{font-size:14px;color:var(--accink);min-height:1.2em}
@@ -83,6 +84,7 @@ input[type=search]{flex:1 1 220px}
 .hint{font-size:13px;color:var(--soft);margin:6px 2px 0}
 .hideset{max-width:900px;margin-top:22px;padding:14px 16px;border:1px solid var(--line);border-radius:14px;background:var(--card);display:grid;gap:6px}
 .hideset .rrow{display:flex;align-items:center;gap:12px;font-weight:600}
+.empresa .rrow{display:flex;align-items:center;gap:12px;font-weight:600;margin:8px 0}
 .hideset p{margin:0;font-size:14px;color:var(--soft)}
 .lv{border-collapse:collapse;table-layout:fixed;font-size:14px}
 .lv th{position:sticky;top:0;background:var(--tint);text-align:left;font-weight:600;padding:8px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
@@ -101,7 +103,8 @@ input[type=search]{flex:1 1 220px}
 .lv.xl td{font-size:14px}.lv.xl td.ac{vertical-align:middle}.lv.xl td.n{text-align:right;font-variant-numeric:tabular-nums}.lv.xl tbody.pg:nth-of-type(even) td{background:var(--tint)}
 .lv.xl td.pc{padding:4px 6px}.lv.xl input.pre{box-sizing:border-box;width:100%;min-width:0;min-height:34px;height:34px;padding:0 8px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);font:600 14px Inter,sans-serif;text-align:right;font-variant-numeric:tabular-nums}.lv.xl input.pre::placeholder{color:var(--soft);font-weight:400}
 .lv.xl td.ac .sb{margin-top:3px;margin-bottom:3px}.lv.xl .sb.cot{background:var(--ok);color:var(--bg);border-color:var(--ok)}.lv.xl .env{display:block;margin:2px 0 4px;color:var(--ok);font-weight:700;font-size:13px}
-#cot{width:min(520px,calc(100vw - 32px));border:1px solid var(--line);border-radius:16px;background:var(--card);color:var(--ink);padding:22px}#cot::backdrop{background:rgb(10 20 35/.5)}#cot h3{font-size:22px;margin:0 0 12px}#cot dl{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin:0 0 12px;font-size:15px}#cot dt{color:var(--soft)}#cot dd{margin:0;font-weight:600;overflow-wrap:anywhere}#cot .cotx{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:0 0 12px}#cot .cotx small{grid-column:1/-1;color:var(--soft)}#cot .cotx label{font-size:14px;font-weight:600}#cot .cotx input{display:block;width:100%;box-sizing:border-box;margin-top:4px}#cot .ewarn{margin-bottom:10px}#cot .ewarn p{margin:0 0 6px}#cotGo{background:var(--ok);color:var(--bg);border-color:var(--ok)}#cot .btn:disabled{opacity:.55;cursor:default}
+#verD{width:min(560px,calc(100vw - 32px));max-height:calc(100vh - 48px);overflow:auto;box-sizing:border-box;border:1px solid var(--line);border-radius:16px;background:var(--card);color:var(--ink);padding:22px}#verD::backdrop{background:rgb(10 20 35/.5)}#verD h3{font-size:22px;margin:0 0 8px}#verD .note{margin:0 0 12px}#verD .pbtns{margin-top:16px}
+#cot{width:min(520px,calc(100vw - 32px));border:1px solid var(--line);border-radius:16px;background:var(--card);color:var(--ink);padding:22px}#cot::backdrop{background:rgb(10 20 35/.5)}#cot h3{font-size:22px;margin:0 0 12px}#cot dl{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin:0 0 12px;font-size:15px}#cot dt{color:var(--soft)}#cot dd{margin:0;font-weight:600;overflow-wrap:anywhere}#cot .cotx{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:0 0 12px}#cot .cotx small{grid-column:1/-1;color:var(--soft)}#cot .cotx label{font-size:14px;font-weight:600}#cot .cotx input,#cot .cotx select{display:block;width:100%;box-sizing:border-box;margin-top:4px}#cot .cotx select{font:16px Inter,sans-serif;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;min-height:44px}#cot .ewarn{margin-bottom:10px}#cot .ewarn p{margin:0 0 6px}#cotGo{background:var(--ok);color:var(--bg);border-color:var(--ok)}#cot .btn:disabled{opacity:.55;cursor:default}
 .lv.xl td .src{display:block;margin-top:4px;color:var(--soft);font-size:12px}.lv.xl td .more{color:var(--soft)}
 .lv .sb{min-height:32px;padding:0 10px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:600 13px Inter,sans-serif;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;margin-right:4px}
 /* detalle */
@@ -256,15 +259,21 @@ textarea{width:100%;min-height:45vh;line-height:1.6;resize:vertical}
       <input type="search" id="qA" placeholder="Buscar por objeto, entidad, provincia o código" aria-label="Buscar en Aplicar">
       <button type="button" class="btn" id="xls" disabled>Exportar a Excel</button>
     </div>
-    <p class="note">Las ínfimas que decidiste aplicar, separadas de tu bandeja, para darles seguimiento. Si te equivocas, pulsa «Aplicando ✓» y vuelve a tu bandeja como «Me interesa». En «Precio unitario sin IVA» escribe el precio de una sola unidad, en dólares: el total se calcula con las unidades, se guarda solo, y con Enter pasas a la fila de abajo. Marca «IVA» en los productos que lo cobran: se suma al enviar la cotización. «Enviar cotización» te manda el PDF a tu email cotizador, nunca a la entidad.</p>
+    <p class="note">Las ínfimas que decidiste aplicar, separadas de tu bandeja, para darles seguimiento. Si te equivocas, pulsa «Aplicando ✓» y vuelve a tu bandeja como «Me interesa». <span id="aplTip"></span> Marca «IVA» en los productos que lo cobran: se suma al enviar la cotización. «Enviar cotización» te manda el PDF a tu email cotizador, nunca a la entidad.</p>
     <p class="sugn" id="sugN" hidden></p>
     <div id="aplList"></div>
     <dialog id="cot" aria-labelledby="cotT">
       <h3 id="cotT">Enviar cotización</h3>
       <dl id="cotD"></dl>
-      <div class="cotx" id="cotX" hidden><label id="cotPzL">Plazo de entrega (días)<input type="text" inputmode="numeric" maxlength="3" autocomplete="off" id="cotPz"></label><label id="cotVgL">Vigencia de la oferta (días)<input type="text" inputmode="numeric" maxlength="3" autocomplete="off" id="cotVg"></label><small id="cotXn"></small></div>
+      <div class="cotx" id="cotX" hidden><label id="cotPzL">Plazo de entrega (días)<input type="text" inputmode="numeric" maxlength="3" autocomplete="off" id="cotPz"></label><label id="cotPtL">Tipo de días<select id="cotPt"><option value="">Sin especificar</option><option value="calendario">Días calendario</option><option value="laborables">Días laborables</option><option value="hábiles">Días hábiles</option><option value="término">Días término</option></select></label><label id="cotVgL">Vigencia de la oferta (días)<input type="text" inputmode="numeric" maxlength="3" autocomplete="off" id="cotVg"></label><small id="cotXn"></small></div>
       <div class="ewarn" id="cotW" role="alert"></div>
       <div class="pbtns"><button type="button" class="btn" id="cotGo">Enviar</button><button type="button" class="btn" id="cotSi" hidden>Sí llegó: marcar como enviada</button><button type="button" class="btn" id="cotPdf">Descargar PDF</button><button type="button" class="btn" id="cotDoc" hidden>Descargar Word</button><button type="button" class="btn" id="cotNo">Cancelar</button></div>
+    </dialog>
+    <dialog id="verD" aria-labelledby="verT">
+      <h3 id="verT">Veredicto</h3>
+      <p class="note" id="verO"></p>
+      <div id="verC"></div>
+      <div class="pbtns"><button type="button" class="btn" id="verX">Cerrar</button></div>
     </dialog>
   </section>
 
@@ -293,6 +302,14 @@ textarea{width:100%;min-height:45vh;line-height:1.6;resize:vertical}
       </div>
       <div class="ewarn" id="eWarn" aria-live="polite"></div>
       <div class="saved" id="eSaved" aria-live="polite"></div>
+    </div>
+    <div class="empresa" id="provBox">
+      <h3>Precio del proveedor y margen</h3>
+      <div class="rrow"><button class="sw" role="switch" id="oProv" aria-checked="true" aria-labelledby="oProvL"></button><span id="oProvL">Ingresar Precio Proveedor</span></div>
+      <p class="note">Encendido: en la bandeja «Aplicar» escribes lo que te cobra tu proveedor por unidad y el panel calcula el Precio Unitario Ofertado con tu margen. Apagado: escribes tú el Precio Unitario Ofertado. Tu costo y tu margen nunca salen en la cotización.</p>
+      <label class="ivap">Margen de retribución %<span><input type="text" inputmode="decimal" id="mgPct" maxlength="6" autocomplete="off" aria-describedby="mgWarn mgEj"> %</span></label>
+      <p class="note" id="mgEj" style="margin-top:8px"></p>
+      <div class="ewarn" id="mgWarn" role="alert"></div>
     </div>
     <div class="empresa" id="ivaBox">
       <h3>IVA en las cotizaciones</h3>
@@ -426,7 +443,7 @@ const migrar=async()=>{if(migrando||!db||!nReady||negs.length||!bReady||!wReady|
 const DEFDATOS=n=>({ruc:'0000000000001',razonSocial:n.nombre||'Mi empresa',direccion:'Por completar',telefono:'Por completar',email:'ventas@empresa.com',emailCotizador:'cotizaciones@empresa.com'});
 const datosOf=n=>({...DEFDATOS(n),...(n.datos||{})});
 const seeded=new Set();
-const seedDatos=()=>{if(!db)return;negs.forEach(n=>{if((!n.datos||n.agruparItems==null)&&!seeded.has(n.id)){seeded.add(n.id);saveNeg(n.id,{...(n.datos?{}:{datos:DEFDATOS(n)}),...(n.agruparItems==null?{agruparItems:false}:{})}).catch(()=>seeded.delete(n.id))}})};
+const seedDatos=()=>{if(!db)return;negs.forEach(n=>{if((!n.datos||n.agruparItems==null||n.precioProveedor==null||n.margenPct==null)&&!seeded.has(n.id)){seeded.add(n.id);saveNeg(n.id,{...(n.datos?{}:{datos:DEFDATOS(n)}),...(n.agruparItems==null?{agruparItems:false}:{}),...(n.precioProveedor==null?{precioProveedor:true}:{}),...(n.margenPct==null?{margenPct:15}:{})}).catch(()=>seeded.delete(n.id))}})};
 const avisoDatos=d=>{const w=[];if(!/^\d{13}$/.test(d.ruc||''))w.push('El RUC debe tener 13 dígitos.');
   ['email','emailCotizador'].forEach(k=>{if(d[k]&&!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(d[k]))w.push((k==='email'?'El email':'El email cotizador')+' no parece válido.')});return w.join(' ')};
 let datosT=0,datosFor=null;
@@ -450,7 +467,7 @@ $('bizForm').addEventListener('submit',e=>{e.preventDefault();if(!db)return;cons
   if(NB().some(n=>(n.nombre||'').toLowerCase()===nombre.toLowerCase())){toast('Ya tienes un negocio con ese nombre.');return}
   const id='n'+Date.now().toString(36),orden=NB().reduce((m,n)=>Math.max(m,n.orden||0),0)+1,now=new Date().toISOString();
   const first=negs.length?Promise.resolve():db.doc('negocios/principal').set({nombre:'Mi negocio',orden:1,reglas:legacyRules,reglasActualizado:now,ocultarNoAplica:false});
-  first.then(()=>db.doc('negocios/'+id).set({nombre,orden,reglas:'',reglasActualizado:now,ocultarNoAplica:false,agruparItems:false,datos:DEFDATOS({nombre})})).then(()=>{$('bizNew').value='';flushRules();flushDatos();cur=id;ls.set('panelNegocio',id);renderAll();toast('Agregaste «'+nombre+'». Ahora agrega sus palabras y sus reglas.')}).catch(fail)});
+  first.then(()=>db.doc('negocios/'+id).set({nombre,orden,reglas:'',reglasActualizado:now,ocultarNoAplica:false,agruparItems:false,precioProveedor:true,margenPct:15,datos:DEFDATOS({nombre})})).then(()=>{$('bizNew').value='';flushRules();flushDatos();cur=id;ls.set('panelNegocio',id);renderAll();toast('Agregaste «'+nombre+'». Ahora agrega sus palabras y sus reglas.')}).catch(fail)});
 
 /* ---------- navegación ---------- */
 const views=['bandeja','aplicar','palabras','reglas','revision'];
@@ -614,9 +631,13 @@ const detHTML=d=>{const t=d.detalle||{},a=d.anexosLeidos,hit=new Set((t.coincide
   const con=c.nombre||c.email?'<div><h4>Contacto en la entidad</h4>'+esc([c.nombre,c.email,c.telefono].filter(Boolean).join(' · '))+'</div>':'';
   return'<div class="det">'+items+pago+anx+leido+con+'</div>'};
 const COLS=[['Fecha límite',185,'lim'],['Vence',100,'ven'],['Veredicto',170,'ver'],['Objeto',360,'obj'],['Código',320,'cod'],['Entidad',230,'ent'],['Provincia – cantón',200,'prov'],['Palabras',130,'pal'],['Tus unidades',150,'uni'],['',440,'ac']];
-const COLS_APL=[['Fecha límite',125,'lim'],['Vence',85,'ven'],['Veredicto',145,'ver'],['Objeto',250,'obj'],['Entidad',200,'ent'],['Provincia – cantón',140,'prov'],['Ítem (artículo)',400,'it'],['Unidad de medida',110,'um'],['Total unidades',95,'tot'],['Precio unitario sin IVA',220,'pre'],['Total sin IVA',125,'sub'],['IVA',64,'iva'],['',350,'ac']];
+const COLS_APL=[['Fecha límite',125,'lim'],['Vence',85,'ven'],['Entidad',220,'ent'],['Provincia – cantón',140,'prov'],['Ítem (artículo)',400,'it'],['Unidad de medida',110,'um'],['Total unidades',95,'tot'],['Precio Unitario Ofertado',220,'pre'],['Total Ofertado Sin Iva',125,'sub'],['IVA',64,'iva'],['',350,'ac']];
+const COLS_APLP=COLS_APL.flatMap(c=>c[2]==='pre'?[['Precio Un Prov',200,'pun'],['Costo Total Prov',125,'pto'],['Margen de retribución',160,'mrg'],['Precio Unitario Ofertado',180,'pre']]:[c]);
+const conProv=n=>n.precioProveedor!==false,colsApl=()=>conProv(curN())?COLS_APLP:COLS_APL;
+const margenDe=n=>{const m=Number(n.margenPct);return n.margenPct!=null&&m>=0&&m<100?m:15};
+const ofertado=(prov,m)=>Math.round(prov/(1-m/100)*1e4+1e-6)/1e4;
 /* ---------- precio unitario ---------- */
-// Se guarda en porNegocio.<id>.precios: [{clave, descripcion, unidad, unitario, cantidad, en, sugerido}]. La clave identifica el artículo por su texto, no por su posición; 'general' = una sola fila por ínfima.
+// Se guarda en porNegocio.<id>.precios: [{clave, descripcion, unidad, unitario, cantidad, en, sugerido, proveedor, margen, margenPropio, sugeridoProv}]. Con `proveedor` (su costo por unidad, solo interno), `unitario` = proveedor ÷ (1 − margen/100). La clave identifica el artículo por su texto, no por su posición; 'general' = una sola fila por ínfima.
 // Hasta la 2.4 se guardaba `precio`, el total de la fila: esas entradas se leen como unitario (precio ÷ unidades) y conservan su total exacto.
 const precPend=new Map();let precCola=Promise.resolve();
 const preciosOf=d=>precPend.get(CID()+'|'+d.codigo)||d.precios||[];
@@ -626,9 +647,14 @@ const r4=n=>Math.round(n*1e4)/1e4;
 // Sin cantidad en las especificaciones, la fila cuenta como 1 (el panel y la cotización lo avisan).
 const totalDe=(u,c)=>Math.round(Math.round(u*1e4)*(c>0?c:1)/100+1e-7)/100;
 const cantDe=(d,k)=>{const l=itemsOf(d).l,i=k==='general'?groupedOf(d).l[0]:l[clavesItems(l).indexOf(k)],c=i?Number(i.cantidad):0;return c>0?c:null};
-const normPrecio=(x,c)=>{if(!x)return null;if(Number.isFinite(x.unitario))return{u:x.unitario,s:x.sugerido||null,t:totalDe(x.unitario,c)};if(!Number.isFinite(x.precio))return null;
+const normPrecio=(x,c)=>{if(!x)return null;if(Number.isFinite(x.unitario))return{u:x.unitario,s:x.sugerido||null,t:totalDe(x.unitario,c),p:x.proveedor>0?x.proveedor:null,m:x.margen,sp:x.sugeridoProv||null};if(!Number.isFinite(x.precio))return null;
   const q=Number(x.cantidad)||c||1,u=r4(x.precio/q);return{u,s:x.sugerido?r4(x.sugerido/q):null,t:q===(c||1)?Math.round(x.precio*100)/100:totalDe(u,c)}};
 const lineaDe=(d,k)=>normPrecio(preciosOf(d).find(p=>p.clave===k),cantDe(d,k));
+// Margen de la fila: el que el usuario puso en ella (margenPropio), el que ya se usó o, si no hay, el del negocio. Una entrada solo con margen, sin precio, no cuenta como precio.
+const entDe=(d,k)=>preciosOf(d).find(p=>p.clave===k),mgDe=(d,k)=>{const x=entDe(d,k);return x&&Number.isFinite(x.margen)&&(x.margenPropio||x.proveedor>0)?x.margen:margenDe(curN())};
+const propioDe=(d,k)=>{const x=entDe(d,k);return x&&x.margenPropio?{margen:x.margen,margenPropio:true}:null};
+const leerMg=t=>{t=t.replace(/[%\s]/g,'').replace(',','.');const m=/^\d{1,2}(\.\d{1,2})?$/.test(t)?Number(t):NaN;return m>=0&&m<100?m:NaN};
+const tipoIn=i=>i.matches('.prv')?'prv':i.matches('.mrg')?'mrg':'ofe';
 const precioDe=(d,k)=>{const x=lineaDe(d,k);return x?x.u:null};
 const usd=n=>{const f=Math.abs(n*100-Math.round(n*100))<1e-6?2:4;return'$ '+n.toLocaleString('es-EC',{minimumFractionDigits:f,maximumFractionDigits:f,useGrouping:true})};
 // Acepta 12,50 · 12.50 · 1.250,00 · 1,250.00 · $ 1250. Con un solo separador y tres cifras después, son miles (1.250 = mil doscientos cincuenta).
@@ -651,18 +677,20 @@ const parecido=(a,b)=>{a=prodN(a);b=prodN(b);if(!a.w.size||!b.w.size||a.f.size!=
 const histPrecios=()=>{const id=CID(),H=[];raw.forEach(r=>{const p=pn(r,id),ps=p&&(precPend.get(id+'|'+r.codigo)||p.precios);if(!ps||!ps.length)return;
   const l=itemsOf(r).l,ks=clavesItems(l),base=(p.cotizacion&&p.cotizacion.enviadaEn)||p.aplicarEn||p.marcadoEn||'',vs=ivaPend.get(id+'|'+r.codigo)||p.ivas||[];
   ps.forEach(x=>{const gen=x.clave==='general';if(gen&&l.length!==1)return;const i=gen?l[0]:l[ks.indexOf(x.clave)],c=Number(x.cantidad||(i&&i.cantidad)),u=Number.isFinite(x.unitario)?x.unitario:c>0?x.precio/c:0;if(!(u>0))return;
-    H.push({codigo:r.codigo,clave:x.clave,descripcion:(i||x).descripcion||'',unidad:(i||x).unidad||'',cantidad:c>0?c:null,unit:u,en:x.en||base,iva:(vs.find(v=>v.clave===x.clave)||{}).aplica})})});return H};
+    H.push({codigo:r.codigo,clave:x.clave,descripcion:(i||x).descripcion||'',unidad:(i||x).unidad||'',cantidad:c>0?c:null,unit:u,prov:x.proveedor>0?x.proveedor:null,en:x.en||base,iva:(vs.find(v=>v.clave===x.clave)||{}).aplica})})});return H};
 const uniUna=u=>{const x=uniN(u);return x==='unidad'||!x?'unidad':x==='galon'?'galón':x.length<3?String(u).toLowerCase():String(u).trim().toLowerCase().replace(/ones$/,'ón').replace(/(.{3,})s$/,'$1')};
 const uno=n=>usd(Math.round(n*1e4)/1e4);
-const sugItem=(d,i,k,ag,H)=>{const c=Number(i.cantidad);let m=null,ms=0;
+const sugItem=(d,i,k,ag,H,km=k)=>{const c=Number(i.cantidad);let m=null,ms=0;
   H.forEach(h=>{if(h.codigo===d.codigo&&(h.clave===k||h.clave==='general'))return;if(uniN(h.unidad)!==uniN(i.unidad))return;const s=parecido(h.descripcion,i.descripcion);if(s&&(s>ms||(s===ms&&h.en>m.en))){m=h;ms=s}});
   const a=ag&&ag.unitario>0?ag:null;if(!a&&!m)return null;
   const ojo=b=>b>0&&c>0&&(c/b>=5||b/c>=5)?' Ojo: esa vez eran '+num(b)+' y ahora son '+num(c)+'.':'';
   const dia=t=>t?' el '+new Date(t).toLocaleDateString('es-EC',{day:'numeric',month:'short',year:'numeric'}):'';
-  const r=a&&!(m&&m.en>(a.en||''))?{unit:a.unitario,por:String(a.motivo||'Según lo que cotizaste antes.')+ojo(Number(a.cantidadBase))}
-    :{unit:m.unit,por:'Cotizaste '+uno(m.unit)+' por '+uniUna(m.unidad)+dia(m.en)+' ('+m.codigo+').'+ojo(m.cantidad)};
+  const r=a&&!(m&&m.en>(a.en||''))?{unit:a.unitario,prov:a.proveedor>0?a.proveedor:null,por:String(a.motivo||'Según lo que cotizaste antes.')+ojo(Number(a.cantidadBase))}
+    :{unit:m.unit,prov:m.prov,por:(m.prov&&conProv(curN())?'Tu proveedor te cobró '+uno(m.prov):'Cotizaste '+uno(m.unit))+' por '+uniUna(m.unidad)+dia(m.en)+' ('+m.codigo+').'+ojo(m.cantidad)};
+  // con precio de proveedor, se sugiere el costo y el ofertado sale del margen de hoy
+  if(!conProv(curN()))r.prov=null;else if(r.prov){r.prov=r4(r.prov);r.unit=ofertado(r.prov,mgDe(d,km))}
   r.unit=r4(r.unit);return r.unit>0?r:null};
-const sugDe=(d,k,H)=>{const l=itemsOf(d).l;if(!l.length)return null;const ks=clavesItems(l),as=d.sugeridos||[],ka=clavesItems(as),s=j=>sugItem(d,l[j],ks[j],as[ka.indexOf(ks[j])],H);
+const sugDe=(d,k,H)=>{const l=itemsOf(d).l;if(!l.length)return null;const ks=clavesItems(l),as=d.sugeridos||[],ka=clavesItems(as),s=j=>sugItem(d,l[j],ks[j],as[ka.indexOf(ks[j])],H,k);
   if(k!=='general'){const j=ks.indexOf(k);return j<0?null:s(j)}
   return l.length===1?s(0):null}; // agrupada con varios productos: no hay un precio unitario que sugerir
 /* IVA por producto: porNegocio.<id>.ivas = [{clave, aplica}]. Sin marca propia, vale la que el usuario le puso antes al mismo producto. */
@@ -678,18 +706,25 @@ const ivaTodos=id=>{const l=ivksDe(id);if(l.length)guardaIvas(id,l.map(i=>i.data
 const pintaPrecios=()=>{const H=histPrecios(),porD={};let tot=0;
   document.querySelectorAll('#aplList .ivk').forEach(i=>{const d=items.find(x=>x.codigo===i.dataset.id);if(d)i.checked=aplicaIva(d,i.dataset.k,H)});
   document.querySelectorAll('#aplList [data-ivat]').forEach(b=>{b.textContent=ivksDe(b.dataset.ivat).every(i=>i.checked)?'Quitar IVA a todos':'IVA a todos'});
-  document.querySelectorAll('#aplList .pre').forEach(i=>{const d=items.find(x=>x.codigo===i.dataset.id);if(!d)return;
-    const L=lineaDe(d,i.dataset.k),n=L?L.u:null,g=L?null:sugDe(d,i.dataset.k,H),c=cantDe(d,i.dataset.k),box=i.nextElementSibling,tt=i.closest('tr').querySelector('.tt');
+  const PV=conProv(curN()),mg=margenDe(curN());
+  const caja=(i,g,v,sug,t)=>{const box=i.nextElementSibling;i.classList.toggle('sug',!!g);i.dataset.sug=g?usd(sug):'';if(i!==document.activeElement)i.value=v!=null?usd(v):g?usd(sug):'';
+    box.hidden=!t;box.classList.toggle('on',!!g);box.querySelector('b').textContent=t;box.querySelector('small').textContent=g?g.por:'';box.querySelector('button').hidden=!g};
+  const dijo=(s,u)=>s?(s===u?'✓ Usaste el precio sugerido':'Tu agente sugería '+usd(s)+'. Aprendió de tu cambio.'):'',SUG='✨ Precio sugerido';
+  document.querySelectorAll('#aplList .ofe').forEach(i=>{const d=items.find(x=>x.codigo===i.dataset.id);if(!d)return;
+    const L=lineaDe(d,i.dataset.k),g=L?null:sugDe(d,i.dataset.k,H),gp=g&&g.prov?g:null,c=cantDe(d,i.dataset.k),tr=i.closest('tr'),tt=tr.querySelector('.tt'),pv=tr.querySelector('.prv');
     if(g){porD[d.codigo]=(porD[d.codigo]||0)+1;tot++}
-    i.classList.toggle('sug',!!g);i.dataset.sug=g?usd(g.unit):'';if(i!==document.activeElement)i.value=n!=null?usd(n):g?usd(g.unit):'';
-    tt.classList.toggle('sug',!!g);tt.querySelector('b').textContent=L?usd(L.t):g?usd(totalDe(g.unit,c)):'—';tt.querySelector('small').hidden=c!=null||!(L||g);
-    const t=g?'✨ Precio sugerido':L&&L.s?(L.s===L.u?'✓ Usaste el precio sugerido':'Tu agente sugería '+usd(L.s)+'. Aprendió de tu cambio.'):'';
-    box.hidden=!t;box.classList.toggle('on',!!g);box.querySelector('b').textContent=t;box.querySelector('small').textContent=g?g.por:'';box.querySelector('button').hidden=!g});
+    caja(i,g,L?L.u:null,g&&g.unit,g?(gp?'':SUG):L&&!(PV&&L.p)?dijo(L.s,L.u):'');
+    if(pv){const P=L?L.p:null;caja(pv,gp,P,gp&&gp.prov,gp?SUG:P?dijo(L.sp,P):'');const ct=tr.querySelector('.ct'),v=P||(gp&&gp.prov);ct.textContent=v?usd(totalDe(v,c)):'—';ct.classList.toggle('sug',!!gp)}
+    tr.querySelector('.sp').hidden=!(PV&&L&&!L.p);
+    const mi=tr.querySelector('.mrg');if(mi){const k=i.dataset.k,m=mgDe(d,k),mn=mi.nextElementSibling,pr=propioDe(d,k),ks=clavesOf(itemsOf(d).l);if(mi!==document.activeElement)mi.value=pctTxt(m);
+      mn.hidden=m===mg;mn.innerHTML=m===mg?'':(pr?'General: '+pctTxt(mg):'El de su cotización')+(pr&&ks.some(x=>mgDe(d,x)!==m)?'<button type="button" class="sb" data-mgt>A toda la ínfima</button>':'')+(pr?'':'<button type="button" class="sb" data-mgn>Pasar a '+pctTxt(mg)+'</button>')}
+    tt.classList.toggle('sug',!!g);tt.querySelector('b').textContent=L?usd(L.t):g?usd(totalDe(g.unit,c)):'—';tt.querySelector('small').hidden=c!=null||!(L||g)});
   document.querySelectorAll('#aplList [data-usat]').forEach(b=>{const n=porD[b.dataset.usat]||0;b.hidden=n<2;b.textContent='✨ Usar los '+n+' sugeridos'});
   const a=$('sugN');a.hidden=!tot;if(tot)a.textContent='✨ Tu agente recordó tus precios y te sugiere '+(tot===1?'1 para esta lista':tot+' para esta lista')+'. Están en violeta: revísalos y pulsa «Usar», o escribe el tuyo. Los que no aceptes no salen en la cotización.'};
 const escribePrecios=(neg,id,nx)=>{const key=neg+'|'+id;precPend.set(key,nx);pintaPrecios();
   precCola=precCola.then(()=>{if(precPend.get(key)!==nx)return;return upd(id,{precios:nx},neg).then(()=>{if(precPend.get(key)===nx)precPend.delete(key)},e=>{if(precPend.get(key)===nx)precPend.delete(key);fail(e);pintaPrecios()})})};
-const nuevaEntrada=(d,k,desc,uni,unitario,sug)=>({clave:k,descripcion:desc,unidad:uni,unitario,cantidad:cantDe(d,k),en:new Date().toISOString(),...(sug?{sugerido:sug}:{})});
+const nuevaEntrada=(d,k,desc,uni,unitario,sug)=>({clave:k,descripcion:desc,unidad:uni,unitario,cantidad:cantDe(d,k),en:new Date().toISOString(),...(sug?{sugerido:sug}:{}),...propioDe(d,k)});
+const entradaProv=(d,k,desc,uni,prov,sp)=>{const pr=propioDe(d,k),m=pr?pr.margen:margenDe(curN());return{...nuevaEntrada(d,k,desc,uni,ofertado(prov,m)),proveedor:prov,margen:m,...(sp?{sugeridoProv:sp}:{})}};
 const guardaPrecio=(neg,id,k,desc,uni,txt,acepta)=>{const d=items.find(x=>x.codigo===id);if(!d||!db||neg!==CID())return;const old=precioDe(d,k),t=txt.trim();
   if(t===(old==null?'':usd(old))){pintaPrecios();return}
   const g=old==null?sugDe(d,k,histPrecios()):null;if(g&&!acepta&&t===usd(g.unit)){pintaPrecios();return}
@@ -697,10 +732,27 @@ const guardaPrecio=(neg,id,k,desc,uni,txt,acepta)=>{const d=items.find(x=>x.codi
   if(n===old){pintaPrecios();return}
   const ant=lineaDe(d,k),nx=preciosOf(d).filter(p=>p.clave!==k);if(n!=null)nx.push(nuevaEntrada(d,k,desc,uni,n,g?g.unit:ant&&ant.s));
   escribePrecios(neg,id,nx)};
+const guardaProv=(neg,id,k,desc,uni,txt,acepta)=>{const d=items.find(x=>x.codigo===id);if(!d||!db||neg!==CID()||!conProv(curN()))return;const ant=lineaDe(d,k),old=ant?ant.p:null,t=txt.trim();
+  if(t===(old==null?'':usd(old))){pintaPrecios();return}
+  const g=ant?null:sugDe(d,k,histPrecios()),gp=g&&g.prov;if(gp&&!acepta&&t===usd(gp)){pintaPrecios();return}
+  let n=null;if(t){n=leerUsd(t);if(!(n>0&&n<1e9)){toast('Ese precio no se entiende. Escríbelo, por ejemplo, así: 12,50');pintaPrecios();return}n=r4(n)}
+  if(n===old||n===0){pintaPrecios();return}
+  const nx=preciosOf(d).filter(p=>p.clave!==k),pr=propioDe(d,k);if(n!=null)nx.push(entradaProv(d,k,desc,uni,n,gp||(ant&&ant.sp)));else if(pr)nx.push({clave:k,descripcion:desc,unidad:uni,...pr});escribePrecios(neg,id,nx)};
+// Pone el margen m en las filas ks de una ínfima; si es el del negocio, la fila vuelve a seguirlo.
+const ponMargen=(neg,id,filas,m)=>{const d=items.find(x=>x.codigo===id);if(!d||!db||neg!==CID())return;const propio=m!==margenDe(curN()),L=preciosOf(d),nx=L.map(x=>{if(!filas.some(f=>f.k===x.clave))return x;const{margenPropio,margen,...r}=x,pv=x.proveedor>0;
+    return{...r,...(propio||pv?{margen:m}:{}),...(propio?{margenPropio:true}:{}),...(pv?{unitario:ofertado(x.proveedor,m)}:{})}}).filter(x=>x.margenPropio||Number.isFinite(x.unitario)||Number.isFinite(x.precio));
+  if(propio)filas.forEach(f=>{if(!L.some(x=>x.clave===f.k))nx.push({clave:f.k,descripcion:f.d,unidad:f.u,margen:m,margenPropio:true})});escribePrecios(neg,id,nx)};
+const guardaMrg=(neg,id,k,desc,uni,txt)=>{const d=items.find(x=>x.codigo===id);if(!d||!db||neg!==CID())return;const t=txt.trim(),old=mgDe(d,k),m=t?leerMg(t):margenDe(curN());
+  if(Number.isNaN(m)){toast('Ese margen no se entiende. Escribe un porcentaje de 0 a 99,99, por ejemplo 20.');pintaPrecios();return}
+  if(m===old){pintaPrecios();return}ponMargen(neg,id,[{k,d:desc,u:uni}],m)};
+const guardaDe=i=>({prv:guardaProv,mrg:guardaMrg,ofe:guardaPrecio})[tipoIn(i)];
+const filasDe=id=>[...document.querySelectorAll('#aplList .mrg')].filter(i=>i.dataset.id===id).map(i=>({k:i.dataset.k,d:i.dataset.d,u:i.dataset.u}));
+const pasaMargen=i=>ponMargen(CID(),i.dataset.id,[{k:i.dataset.k,d:i.dataset.d,u:i.dataset.u}],margenDe(curN()));
+const margenTodos=i=>{const d=items.find(x=>x.codigo===i.dataset.id);if(!d)return;const m=mgDe(d,i.dataset.k),f=filasDe(d.codigo);ponMargen(CID(),d.codigo,f,m);toast('Margen de '+pctTxt(m)+' en los '+f.length+' ítems de esta ínfima.')};
 const APRENDE=' Si algo no cuadra, corrígelo: tu agente aprende de tus cambios.';
-const usaSug=i=>{if(!i.dataset.sug)return;guardaPrecio(CID(),i.dataset.id,i.dataset.k,i.dataset.d,i.dataset.u,i.dataset.sug,true);toast('Precio sugerido aceptado.'+APRENDE)};
-const usaTodos=id=>{const d=items.find(x=>x.codigo===id);if(!d||!db)return;const H=histPrecios(),nx=preciosOf(d).slice();let n=0;
-  document.querySelectorAll('#aplList .pre').forEach(i=>{if(i.dataset.id!==id||precioDe(d,i.dataset.k)!=null)return;const g=sugDe(d,i.dataset.k,H);if(!g)return;nx.push(nuevaEntrada(d,i.dataset.k,i.dataset.d,i.dataset.u,g.unit,g.unit));n++});
+const usaSug=i=>{if(!i.dataset.sug)return;guardaDe(i)(CID(),i.dataset.id,i.dataset.k,i.dataset.d,i.dataset.u,i.dataset.sug,true);toast('Precio sugerido aceptado.'+APRENDE)};
+const usaTodos=id=>{const d=items.find(x=>x.codigo===id);if(!d||!db)return;const H=histPrecios();let nx=preciosOf(d).slice(),n=0;
+  document.querySelectorAll('#aplList .ofe').forEach(i=>{if(i.dataset.id!==id||precioDe(d,i.dataset.k)!=null)return;const g=sugDe(d,i.dataset.k,H);if(!g)return;nx=nx.filter(p=>p.clave!==i.dataset.k);nx.push(g.prov?entradaProv(d,i.dataset.k,i.dataset.d,i.dataset.u,g.prov,g.prov):nuevaEntrada(d,i.dataset.k,i.dataset.d,i.dataset.u,g.unit,g.unit));n++});
   if(n){escribePrecios(CID(),id,nx);toast(n+' precios sugeridos aceptados.'+APRENDE)}};
 const groupedOf=d=>{const esp=(d.anexosLeidos&&d.anexosLeidos.items)||[],por=(d.detalle&&d.detalle.items)||[];
   const src=esp.length?esp:por;if(!src.length)return{src:'',l:[]};
@@ -711,23 +763,40 @@ const groupedOf=d=>{const esp=(d.anexosLeidos&&d.anexosLeidos.items)||[],por=(d.
     :'Agrupa '+src.length+' '+(esp.length?'artículos de las especificaciones':'ítems del portal (aún sin especificaciones técnicas)')+(us.length>1?', con distintas unidades':'');
   return{src:'grp',l:[{descripcion:desc,unidad,cantidad}],note}};
 const itemsOf=d=>{const a=d.anexosLeidos&&d.anexosLeidos.items;if(a&&a.length)return{src:'esp',l:a};const t=d.detalle&&d.detalle.items;return t&&t.length?{src:'por',l:t}:{src:'',l:[]}};
-const TWof=cols=>cols.reduce((a,c)=>a+c[1],0),TW=TWof(COLS),TWA=TWof(COLS_APL);
+const TWof=cols=>cols.reduce((a,c)=>a+c[1],0),TW=TWof(COLS),TWA=()=>TWof(colsApl());
 const row=(d,cols=COLS)=>{const urg=d._lim&&d._lim-new Date()<864e5&&isOpen(d),v=d.veredicto,id=esc(d.codigo);
-  const isA=cols===COLS_APL,IL=isA?(curN().agruparItems?groupedOf(d):itemsOf(d)):{l:[]},n=Math.max(1,IL.l.length),RS=isA&&n>1?' rowspan="'+n+'"':'';
-  const ks=isA?clavesOf(IL.l):[],pre=j=>{const i=IL.l[j]||{};return'<td class="ix pc"><input class="pre" type="text" inputmode="decimal" autocomplete="off" placeholder="$ 0,00" data-id="'+id+'" data-k="'+esc(ks[j])+'" data-d="'+esc(i.descripcion||'')+'" data-u="'+esc(i.unidad||'')+'" aria-label="Precio unitario sin IVA: '+esc(i.descripcion||d.objeto||'')+'"><div class="sugm" hidden><b></b><small></small><button type="button" class="sb" data-usar>Usar</button></div></td><td class="ix n tt"><b></b><small hidden>Sin cantidad: cuenta como 1</small></td><td class="ix ivt"><label><input type="checkbox" class="ivk" data-id="'+id+'" data-k="'+esc(ks[j])+'" aria-label="Cobra IVA: '+esc(i.descripcion||d.objeto||'')+'"></label></td>'};
+  const isA=cols!==COLS,IL=isA?(curN().agruparItems?groupedOf(d):itemsOf(d)):{l:[]},n=Math.max(1,IL.l.length),RS=isA&&n>1?' rowspan="'+n+'"':'';
+  const ks=isA?clavesOf(IL.l):[],PV=isA&&conProv(curN()),pre=j=>{const i=IL.l[j]||{},ds=' data-id="'+id+'" data-k="'+esc(ks[j])+'" data-d="'+esc(i.descripcion||'')+'" data-u="'+esc(i.unidad||'')+'"',nom=esc(i.descripcion||d.objeto||''),sm='<div class="sugm" hidden><b></b><small></small><button type="button" class="sb" data-usar>Usar</button></div>',inp=(c,t,x)=>'<input class="'+c+'" type="text" inputmode="decimal" autocomplete="off"'+ds+x+' aria-label="'+t+': '+nom+'">'+sm;
+    return(PV?'<td class="ix pc">'+inp('pre prv','Precio Un Prov',' placeholder="$ 0,00"')+'</td><td class="ix n ct"></td><td class="ix pc"><input class="pre mrg" type="text" inputmode="decimal" autocomplete="off" maxlength="8"'+ds+' aria-label="Margen de retribución %: '+nom+'"><small class="mgn" hidden></small></td>':'')+'<td class="ix pc">'+inp('pre ofe','Precio Unitario Ofertado',PV?' placeholder="—" readonly tabindex="-1"':' placeholder="$ 0,00"')+'<small class="mgn sp" hidden>Sin precio de proveedor</small></td><td class="ix n tt"><b></b><small hidden>Sin cantidad: cuenta como 1</small></td><td class="ix ivt"><label><input type="checkbox" class="ivk"'+ds+' aria-label="Cobra IVA: '+nom+'"></label></td>'};
   const ic=(i,j)=>(!i?'<td class="ix" colspan="3"><span class="more">'+(d.anexosLeidos?'Las especificaciones no nombran artículos':'Sin ítems todavía')+'</span></td>':'<td class="ix">'+esc(i.descripcion||'')+'</td><td class="ix">'+esc(i.unidad||'—')+'</td><td class="ix n">'+esc(i.cantidad!=null?num(i.cantidad):'—')+'</td>')+pre(j);
   const prov=(d.provincia||'')+(d.canton&&!String(d.provincia||'').includes(d.canton)?' – '+d.canton:'');
   const pal=(d.palabras||[]).map(p=>String(p).trim()).join(', ');
   const ver=v?porConf(d)?'Por confirmar':{aplica:'Te aplica',duda:'Duda',no_aplica:'No aplica'}[dec(v)]:'',leidas=v&&specInfo(v,d).cls==='ok'?'<span class="leidas">✓&nbsp;Especificaciones leídas</span>':v&&porConf(d)?'<span class="leidas">Falta leer las especificaciones</span>':'';
   const td=(t,c,x)=>'<td'+RS+(c?' class="'+c+'"':'')+' title="'+esc(t)+'">'+esc(t)+(x||'')+'</td>';
   const link=/^https:\/\//.test(d.enlace||'')?'<a class="sb" href="'+esc(d.enlace)+'" target="_blank" rel="noopener" data-act="open" data-id="'+id+'">Abrir</a>':'';
-  const C={lim:()=>td(d._lim?fmt(d._lim):''),ven:()=>td(d._lim?until(d._lim).replace(/^vence en /,'en '):'',urg?'urg':''),ver:()=>v?'<td'+RS+' class="v-'+esc(porConf(d)?'duda':dec(v))+' vc" title="'+esc(v.motivo||'')+'"><button class="vlink" data-act="det" data-id="'+id+'">'+esc(ver)+'</button>'+leidas+'</td>':td(''),obj:()=>td(d.objeto,'',isA&&IL.src==='por'?'<span class="src">Ítems del portal: aún sin especificaciones técnicas</span>':isA&&IL.note?'<span class="src">'+esc(IL.note)+'</span>':''),cod:()=>td(d.codigo,'cod'),ent:()=>td(d.entidad),prov:()=>td(prov),pal:()=>td(pal),uni:()=>td(uniTxt(d),d.detalle&&d.detalle.loteGlobal?'urg':''),ac:()=>''};
-  return(isA?'<tbody class="pg">':'')+'<tr class="'+esc(d.estado)+'">'+cols.filter(c=>!['ac','it','um','tot','pre','sub','iva'].includes(c[2])).map(c=>C[c[2]]()).join('')+(isA?ic(IL.l[0],0):'')
-  +'<td'+RS+' class="ac">'+(isA?cotBtn(d)+'<button type="button" class="sb usat" data-usat="'+id+'" hidden></button>'+(n>1?'<button type="button" class="sb" data-ivat="'+id+'"></button>':''):'')+link+(d.detalle||d.anexosLeidos||d.veredicto?'<button class="sb" data-act="det" data-id="'+id+'" aria-expanded="'+openRows.has(d.codigo)+'">'+(openRows.has(d.codigo)?'Ocultar':'Ver detalle')+'</button>':'')+(d.estado==='aplicar'?'':'<button class="sb'+(d.estado==='interesa'?' on':'')+'" data-act="int" data-id="'+id+'" aria-pressed="'+(d.estado==='interesa')+'">Me interesa</button>')+aplBtn(d,'sb')
-  +(d.estado==='descartada'?'<button class="sb" data-act="restore" data-id="'+id+'">Recuperar</button>':'<button class="sb" data-act="desc" data-id="'+id+'">Descartar</button>')+'</td></tr>'+(isA?IL.l.slice(1).map((i,j)=>'<tr>'+ic(i,j+1)+'</tr>').join(''):'')+(openRows.has(d.codigo)?'<tr class="sub" data-id="'+id+'"><td colspan="'+cols.length+'"><div class="det">'+verdict(v,d)+'</div>'+detHTML(d)+'</td></tr>':'')+(isA?'</tbody>':'')};
-const table=(g,cols=COLS)=>{const A=cols===COLS_APL;return'<div class="scroll tbl"><table class="lv'+(A?' xl':'')+'" style="width:max(100%,'+TWof(cols)+'px)"><colgroup>'+cols.map(c=>'<col style="width:'+c[1]+'px">').join('')+'</colgroup><thead><tr>'+cols.map(c=>'<th>'+c[0]+'</th>').join('')+'</tr></thead>'+(A?'':'<tbody>')+g.map(d=>row(d,cols)).join('')+(A?'':'</tbody>')+'</table></div>'};
+  const C={lim:()=>td(d._lim?fmt(d._lim):''),ven:()=>td(d._lim?until(d._lim).replace(/^vence en /,'en '):'',urg?'urg':''),ver:()=>v?'<td'+RS+' class="v-'+esc(porConf(d)?'duda':dec(v))+' vc" title="'+esc(v.motivo||'')+'"><button class="vlink" data-act="det" data-id="'+id+'">'+esc(ver)+'</button>'+leidas+'</td>':td(''),obj:()=>td(d.objeto),cod:()=>td(d.codigo,'cod'),ent:()=>td(d.entidad,'',isA&&IL.src==='por'?'<span class="src">Ítems del portal: aún sin especificaciones técnicas</span>':isA&&IL.note?'<span class="src">'+esc(IL.note)+'</span>':''),prov:()=>td(prov),pal:()=>td(pal),uni:()=>td(uniTxt(d),d.detalle&&d.detalle.loteGlobal?'urg':''),ac:()=>''};
+  return(isA?'<tbody class="pg">':'')+'<tr class="'+esc(d.estado)+'">'+cols.filter(c=>!['ac','it','um','tot','pun','pto','mrg','pre','sub','iva'].includes(c[2])).map(c=>C[c[2]]()).join('')+(isA?ic(IL.l[0],0):'')
+  +'<td'+RS+' class="ac">'+(isA?cotBtn(d)+'<button type="button" class="sb usat" data-usat="'+id+'" hidden></button>'+(n>1?'<button type="button" class="sb" data-ivat="'+id+'"></button>':''):'')+(isA&&v?'<button type="button" class="sb" data-ver="'+id+'">Ver veredicto</button>':'')+link+(d.detalle||d.anexosLeidos||(v&&!isA)?'<button class="sb" data-act="det" data-id="'+id+'" aria-expanded="'+openRows.has(d.codigo)+'">'+(openRows.has(d.codigo)?'Ocultar':'Ver detalle')+'</button>':'')+(d.estado==='aplicar'?'':'<button class="sb'+(d.estado==='interesa'?' on':'')+'" data-act="int" data-id="'+id+'" aria-pressed="'+(d.estado==='interesa')+'">Me interesa</button>')+aplBtn(d,'sb')
+  +(d.estado==='descartada'?'<button class="sb" data-act="restore" data-id="'+id+'">Recuperar</button>':'<button class="sb" data-act="desc" data-id="'+id+'">Descartar</button>')+'</td></tr>'+(isA?IL.l.slice(1).map((i,j)=>'<tr>'+ic(i,j+1)+'</tr>').join(''):'')+(openRows.has(d.codigo)?'<tr class="sub" data-id="'+id+'"><td colspan="'+cols.length+'"><div class="det">'+(isA?'<div><h4>Objeto</h4>'+esc(d.objeto||'')+' <span class="dim">'+id+'</span></div>':verdict(v,d))+'</div>'+detHTML(d)+'</td></tr>':'')+(isA?'</tbody>':'')};
+const table=(g,cols=COLS)=>{const A=cols!==COLS;return'<div class="scroll tbl"><table class="lv'+(A?' xl':'')+'" style="width:max(100%,'+TWof(cols)+'px)"><colgroup>'+cols.map(c=>'<col style="width:'+c[1]+'px">').join('')+'</colgroup><thead><tr>'+cols.map(c=>'<th>'+c[0]+'</th>').join('')+'</tr></thead>'+(A?'':'<tbody>')+g.map(d=>row(d,cols)).join('')+(A?'':'</tbody>')+'</table></div>'};
 const hid=d=>!!curN().ocultarNoAplica&&dec(d.veredicto)==='no_aplica'&&d.estado!=='interesa'&&d.estado!=='aplicar';
 const SHOWN=()=>items.filter(d=>!hid(d));
+/* ---------- precio del proveedor: negocios/<id>.precioProveedor (encendido por defecto) y .margenPct (15 por defecto) ---------- */
+const renderProv=()=>{const n=curN(),on=conProv(n),m=margenDe(n);$('oProv').setAttribute('aria-checked',on);
+  if(document.activeElement!==$('mgPct')){$('mgPct').value=m.toLocaleString('es-EC',{maximumFractionDigits:2});$('mgWarn').textContent=''}
+  $('mgEj').textContent='Precio Unitario Ofertado = Precio Un Prov ÷ (1 − margen). Por ejemplo, si tu proveedor te cobra $ 10,00, ofertas '+usd(ofertado(10,m))+'.';
+  $('aplTip').textContent=on?'En «Precio Un Prov» escribe lo que te cobra tu proveedor por una sola unidad, en dólares: el panel calcula tu precio ofertado y los totales, se guarda solo, y con Enter pasas a la fila de abajo. «Margen de retribución» empieza en '+pctTxt(m)+' (Reglas del negocio): cámbialo en un ítem si quieres otro, o bórralo para volver a ese. Tu costo y tu margen nunca salen en la cotización.':'En «Precio Unitario Ofertado» escribe el precio de una sola unidad sin IVA, en dólares: el total se calcula con las unidades, se guarda solo, y con Enter pasas a la fila de abajo.'};
+// Al cambiar el margen (o encender el ajuste) se recalculan las ínfimas que aún no tienen cotización enviada o descargada; las demás conservan el precio que ya se ofertó.
+const recalcula=neg=>{const n=NB().find(x=>x.id===neg);if(!n||!conProv(n))return 0;const m=margenDe(n);let k=0;
+  raw.forEach(r=>{const p=pn(r,neg);if(!p||p.cotizacion||p.numCot)return;const ps=precPend.get(neg+'|'+r.codigo)||p.precios||[];if(!ps.some(x=>x.proveedor>0&&!x.margenPropio&&x.margen!==m))return;
+    k++;escribePrecios(neg,r.codigo,ps.map(x=>x.proveedor>0&&!x.margenPropio?{...x,margen:m,unitario:ofertado(x.proveedor,m)}:x))});return k};
+const recTxt=k=>k?' Se '+(k===1?'recalculó 1 ínfima':'recalcularon '+k+' ínfimas')+' sin cotización.':'';
+let mgNeg=null;$('mgPct').addEventListener('focus',()=>{mgNeg=CID()});
+$('mgPct').addEventListener('change',()=>{const id=mgNeg||CID(),n=NB().find(x=>x.id===id);if(!db||!n)return;const t=$('mgPct').value,m=leerMg(t);
+  if(Number.isNaN(m)){$('mgWarn').textContent='Escribe un porcentaje de 0 a 99,99, por ejemplo 15. Sigue guardado el '+pctTxt(margenDe(n))+'.';return}
+  $('mgWarn').textContent='';if(m===margenDe(n))return;saveNeg(id,{margenPct:m}).catch(fail);const k=recalcula(id);renderAll();toast('Margen guardado: '+pctTxt(m)+'.'+recTxt(k))});
+$('mgPct').addEventListener('keydown',e=>{if(e.key==='Enter')e.target.blur()});
+$('oProv').addEventListener('click',()=>{if(!db)return;const id=CID(),v=!conProv(curN());saveNeg(id,{precioProveedor:v}).catch(e=>{saveNeg(id,{precioProveedor:!v}).catch(()=>{});fail(e);renderAll()});const k=v?recalcula(id):0;renderAll();toast((v?'«Ingresar Precio Proveedor» activado para este negocio.':'«Ingresar Precio Proveedor» desactivado para este negocio.')+recTxt(k))});
 /* ---------- IVA: negocios/<id>.iva = {pct}; qué productos lo cobran va en porNegocio.<id>.ivas ---------- */
 const ivaDe=n=>{const v=(n.iva||{}).pct,p=Number(v);return v!=null&&p>0&&p<=100?p:15};
 const pctTxt=p=>p.toLocaleString('es-EC',{maximumFractionDigits:2})+' %';
@@ -760,7 +829,7 @@ const tomarNum=async x=>{if(x.d.numCot&&x.d.numCot.num)return x.d.numCot.num;try
   const f=await db.doc('bandeja/'+x.id).get(),ya=f.exists&&(((f.data().porNegocio||{})[x.neg]||{}).numCot);if(ya&&ya.num){x.d.numCot=ya;return ya.num}
   const q=await ref.get(),a=anioHoy(),k=sigNum(x.neg,q.exists?q.data():null),v={negocio:x.neg,anio:a,ultimo:k},n={num:numTxt(a,k),en:new Date().toISOString()};
   await ref.set(v);secs[x.neg]=v;await upd(x.id,{numCot:n},x.neg);x.d.numCot=n;return n.num}catch(e){throw new Error('numero')}};
-const renderAgr=()=>{renderPl();renderIva();renderSec();$('oAgr').setAttribute('aria-checked',!!curN().agruparItems)};
+const renderAgr=()=>{renderPl();renderIva();renderProv();renderSec();$('oAgr').setAttribute('aria-checked',!!curN().agruparItems)};
 const renderHide=()=>{renderAgr();const ocultar=!!curN().ocultarNoAplica;$('oNoA').setAttribute('aria-checked',ocultar);const n=items.filter(hid).length;
   $('oNoAc').textContent=ocultar?(n?(n==1?'Ahora hay 1 proceso oculto.':'Ahora hay '+n+' procesos ocultos.')+' Apaga este ajuste para volver a verlos.':'Ahora no hay procesos ocultos.'):''};
 const aplBtn=(d,c)=>d.estado==='descartada'?'':'<button class="'+c+' apl'+(d.estado==='aplicar'?' on':'')+'" data-act="apl" data-id="'+esc(d.codigo)+'" aria-pressed="'+(d.estado==='aplicar')+'" title="'+(d.estado==='aplicar'?'Devolverla a tu bandeja como «Me interesa»':'Pasarla a la bandeja «Aplicar»')+'">'+(d.estado==='aplicar'?'Aplicando ✓':'Aplicar')+'</button>';
@@ -816,10 +885,10 @@ let xlsBusy=false,xlsLib=null,dlP=null;
 const loadXls=()=>xlsLib||(xlsLib=new Promise((ok,no)=>{const e=document.createElement('script');e.src='https://cdnjs.cloudflare.com/ajax/libs/exceljs/4.4.0/exceljs.min.js';e.integrity='sha384-Pqp51FUN2/qzfxZxBCtF0stpc9ONI6MYZpVqmo8m20SoaQCzf+arZvACkLkirlPz';e.crossOrigin='anonymous';e.onload=()=>ok(window.ExcelJS);e.onerror=()=>{xlsLib=null;e.remove();no(new Error('lib'))};document.head.append(e)}));
 const getDl=()=>dlP||(dlP=claude.use('downloads').catch(()=>null));
 const buildXls=async(X,vis,n)=>{const wb=new X.Workbook(),ws=wb.addWorksheet((String(n.nombre||'').replace(/[\\/*?:\[\]]/g,' ').replace(/^'+|'+$/g,'').trim()||'Aplicar').slice(0,31),{views:[{state:'frozen',ySplit:1}],pageSetup:{orientation:'landscape',paperSize:9,fitToPage:true,fitToWidth:1,fitToHeight:0,printTitlesRow:'1:1'}});
-  ws.columns=[28,18,12,12,40,32,24,60,16,14,16,16,8].map(width=>({width}));
+  const PV=conProv(n),K=PV?3:0;ws.columns=[28,18,12,12,40,32,24,60,16,14,...(PV?[16,16,14]:[]),16,16,8].map(width=>({width}));
   const line={style:'thin',color:{argb:'FF9AA7B5'}},border={top:line,left:line,bottom:line,right:line},fill=c=>({type:'pattern',pattern:'solid',fgColor:{argb:c}});
   const cell=(r,c,v,o={})=>{const x=ws.getCell(r,c);x.value=v===''?null:v;x.border=border;x.alignment={vertical:'middle',wrapText:true,horizontal:o.h||'left'};if(o.f)x.numFmt=o.f;if(o.bg)x.fill=fill(o.bg);if(o.b)x.font={bold:true};return x};
-  ['Proceso',...COLS_APL.filter(c=>c[2]!=='ac').map(c=>c[0])].forEach((t,i)=>cell(1,i+1,t,{bg:'FFFFFF00',b:true,h:'center'}));ws.getRow(1).height=32;
+  ['Proceso','Fecha límite','Vence','Veredicto','Objeto',...colsApl().filter(c=>!['ac','lim','ven'].includes(c[2])).map(c=>c[0])].forEach((t,i)=>cell(1,i+1,t,{bg:'FFFFFF00',b:true,h:'center'}));ws.getRow(1).height=32;
   const lines=(t,w)=>String(t||'').split('\n').reduce((a,l)=>a+Math.max(1,Math.ceil(l.length*1.15/w)),0);
   const HI=histPrecios();let r=2;vis.forEach((d,k)=>{const g=curN().agruparItems?groupedOf(d):itemsOf(d),l=g.l,ks=clavesOf(l),m=Math.max(1,l.length),bg=k%2?'FFEAF5FD':'';
     const note=g.src==='por'?'Ítems del portal: aún sin especificaciones técnicas':g.note||'',v=d.veredicto,L=d._lim;
@@ -829,7 +898,9 @@ const buildXls=async(X,vis,n)=>{const wb=new X.Workbook(),ws=wb.addWorksheet((St
     for(let i=0;i<m;i++){const R=r+i,it=l[i];head.forEach((h,c)=>cell(R,c+1,i?'':h,{bg,h:c<4?'center':'left',f:c===1?'dd/mm/yyyy hh:mm':''}));
       const q=it&&it.cantidad!=null&&it.cantidad!==''?Number(it.cantidad):null;
       cell(R,8,it?it.descripcion||'':(d.anexosLeidos?'Las especificaciones no nombran artículos':'Sin ítems todavía'),{bg});
-      cell(R,9,it?it.unidad||'—':'',{bg,h:'center'});cell(R,10,it?(q==null?'—':Number.isFinite(q)?q:String(it.cantidad)):'',{bg,h:'right',f:Number.isInteger(q)?'#,##0':'#,##0.00'});const PL=lineaDe(d,ks[i]),pz=PL?PL.u:null;cell(R,11,pz==null?'':pz,{bg,h:'right',f:pz!=null&&Math.abs(pz*100-Math.round(pz*100))>1e-6?'"$"#,##0.0000':'"$"#,##0.00'});cell(R,12,!PL?'':q>0&&totalDe(pz,q)===PL.t?{formula:'ROUND(J'+R+'*K'+R+',2)',result:PL.t}:PL.t,{bg,h:'right',f:'"$"#,##0.00'});cell(R,13,it||pz!=null?aplicaIva(d,ks[i],HI)?'Sí':'No':'',{bg,h:'center'});
+      cell(R,9,it?it.unidad||'—':'',{bg,h:'center'});cell(R,10,it?(q==null?'—':Number.isFinite(q)?q:String(it.cantidad)):'',{bg,h:'right',f:Number.isInteger(q)?'#,##0':'#,##0.00'});const PL=lineaDe(d,ks[i]),pz=PL?PL.u:null;const f4=x=>x!=null&&Math.abs(x*100-Math.round(x*100))>1e-6?'"$"#,##0.0000':'"$"#,##0.00',pp=PL?PL.p:null,CU=PV?'N':'K',mE=PV?mgDe(d,ks[i]):0;
+      if(PV){cell(R,11,pp==null?'':pp,{bg,h:'right',f:f4(pp)});cell(R,12,pp==null?'':q>0?{formula:'ROUND(J'+R+'*K'+R+',2)',result:totalDe(pp,q)}:totalDe(pp,q),{bg,h:'right',f:'"$"#,##0.00'});cell(R,13,it||pp!=null?mE:'',{bg,h:'right',f:Number.isInteger(mE)?'0" %"':'0.00" %"'})}
+      cell(R,11+K,pz==null?'':PV&&pp!=null&&ofertado(pp,mE)===pz?{formula:'ROUND(K'+R+'/(1-M'+R+'/100),4)',result:pz}:pz,{bg,h:'right',f:f4(pz)});cell(R,12+K,!PL?'':q>0&&totalDe(pz,q)===PL.t?{formula:'ROUND(J'+R+'*'+CU+R+',2)',result:PL.t}:PL.t,{bg,h:'right',f:'"$"#,##0.00'});cell(R,13+K,it||pz!=null?aplicaIva(d,ks[i],HI)?'Sí':'No':'',{bg,h:'center'});
       ws.getRow(R).height=Math.min(400,(hs[i]+extra)*15+5)}
     if(m>1)for(let c=1;c<=7;c++)ws.mergeCells(r,c,r+m-1,c);
     r+=m});
@@ -853,14 +924,30 @@ const sinDato=v=>!v||/^por completar$/i.test(v)||v==='0000000000001'||/@empresa\
 const CAMPOS=[['ruc','RUC'],['razonSocial','Razón social'],['direccion','Dirección'],['telefono','Teléfono'],['email','Email'],['emailCotizador','Email cotizador']];
 const faltaEmpresa=n=>{const d=datosOf(n);return CAMPOS.filter(([k])=>sinDato(d[k])).map(c=>c[1])};
 // Líneas con precio de una ínfima: `unitario` lo escribe el usuario y `precio` es el total de la línea (unitario × cantidad), sin IVA.
+/* CPC de cada artículo. Primero el que el agente guardó con el artículo; si no, el del ítem del portal que le corresponde.
+   Las especificaciones casi nunca lo escriben igual que el portal: se compara por palabras, cantidad y orden, y solo se pone si es claro. */
+const cpcN=c=>(String(c||'').replace(/[.\s-]/g,'').match(/\d{5,}/)||[''])[0];
+const CPCST=new Set('para con sin por del los las una uno unos unas que tipo como segun cada caja paquete unidad unidades frasco color marca modelo incluye debe debera minimo maximo este esta sus ref referencia'.split(' '));
+const cpcW=t=>strip(String(t||'').toLowerCase()).split(/[^a-z0-9]+/).filter(w=>w.length>2&&!/^\d/.test(w)&&!CPCST.has(w)).map(w=>w.replace(/(es|s)$/,'').slice(0,7));
+const cpcsDe=d=>{const l=itemsOf(d).l,por=((d.detalle&&d.detalle.items)||[]).map(q=>({c:cpcN(q.cpc),q:Number(q.cantidad)||0,w:cpcW(q.descripcion),k:cpcW(q.categoria)})).filter(q=>q.c),out=l.map(i=>cpcN(i.cpc));
+  if(!por.length||!l.length)return out;const unicos=new Set(por.map(q=>q.c));if(unicos.size===1)return out.map(c=>c||por[0].c);
+  const ig=l.length===por.length,df={};por.forEach(q=>new Set(q.w.concat(q.k)).forEach(w=>df[w]=(df[w]||0)+1));const peso=w=>Math.log(1+por.length/(df[w]||1)),libre=por.map(()=>true);
+  l.forEach((i,j)=>{if(out[j])return;const w=[...new Set(cpcW(i.descripcion))],T=w.reduce((a,x)=>a+peso(x),0)||1,c=Number(i.cantidad)||0;
+    const S=por.map((q,k)=>{const W=new Set(q.w),K=new Set(q.k),cov=w.reduce((a,x)=>a+(W.has(x)?peso(x):K.has(x)?peso(x)*.6:0),0)/T,cab=w.length&&q.w.slice(0,3).includes(w[0]);return{k,c:q.c,ok:cov>=.34||cab,s:cov+(cab?.4:0)+(c&&c===q.q?.15:0)+(ig&&k===j?.2:0)}}).sort((a,b)=>b.s-a.s);
+    const b=S[0],o=S.find(x=>x.c!==b.c);if(b.ok&&(!o||b.s-o.s>=.15)){out[j]=b.c;const m=S.filter(x=>x.c===b.c&&libre[x.k]).sort((x,y)=>y.s-x.s)[0];if(m)libre[m.k]=false}});
+  // mismas filas y mismas cantidades, en el mismo orden: es la misma tabla
+  if(ig&&new Set(por.map(q=>q.q)).size>1&&l.every((i,j)=>(Number(i.cantidad)||0)===por[j].q))l.forEach((i,j)=>{if(!out[j])out[j]=por[j].c});
+  const f=out.map((c,j)=>c?-1:j).filter(j=>j>=0),r=por.filter((q,k)=>libre[k]);if(ig&&f.length===1&&r.length===1)out[f[0]]=r[0].c;
+  return out};
 const cotDe=d=>{const g=curN().agruparItems?groupedOf(d):itemsOf(d),l=g.l.length?g.l:[{descripcion:d.objeto}],ks=clavesOf(g.l),H=histPrecios();
-  const por=(d.detalle&&d.detalle.items)||[],cpc=i=>i.cpc||(por.length===1?por[0]:por.find(q=>parecido(q.descripcion,i.descripcion))||{}).cpc||'';
-  const todas=l.map((i,j)=>({cpc:cpc(i),descripcion:String(i.descripcion||d.objeto||'').trim(),unidad:String(i.unidad||'').trim(),cantidad:i.cantidad!=null&&Number(i.cantidad)>0?Number(i.cantidad):null,...(x=>({unitario:x?x.u:null,precio:x?x.t:null}))(lineaDe(d,ks[j])),iva:aplicaIva(d,ks[j],H)}));
-  const lineas=todas.filter(x=>x.precio!=null);return{lineas,sinCant:lineas.filter(x=>x.cantidad==null).length,sinPrecio:todas.length-lineas.length,total:lineas.reduce((a,x)=>a+Math.round(x.precio*100),0)/100}};
+  // agrupada en una sola fila: sus CPC si son pocos
+  const cs=cpcsDe(d),un=[...new Set(cs.filter(Boolean))],cpc=j=>ks[j]==='general'&&g.l.length?(un.length<=3?un.join(' / '):''):cs[j]||(l.length===1&&un.length===1?un[0]:'');
+  const todas=l.map((i,j)=>({cpc:cpc(j),descripcion:String(i.descripcion||d.objeto||'').trim(),unidad:String(i.unidad||'').trim(),cantidad:i.cantidad!=null&&Number(i.cantidad)>0?Number(i.cantidad):null,...(x=>({unitario:x?x.u:null,precio:x?x.t:null}))(lineaDe(d,ks[j])),iva:aplicaIva(d,ks[j],H)}));
+  const lineas=todas.filter(x=>x.precio!=null);return{lineas,sinCant:lineas.filter(x=>x.cantidad==null).length,sinCpc:lineas.filter(x=>!x.cpc).length,sinPrecio:todas.length-lineas.length,total:lineas.reduce((a,x)=>a+Math.round(x.precio*100),0)/100}};
 // Las fuentes estándar del PDF solo traen letras latinas: cambia los signos que no existen en ellas.
 const pdfTxt=t=>String(t??'').normalize('NFC').replace(/[\u2018\u2019]/g,"'").replace(/[\u201C\u201D]/g,'"').replace(/[\u2010-\u2015\u2212]/g,'-').replace(/\u2026/g,'...').replace(/\u2265/g,'>=').replace(/\u2264/g,'<=').replace(/[\u2022\u25CF]/g,'-').replace(/\s+/g,' ').replace(/[^\x20-\x7E\xA0-\xFF]/g,'').trim();
 const dinero=n=>'$ '+n.toLocaleString('es-EC',{minimumFractionDigits:2,maximumFractionDigits:2});
-const buildCot=(J,d,n,num0='',hoy=new Date())=>{const e=datosOf(n),c=cotDe(d),v=impuestos(c.lineas,ivaDe(n)),doc=new J({unit:'mm',format:'a4',compress:true}),W=210,M=16,T=pdfTxt,INK=[16,32,56],SOFT=[92,106,124],AZ=[11,97,164];
+const buildCot=(J,d,n,num0='',ed={},hoy=new Date())=>{const e=datosOf(n),c=cotDe(d),v=impuestos(c.lineas,ivaDe(n)),doc=new J({unit:'mm',format:'a4',compress:true}),W=210,M=16,T=pdfTxt,INK=[16,32,56],SOFT=[92,106,124],AZ=[11,97,164];
   const txt=(t,x,y,o={})=>{doc.setFont('helvetica',o.b?'bold':'normal');doc.setFontSize(o.s||10);doc.setTextColor(...(o.c||INK));doc.text(t,x,y,o.a?{align:o.a}:{})};
   doc.setProperties({title:'Cotización '+(d.codigo||''),author:T(e.razonSocial)});
   doc.setFillColor(...AZ);doc.rect(0,0,W,4,'F');
@@ -870,11 +957,11 @@ const buildCot=(J,d,n,num0='',hoy=new Date())=>{const e=datosOf(n),c=cotDe(d),v=
   txt('COTIZACIÓN',W-M,19,{b:1,s:18,c:AZ,a:'right'});if(num0)txt('N.º '+num0,W-M,26,{b:1,s:12,a:'right'});txt('Fecha: '+T(hoy.toLocaleDateString('es-EC',{day:'numeric',month:'long',year:'numeric'})),W-M,num0?32:26,{s:9.5,c:SOFT,a:'right'});
   y=Math.max(y,num0?36:32)+3;doc.setDrawColor(210,218,228);doc.line(M,y,W-M,y);y+=7;
   const lugar=[...new Set([...String(d.provincia||'').split(' - '),d.canton||''].map(x=>x.trim()).filter(Boolean))].join(' - ');
-  [['Entidad',d.entidad],['Código de la necesidad',d.codigo],['Objeto',d.objeto],['Provincia y cantón',lugar],['Forma de pago',(d.detalle||{}).formaPago]].forEach(([k,v])=>{if(!T(v))return;doc.setFont('helvetica','normal');doc.setFontSize(10);const l=doc.splitTextToSize(T(v),W-2*M-46);
+  [['Entidad',d.entidad],['Código de la necesidad',d.codigo],['Objeto',d.objeto],['Provincia y cantón',lugar],['Forma de pago',(d.detalle||{}).formaPago],['Plazo de entrega',ed.plazo?diasTx(ed.plazo,ed.plazoTipo):''],['Vigencia de la oferta',ed.vigencia?diasTx(ed.vigencia):'']].forEach(([k,v])=>{if(!T(v))return;doc.setFont('helvetica','normal');doc.setFontSize(10);const l=doc.splitTextToSize(T(v),W-2*M-46);
     if(y+l.length*4.8>275){doc.addPage();y=20}txt(k,M,y,{b:1,s:9.5,c:SOFT});l.forEach(t=>{txt(t,M+46,y);y+=4.8});y+=1.6});
   doc.autoTable({startY:y+3,margin:{left:M,right:M,top:18,bottom:20},theme:'grid',rowPageBreak:'avoid',
     head:[['N.º','Descripción','Unidad','Cantidad','P. unitario sin IVA','IVA','Total sin IVA']],
-    body:c.lineas.map((x,i)=>[i+1,T(x.descripcion),T(x.unidad)||'-',x.cantidad?num(x.cantidad):'-',usd(x.unitario),x.iva?T(pctTxt(v.pct)):'0 %',dinero(x.precio)]),
+    body:c.lineas.map((x,i)=>[i+1,T(x.descripcion)+(x.cpc?'\nCPC '+x.cpc:''),T(x.unidad)||'-',x.cantidad?num(x.cantidad):'-',usd(x.unitario),x.iva?T(pctTxt(v.pct)):'0 %',dinero(x.precio)]),
     foot:[...filasIva(v).map(([k,x])=>[{content:T(k),colSpan:6,styles:{halign:'right',fontStyle:'normal',fontSize:10,fillColor:255}},{content:dinero(x),styles:{halign:'right',fontStyle:'normal',fontSize:10,fillColor:255}}]),[{content:'TOTAL',colSpan:6,styles:{halign:'right'}},{content:dinero(v.total),styles:{halign:'right'}}]],showFoot:'lastPage',
     styles:{font:'helvetica',fontSize:9,cellPadding:2.2,textColor:INK,lineColor:[210,218,228],lineWidth:.2,valign:'middle'},headStyles:{fillColor:AZ,textColor:255,halign:'center'},footStyles:{fillColor:[234,245,253],textColor:INK,fontSize:11},
     columnStyles:{0:{cellWidth:11,halign:'center'},2:{cellWidth:24,halign:'center'},3:{cellWidth:20,halign:'right'},4:{cellWidth:25,halign:'right'},5:{cellWidth:15,halign:'center'},6:{cellWidth:29,halign:'right'}}});
@@ -898,6 +985,12 @@ const wCelda=(tc,v,ref)=>{const ps=wH(tc,'p'),p=ps[0];if(!p)return;ps.slice(1).f
   const D=tc.ownerDocument,r=D.createElementNS(WNS,'w:r'),t=D.createElementNS(WNS,'w:t'),rr=ref&&wT(ref,'r').find(x=>w1(x,'rPr'));if(rr)r.append(w1(rr,'rPr').cloneNode(true));wPon(t,v);r.append(t);p.append(r)};
 const wCambia=(p,re,f)=>{const ts=wT(p,'t');let ok=false;ts.forEach(t=>{const v=t.textContent.replace(re,f);if(v!==t.textContent){wPon(t,v);ok=true}});
   if(!ok&&ts.length>1){const a=ts.map(t=>t.textContent).join(''),v=a.replace(re,f);if(v!==a){wPon(ts[0],v);ts.slice(1).forEach(t=>wPon(t,''));ok=true}}return ok};
+const wTramo=(p,re,f)=>{const ts=wT(p,'t'),tx=ts.map(t=>t.textContent).join(''),m=tx.match(re);if(!m)return false;const a=m.index,z=a+m[0].length,nv=f(m);let o=0,ok=false;
+  ts.forEach((t,i)=>{const v=t.textContent,x=o,y=o+v.length;o=y;if(y<=a&&i<ts.length-1)return;if(x>=z&&ok)return;const toca=!ok&&(a<y||i===ts.length-1);wPon(t,v.slice(0,Math.max(0,a-x))+(toca?nv:'')+v.slice(Math.max(0,z-x)));if(toca)ok=true});return true};
+// «5 días laborables», «1 día laborable»
+const diasTx=(n,t)=>String(n)==='1'?'1 día'+(t?' '+({laborables:'laborable','hábiles':'hábil',calendarios:'calendario'}[t]||t):''):n+' días'+(t?' '+t:'');
+const NDIAS='(?:\\d{1,3}\\s*(?:\\([^)]*\\)\\s*)?)?';
+const DIASRE='d[ií]as(?:\\s+(calendarios?|laborables?|laborales?|h[aá]biles|t[eé]rmino))?(?![a-záéíóúñ])';
 const COLT=[['tot',/^(precio |valor |v\.? ?|p\.? ?)?total/],['uni',/(precio|valor|costo|^p\.?|^v\.?) ?unit|^precio/],['cant',/cant/],['desc',/descrip|caracteris|detalle|producto|articulo|bien/],['cpc',/^cpc|codigo cpc/],['iva',/^(tarifa )?iva/],['um',/unidad|medida|tamano|presentacion/],['n',/^(item|n[.°ºo]*|nro\.?|num\.?|#|no\.?|orden)$/]];
 const encab=tr=>{const o={};wH(tr,'tc').forEach((c,i)=>{const t=wNorm(wTxt(c)),k=(COLT.find(([,re])=>re.test(t))||[])[0];if(k&&o[k]==null)o[k]=i});return o};
 const MON=/^(usd)?\s*\$?\s*[\d.,]*\s*(usd)?$/i;
@@ -938,11 +1031,13 @@ const llenarPlantilla=(X,x,extra,hoy=new Date())=>{const d=x.d,v=impuestos(x.c.l
     if(/contacto|atencion|funcionario|responsable|administrador/.test(l))return con.nombre;
     if(/direccion|^lugar|ciudad|provincia|canton/.test(l))return lugarDe(d);
     if(ENT.test(l)||(e&&/^(nombre|razon social)/.test(l)))return d.entidad+(ruc&&/ruc/.test(l)?' - RUC '+ruc:'');return''};
+  // el tipo de días que se eligió manda; si no hay, queda el que ya traiga la plantilla
+  const plz=t=>diasTx(extra.plazo,extra.plazoTipo||t);
   const etiqueta=(c,sig,ref,lado)=>{const l=wNorm(wTxt(c));if(!l||l.length>60)return;const val=wTxt(sig);
     if(NUMC.test(l)){const q=val.match(/^[_.\s]*$|^((?:[a-z]{1,8}[-\/ ]?)*)\d[\d\-\/]*$/i);if(extra.num&&q){wCelda(sig,(q[1]||'')+extra.num,ref);res.num=true}return}
 
-    if(/plazo/.test(l)&&/^(_+\s*)?d[ií]as/i.test(val)){res.pide.plazo=true;if(extra.plazo)wT(sig,'p').forEach(p=>wCambia(p,/^\s*_*\s*(?=d[ií]as)/i,extra.plazo+' '))}
-    else if(/plazo/.test(l)&&/:$/.test(l)&&!val){res.pide.plazo=true;if(extra.plazo)wCelda(sig,extra.plazo+' días',ref)}
+    if(/plazo/.test(l)&&/^(_+\s*)?(\d{1,3}\s*(\([^)]*\)\s*)?)?d[ií]as/i.test(val)){res.pide.plazo=true;const re=new RegExp('^\\s*_*\\s*'+NDIAS+DIASRE,'i');res.tipo=(val.match(re)||[])[1]||res.tipo;if(extra.plazo)wT(sig,'p').forEach(p=>wTramo(p,re,m=>plz(m[1])))}
+    else if(/plazo/.test(l)&&/:$/.test(l)&&!val){res.pide.plazo=true;if(extra.plazo)wCelda(sig,plz(),ref)}
     else if(/^(vigencia|validez)/.test(l)&&(!val||/^(_+\s*)?d[ií]as/i.test(val))){res.pide.vigencia=true;if(extra.vigencia)val?wT(sig,'p').forEach(p=>wCambia(p,/^\s*_*\s*(?=d[ií]as)/i,extra.vigencia+' ')):wCelda(sig,extra.vigencia+' días',ref)}
     if(/^fecha/.test(l)&&val){wT(sig,'p').forEach(p=>wCambia(p,/\b\d{1,2}\/\d{1,2}\/\d{4}\b/,hoyT));return}
     if(!val&&/:$/.test(l)){const t=String(datoDe(l,lado)||'').trim();if(t)wCelda(sig,t,ref);if(!wTxt(sig))res.vacios.push([sig,wTxt(c).replace(/\s*:\s*$/,'')])}};
@@ -950,7 +1045,7 @@ const llenarPlantilla=(X,x,extra,hoy=new Date())=>{const d=x.d,v=impuestos(x.c.l
       cs.forEach((c,i)=>{const l=wNorm(wTxt(c)),k=/:$/.test(l)||!/^[\d.\s-]*(datos|informacion)\b/.test(l)?'':PRO.test(l)?'p':ENT.test(l)?'e':'';if(k)lados=[...lados.filter(q=>q.b<=pos[i][0]||q.a>=pos[i][1]),{a:pos[i][0],b:pos[i][1],k}]});
       const ladoDe=i=>(lados.find(q=>pos[i][0]>=q.a&&pos[i][0]<q.b)||{k:''}).k;for(let i=0;i+1<cs.length;i++)if(/:\s*$/.test(wTxt(cs[i]))||(!wTxt(cs[i+1])&&/^(codigo|entidad|cliente|nombre|ruc|correo|e-?mail|telefono|objeto|contacto|direccion|lugar|fecha)/.test(wNorm(wTxt(cs[i]))))||NUMC.test(wNorm(wTxt(cs[i]))))etiqueta(cs[i],cs[i+1],llenas.find(c=>wT(c,'r').length&&!/:\s*$/.test(wTxt(c))&&!w1(wT(c,'r')[0],'rPr','b'))||cs[i],ladoDe(i))})});
   // frases «Plazo de entrega: ___ días» y «Vigencia de la oferta: ___ días» en cualquier parte
-  wT(X,'p').forEach(p=>{const t=wT(p,'t').map(k=>k.textContent).join('');[['plazo','plazo de entrega'],['vigencia','(?:vigencia|validez)[^:|]{0,30}']].forEach(([k,f])=>{const re=new RegExp('('+f+'\\s*:)\\s*_*\\s*(?=d[ií]as)','i');if(re.test(t)){res.pide[k]=true;if(extra[k])wCambia(p,re,(a,b)=>b+' '+extra[k]+' ')}})});
+  wT(X,'p').forEach(p=>{const t=wT(p,'t').map(k=>k.textContent).join('');[['plazo','plazo(?:\\s+de\\s+(?:entrega|ejecuci[oó]n))?(?:\\s*\\/\\s*(?:entrega|ejecuci[oó]n))?'],['vigencia','(?:vigencia|validez)[^:|]{0,30}']].forEach(([k,f])=>{const re=new RegExp('('+f+'\\s*:)\\s*_*\\s*'+(k==='plazo'?NDIAS:'')+DIASRE,'i'),m=t.match(re);if(m){res.pide[k]=true;if(k==='plazo')res.tipo=m[2]||res.tipo;if(extra[k])wTramo(p,re,q=>q[1]+' '+(k==='plazo'?plz(q[2]):diasTx(extra[k],q[2])))}})});
   // número: «Proforma N.º ____» en una frase o, si la plantilla no tiene dónde ponerlo, un renglón debajo del título
   // Si ya trae uno de ejemplo («N° COT-2026-026»), se cambia por el que toca y se conservan sus letras («COT-»).
   if(extra.num){const NF=/((?:cotizaci[oó]n|proforma)\s*(?:n(?:[.°ºo]+|ro\.?|[uú]m(?:ero)?\.?)|#)\s*:?|n(?:[.°ºo]+|ro\.?|[uú]m(?:ero)?\.?)\s*(?:de\s+)?(?:la\s+)?(?:cotizaci[oó]n|proforma)\s*:?)(?:[\s_.]*((?:[a-z]{1,8}[-\/ ]?)*)\d[\d\-\/]*(?![\wáéíóúñ])|[\s_.]*(?=$|\|))/i,ps=wT(X,'p').filter(p=>!(tp&&tp.t.contains(p))),pt=p=>wT(p,'t').map(k=>k.textContent).join('');
@@ -1023,7 +1118,14 @@ const docxPdf=async(J,zip,X)=>{const leer=async p=>{const f=zip.file(p);return f
     if(cabe>abajo-arriba+1)throw new Error('fila larga');b.draw(x0,y);y+=b.h});
   return doc};
 // Días que piden las especificaciones: solo si el texto da un único número y no son días hábiles.
-const diasDe=(d,re)=>{for(const p of (d.anexosLeidos&&d.anexosLeidos.puntos)||[]){const s=String(p),k=s.match(re);if(!k)continue;const r=s.slice(k.index).split(';')[0],n=[...r.matchAll(/(\d{1,3})\s*(?:\([^)]*\)\s*)?d[ií]as(\s+h[aá]bil)?/gi)];if(n.length===1&&!n[0][2])return String(Number(n[0][1]))}return''};
+// Plazo de entrega: {dias, tipo}. Primero lo que el agente guardó (anexosLeidos.plazo); si no, las frases de las especificaciones y la forma de pago del portal.
+const tipoDe=t=>/calendario/i.test(t)?'calendario':/laborable|laboral/i.test(t)?'laborables':/h[aá]bil/i.test(t)?'hábiles':/t[eé]rmino/i.test(t)?'término':'';
+const plazoDe=d=>{const a=d.anexosLeidos||{},p=a.plazo;if(p&&Number(p.dias)>0)return{dias:String(Number(p.dias)),tipo:tipoDe(p.tipo||'')};
+  const F=[...(a.puntos||[]),a.resumen||'',(d.detalle||{}).formaPago||''].map(String),H=[];
+  [/plazo(?!s?\s+de\s+(pago|garant))/i,/entregas?\b[^;.]{0,25}\ben\s+(?=(?:el\s+)?(?:t[eé]rmino\s+de\s+)?\d)/i].forEach(re=>F.forEach(s=>{const k=s.match(re);if(!k)return;const r=s.slice(k.index).split(/;|\.\s| - /)[0],n=[...r.matchAll(/(t[eé]rmino\s+de\s+)?(?:[a-záéíóú]+\s+)?\(?(\d{1,3})\)?\s*(?:\([^)]*\)\s*)?d[ií]as?(\s+(?:calendarios?|laborables?|laborales?|h[aá]biles|t[eé]rmino))?/gi)];
+    H.push(n.length===1?{dias:String(Number(n[0][2])),tipo:tipoDe((n[0][1]||'')+(n[0][3]||''))}:n.length>1?{varios:true}:null)}));
+  const L=H.filter(Boolean),h=L[0];if(!h)return{dias:'',tipo:''};if(h.varios)return{dias:'',tipo:'',varios:true};return h.tipo?h:L.find(x=>x.dias===h.dias&&x.tipo)||h};
+const diasDe=(d,re)=>{if(d.anexosLeidos&&Number(d.anexosLeidos.vigencia)>0)return String(Number(d.anexosLeidos.vigencia));for(const p of (d.anexosLeidos&&d.anexosLeidos.puntos)||[]){const s=String(p),k=s.match(re);if(!k)continue;const r=s.slice(k.index).split(';')[0],n=[...r.matchAll(/(\d{1,3})\s*(?:\([^)]*\)\s*)?d[ií]as(\s+h[aá]bil)?/gi)];if(n.length===1&&!n[0][2])return String(Number(n[0][1]))}return''};
 /* ---------- enviar la cotización por Gmail ---------- */
 // El destinatario es SIEMPRE el email cotizador del negocio; nunca el contacto de la entidad.
 // porNegocio.<id>.cotizacion = {numero, enviadaEn, para, subtotal, ivaPct, iva, total, productos, mensaje}
@@ -1041,33 +1143,42 @@ const cotAbrir=id=>{if(cotBusy)return;flushDatos();const d=items.find(x=>x.codig
   else if(d.contacto&&String(d.contacto.email||'').trim().toLowerCase()===para.toLowerCase())no.push('Tu «Email cotizador» es el mismo correo de la entidad. Cámbialo por uno tuyo: la cotización nunca se envía a la entidad.');
   if(sinDato(e.ruc)||sinDato(e.razonSocial))no.push('Faltan el RUC o la razón social de tu empresa. Complétalos en «Reglas del negocio».');
   const H=histPrecios(),ps=clavesOf((n.agruparItems?groupedOf(d):itemsOf(d)).l).filter(k=>precioDe(d,k)==null&&sugDe(d,k,H)).length;
-  if(!c.lineas.length)no.push(ps?'Acepta primero los precios sugeridos (en violeta) o escribe los tuyos.':'Escribe primero el precio en «Precio unitario sin IVA».');
+  if(!c.lineas.length)no.push(ps?'Acepta primero los precios sugeridos (en violeta) o escribe los tuyos.':'Escribe primero el precio en «'+(conProv(n)?'Precio Un Prov':'Precio Unitario Ofertado')+'».');
   else if(c.sinPrecio)av.push((c.sinPrecio===1?'1 producto no tiene precio y no saldrá':c.sinPrecio+' productos no tienen precio y no saldrán')+' en la cotización.'+(ps?' De esos, '+ps+(ps===1?' tiene':' tienen')+' un precio sugerido que aún no aceptas.':''));
   if(c.sinCant)av.push((c.sinCant===1?'1 producto no indica':c.sinCant+' productos no indican')+' cantidad: se '+(c.sinCant===1?'cuenta':'cuentan')+' como 1 unidad.');
+  if(c.sinCpc)av.push((c.sinCpc===1?'1 producto sale':c.sinCpc+' productos salen')+' sin código CPC: no quedó claro cuál le corresponde en el portal. Complétalo antes de presentar la proforma.');
   const f=[['direccion','la dirección'],['telefono','el teléfono'],['email','el email']].filter(([k])=>sinDato(e[k])).map(x=>x[1]);
   const avAg=f.length&&!no.length?['No saldrán en el PDF porque están sin completar: '+f.join(', ')+'.']:[];
   if(d.cotizacion&&d.cotizacion.enviadaEn)av.push('Ya la enviaste el '+fmt(new Date(d.cotizacion.enviadaEn))+' Si continúas, se enviará otra vez.');
   cotC={neg:n.id,id,d,n,para,c,ok:!no.length};
   cotC.e=e;cotResumen();if(c.lineas.length&&!cotC.v.nIva)av.unshift('Ningún producto tiene marcado IVA. Si alguno lo cobra, cancela y márcalo en la columna «IVA».');
-  Object.assign(cotC,{no,av,avAg,avPl:[],pl:false,carga:false,ed:{plazo:'',vigencia:''}});$('cotX').hidden=true;$('cotDoc').hidden=true;$('cotSi').hidden=true;$('cotGo').hidden=false;$('cotNo').textContent='Cancelar';
-  if(n.plantillaCot&&c.lineas.length)cotPlantilla(cotC);cotPinta();$('cot').showModal()};
+  Object.assign(cotC,{no,av,avAg,avPl:[],pl:false,carga:false,ed:{plazo:'',plazoTipo:'',vigencia:''}});$('cotX').hidden=true;$('cotDoc').hidden=true;$('cotSi').hidden=true;$('cotGo').hidden=false;$('cotNo').textContent='Cancelar';
+  cotDias(cotC);if(n.plantillaCot&&c.lineas.length)cotPlantilla(cotC);cotCampos();cotPinta();$('cot').showModal()};
 const cotPinta=()=>{const x=cotC;if(!x)return;cotAviso([...x.no,...x.avPl,...x.av,...(x.pl||x.carga?[]:x.avAg)]);$('cotGo').textContent=x.carga?'Preparando tu plantilla…':'Enviar';$('cotGo').disabled=cotBusy||x.carga||!x.ok;$('cotPdf').disabled=$('cotDoc').disabled=cotBusy||x.carga||!x.c.lineas.length;$('cotDoc').hidden=!x.pl};
 // Prueba la plantilla completa antes de habilitar «Enviar»: si algo no se reconoce, se avisa aquí y no después de enviar.
-const cotPlantilla=async x=>{x.carga=true;const g=x.d.cotDatos||{};x.ed={plazo:String(g.plazo||diasDe(x.d,/plazo/i)||''),vigencia:String(g.vigencia||diasDe(x.d,/vigencia|validez/i)||'')};
+const cotDias=x=>{const g=x.d.cotDatos||{},pz=plazoDe(x.d),dp=String(g.plazo||pz.dias||'');x.pz=pz;x.usado=!!(g.plazo||g.vigencia);x.tipoPl='';x.pide={plazo:true,vigencia:true};
+  x.ed={plazo:dp,plazoTipo:g.plazoTipo!=null?g.plazoTipo:dp===pz.dias?pz.tipo:'',vigencia:String(g.vigencia||diasDe(x.d,/vigencia|validez/i)||'')}};
+const cotCampos=()=>{const x=cotC,p=x.pide;$('cotX').hidden=x.carga||!x.c.lineas.length||!(p.plazo||p.vigencia);$('cotPzL').hidden=$('cotPtL').hidden=!p.plazo;$('cotVgL').hidden=!p.vigencia;$('cotPz').value=x.ed.plazo;$('cotPt').value=x.ed.plazoTipo;$('cotVg').value=x.ed.vigencia;cotNota()};
+const cotPlantilla=async x=>{x.carga=true;
   try{const {zip,X,r}=await abrirPlantilla(x,{...x.ed,num:numDe(x)});if(!r.tabla||!r.total)throw new Error('sin tabla');await docxPdf(await loadPdf(),zip,X);x.pl=true;x.pide=r.pide;
     const rucs=r.texto.match(/\b\d{13}\b/g)||[],mio=String(datosOf(x.n).ruc||'');if(rucs.length&&!rucs.includes(mio))x.avPl.push('Tu plantilla dice RUC '+rucs[0]+' y en «Datos de la empresa» tienes '+mio+'. En la cotización saldrá el de la plantilla.');
     if(r.vacios.length)x.avPl.push('En tu plantilla quedan vacíos: '+r.vacios.join(', ')+'.');
-    if(cotC===x){$('cotX').hidden=!(r.pide.plazo||r.pide.vigencia);$('cotPzL').hidden=!r.pide.plazo;$('cotVgL').hidden=!r.pide.vigencia;$('cotPz').value=x.ed.plazo;$('cotVg').value=x.ed.vigencia;$('cotXn').textContent=(g.plazo||g.vigencia)?'Son los que usaste la última vez en esta ínfima.':x.ed.plazo||x.ed.vigencia?'Vienen de lo que pide la entidad en sus especificaciones: revísalos antes de enviar.':'Si los dejas vacíos, saldrán en blanco.'}}
+    x.tipoPl=r.tipo||''}
   catch(e){const m=e&&e.message;x.pl=false;x.avPl.push(m==='sin tabla'?'No reconocí la tabla de productos o el total de tu plantilla, así que saldrá con el formato del agente. La tabla necesita columnas de descripción, cantidad y precio, y una fila de total.':m==='falta una parte'?'Tu plantilla está incompleta: vuelve a elegir el archivo en «Reglas del negocio». Por ahora saldrá con el formato del agente.':m==='lib'?'No se pudo preparar tu plantilla: revisa tu conexión y vuelve a abrir esta ventana. Si continúas, saldrá con el formato del agente.':'No pude usar tu plantilla, así que saldrá con el formato del agente.')}
-  x.carga=false;if(cotC===x)cotPinta()};
-[['cotPz','plazo'],['cotVg','vigencia']].forEach(([k,f])=>$(k).addEventListener('input',()=>{const x=cotC;if(!x)return;const v=$(k).value.replace(/\D/g,'');if($(k).value!==v)$(k).value=v;x.ed[f]=v?String(Number(v)):''}));
-const cotGuardaDatos=x=>x.pl&&(x.ed.plazo||x.ed.vigencia)?{cotDatos:{...x.ed}}:{};
+  x.carga=false;if(cotC===x){cotCampos();cotPinta()}};
+[['cotPz','plazo'],['cotVg','vigencia']].forEach(([k,f])=>$(k).addEventListener('input',()=>{const x=cotC;if(!x)return;const v=$(k).value.replace(/\D/g,'');if($(k).value!==v)$(k).value=v;x.ed[f]=v?String(Number(v)):'';cotNota()}));
+const cotNota=()=>{const x=cotC,e=x.ed,t=[x.usado?'Son los que usaste la última vez en esta ínfima.':e.plazo||e.vigencia?'Vienen de lo que pide la entidad: revísalos antes de enviar.':'Si los dejas vacíos, saldrán en blanco.'];
+  if(x.pide.plazo){if(!e.plazo&&x.pz.varios)t.push('Las especificaciones dan más de un plazo: elige cuál ofreces.');
+    else if(e.plazo&&!e.plazoTipo)t.push((x.pz.dias===e.plazo&&!x.pz.tipo?'No tengo anotado si son días calendario o laborables: míralo en las especificaciones':'Elige si son días calendario o laborables')+(x.tipoPl?'. Si no eliges, saldrá «'+x.tipoPl+'», como está en tu plantilla.':'.'))}
+  $('cotXn').textContent=t.join(' ')};
+$('cotPt').addEventListener('change',()=>{const x=cotC;if(!x)return;x.ed.plazoTipo=$('cotPt').value;cotNota()});
+const cotGuardaDatos=x=>(x.ed.plazo||x.ed.vigencia)?{cotDatos:{...x.ed}}:{};
 // Devuelve el PDF y, si hay plantilla, el Word lleno.
-const cotArchivos=async x=>{const J=await loadPdf();if(!x.pl)return{pdf:new Uint8Array(buildCot(J,x.d,x.n,numDe(x)).output('arraybuffer')),word:null};
+const cotArchivos=async x=>{const J=await loadPdf();if(!x.pl)return{pdf:new Uint8Array(buildCot(J,x.d,x.n,numDe(x),x.ed).output('arraybuffer')),word:null};
   const {zip,X}=await abrirPlantilla(x,{...x.ed,num:numDe(x)});return{pdf:new Uint8Array((await docxPdf(J,zip,X)).output('arraybuffer')),word:await zip.generateAsync({type:'uint8array',compression:'DEFLATE',mimeType:PL_TIPO})}};
 const cotNombre=(d,ext='pdf')=>'Cotizacion '+(d.numCot?d.numCot.num+' ':'')+String(d.codigo||'').replace(/[^\w\-]+/g,'-')+'.'+ext;
 const cotMarcar=async x=>{await upd(x.id,{cotizacion:{numero:(x.d.numCot||{}).num||null,enviadaEn:new Date().toISOString(),para:x.para,subtotal:x.v.subtotal,ivaPct:x.v.nIva?x.v.pct:0,iva:x.v.iva,total:x.v.total,productos:x.c.lineas.length,mensaje:x.mensaje||null},...cotGuardaDatos(x)},x.neg)};
-const cotOcupado=t=>{cotBusy=!!t;['cotGo','cotPdf','cotDoc','cotNo','cotSi','cotPz','cotVg'].forEach(k=>$(k).disabled=cotBusy);if(t)$('cotGo').textContent=t;else{$('cotGo').textContent='Enviar';$('cotGo').disabled=!(cotC&&cotC.ok)}};
+const cotOcupado=t=>{cotBusy=!!t;['cotGo','cotPdf','cotDoc','cotNo','cotSi','cotPz','cotPt','cotVg'].forEach(k=>$(k).disabled=cotBusy);if(t)$('cotGo').textContent=t;else{$('cotGo').textContent='Enviar';$('cotGo').disabled=!(cotC&&cotC.ok)}};
 const cotDuda=t=>{cotAviso([t]);$('cotGo').hidden=true;$('cotSi').hidden=false;$('cotNo').textContent='Cerrar'};
 const cotError=e=>{const c=e&&e.code;
   if(['needs_reauth'].includes(c))return'Tu conexión con Gmail venció. Vuelve a conectarla en Claude: Configuración → Conectores → Gmail. No se envió nada.';
@@ -1101,8 +1212,13 @@ const cotBaja=async word=>{const x=cotC;if(!x||cotBusy||x.carga)return;cotBusy=t
 $('cotPdf').addEventListener('click',()=>cotBaja(false));$('cotDoc').addEventListener('click',()=>cotBaja(true));
 $('cotNo').addEventListener('click',()=>$('cot').close());
 $('cot').addEventListener('cancel',e=>{if(cotBusy)e.preventDefault()});
-$('aplList').addEventListener('click',e=>{const b=e.target.closest('[data-cot]');if(b){cotAbrir(b.dataset.cot);return}const u=e.target.closest('[data-usar]');if(u){usaSug(u.closest('td').querySelector('.pre'));return}const t=e.target.closest('[data-usat]');if(t){usaTodos(t.dataset.usat);return}const v=e.target.closest('[data-ivat]');if(v)ivaTodos(v.dataset.ivat)});
+$('aplList').addEventListener('click',e=>{const b=e.target.closest('[data-cot]');if(b){cotAbrir(b.dataset.cot);return}const u=e.target.closest('[data-usar]');if(u){usaSug(u.closest('td').querySelector('.pre'));return}const t=e.target.closest('[data-usat]');if(t){usaTodos(t.dataset.usat);return}const ma=e.target.closest('[data-mgt]');if(ma){margenTodos(ma.closest('td').querySelector('.mrg'));return}const mb=e.target.closest('[data-mgn]');if(mb){pasaMargen(mb.closest('td').querySelector('.pre'));return}const v=e.target.closest('[data-ivat]');if(v)ivaTodos(v.dataset.ivat)});
 $('aplList').addEventListener('change',e=>{const i=e.target;if(i.matches('.ivk'))guardaIvas(i.dataset.id,[i.dataset.k],i.checked)});
+$('aplList').addEventListener('click',e=>{const b=e.target.closest('[data-ver]'),d=b&&items.find(x=>x.codigo===b.dataset.ver);if(!d||!d.veredicto)return;
+  $('verO').textContent=[d.objeto,d.entidad].filter(Boolean).join(' · ');$('verC').innerHTML=verdict(d.veredicto,d);$('verD').showModal();$('verD').scrollTop=0});
+$('verC').addEventListener('click',e=>onListClick(e));
+$('verX').addEventListener('click',()=>$('verD').close());
+$('verD').addEventListener('click',e=>{if(e.target===$('verD'))$('verD').close()});
 let aplHtml='';
 const renderApl=()=>{const a=items.filter(d=>d.estado==='aplicar');$('xls').disabled=xlsBusy||!bReady||!aplVis().length;
   $('nAplicar').innerHTML='Aplicar'+(a.length?'<span class="ncount" aria-label="'+a.length+(a.length==1?' ínfima':' ínfimas')+'">'+a.length+'</span>':'');
@@ -1110,19 +1226,19 @@ const renderApl=()=>{const a=items.filter(d=>d.estado==='aplicar');$('xls').disa
   if(!a.length){pon('<div class="empty"><h2>Todavía no hay ínfimas para aplicar</h2><p>En tu bandeja, pulsa «Aplicar» en las que vas a cotizar (puede ser una nueva o una que ya marcaste «Me interesa»). Pasarán a esta bandeja, separadas de las demás.</p></div>');return}
   const vis=aplVis();
   if(!vis.length){pon('<div class="empty"><h2>Nada por aquí</h2><p>Ninguna ínfima coincide con la búsqueda.</p></div>');return}
-  const h=(TWA>innerWidth-40?'<p class="hint">La lista tiene más columnas a la derecha: usa la barra de abajo de cada tabla o Mayús + rueda del ratón.</p>':'')+table(vis,COLS_APL);
+  const h=(TWA()>innerWidth-40?'<p class="hint">La lista tiene más columnas a la derecha: usa la barra de abajo de cada tabla o Mayús + rueda del ratón.</p>':'')+table(vis,colsApl());
   // Solo redibuja si algo cambió, y conserva el desplazamiento y lo que se está escribiendo.
-  if(h!==aplHtml){const t=el.querySelector('.tbl'),x=t?t.scrollLeft:0,y=t?t.scrollTop:0,f=document.activeElement,g=f&&f.matches&&f.matches('#aplList .pre')?{id:f.dataset.id,k:f.dataset.k,v:f.value,a:f.selectionStart,b:f.selectionEnd}:null;
+  if(h!==aplHtml){const t=el.querySelector('.tbl'),x=t?t.scrollLeft:0,y=t?t.scrollTop:0,f=document.activeElement,g=f&&f.matches&&f.matches('#aplList .pre')?{id:f.dataset.id,k:f.dataset.k,c:tipoIn(f),v:f.value,a:f.selectionStart,b:f.selectionEnd}:null;
     aplPinta=true;pon(h);const t2=el.querySelector('.tbl');if(t2){t2.scrollLeft=x;t2.scrollTop=y}
-    if(g){const n=[...el.querySelectorAll('.pre')].find(i=>i.dataset.id===g.id&&i.dataset.k===g.k);if(n){n.value=g.v;n.focus({preventScroll:true});n.setSelectionRange(g.a,g.b)}}aplPinta=false}
+    if(g){const n=[...el.querySelectorAll('.pre')].find(i=>i.dataset.id===g.id&&i.dataset.k===g.k&&tipoIn(i)===g.c);if(n){n.value=g.v;n.focus({preventScroll:true});n.setSelectionRange(g.a,g.b)}}aplPinta=false}
   pintaPrecios()};
 let aplPinta=false;
-$('aplList').addEventListener('input',e=>{const i=e.target;if(!i.matches('.pre'))return;const d=items.find(x=>x.codigo===i.dataset.id),n=leerUsd(i.value.trim()),t=i.closest('tr').querySelector('.tt');if(d){t.classList.remove('sug');t.querySelector('b').textContent=n>0&&n<1e9?usd(totalDe(n,cantDe(d,i.dataset.k))):'—'}});
+$('aplList').addEventListener('input',e=>{const i=e.target;if(!i.matches('.pre'))return;const d=items.find(x=>x.codigo===i.dataset.id),tr=i.closest('tr'),mr=tr.querySelector('.mrg'),esM=i===mr,n=leerUsd((esM?tr.querySelector('.prv'):i).value.trim()),t=tr.querySelector('.tt'),ok=n>0&&n<1e9;if(!d||i.readOnly)return;const c=cantDe(d,i.dataset.k);let u=n;if(mr){const lm=leerMg(mr.value),m=mr.value.trim()?lm:margenDe(curN());if(Number.isNaN(m)||(esM&&!ok))return;u=ok?ofertado(n,m):null;const o=tr.querySelector('.ofe'),ct=tr.querySelector('.ct');ct.textContent=ok?usd(totalDe(n,c)):'—';if(!esM)ct.classList.remove('sug');o.value=ok?usd(u):'';o.classList.remove('sug')}t.classList.remove('sug');t.querySelector('b').textContent=ok?usd(totalDe(u,c)):'—'});
 $('aplList').addEventListener('focusin',e=>{if(!aplPinta&&e.target.matches('.pre'))e.target.select()});
-$('aplList').addEventListener('focusout',e=>{const i=e.target;if(aplPinta||!i.matches('.pre'))return;const a=[CID(),i.dataset.id,i.dataset.k,i.dataset.d,i.dataset.u,i.value];setTimeout(()=>guardaPrecio(...a),0)});
-$('aplList').addEventListener('keydown',e=>{const i=e.target;if(!i.matches('.pre'))return;const ir=n=>{const l=[...document.querySelectorAll('#aplList .pre')],x=l[l.indexOf(i)+n];e.preventDefault();x?x.focus():i.blur()};
+$('aplList').addEventListener('focusout',e=>{const i=e.target;if(aplPinta||!i.matches('.pre')||i.readOnly)return;const f=guardaDe(i),a=[CID(),i.dataset.id,i.dataset.k,i.dataset.d,i.dataset.u,i.value];setTimeout(()=>f(...a),0)});
+$('aplList').addEventListener('keydown',e=>{const i=e.target;if(!i.matches('.pre')||i.readOnly)return;const ir=n=>{const l=[...document.querySelectorAll('#aplList .'+tipoIn(i))],x=l[l.indexOf(i)+n];e.preventDefault();x?x.focus():i.blur()};
   if(e.key==='Enter'){if(!e.shiftKey&&i.dataset.sug&&i.value===i.dataset.sug)usaSug(i);ir(e.shiftKey?-1:1)}else if(e.key==='ArrowDown')ir(1);else if(e.key==='ArrowUp')ir(-1);
-  else if(e.key==='Escape'){const d=items.find(x=>x.codigo===i.dataset.id),n=d?precioDe(d,i.dataset.k):null;i.value=n==null?i.dataset.sug||'':usd(n);i.dispatchEvent(new Event('input',{bubbles:true}));i.select()}});
+  else if(e.key==='Escape'){const d=items.find(x=>x.codigo===i.dataset.id);if(d&&i.matches('.mrg')){i.value=pctTxt(mgDe(d,i.dataset.k));i.dispatchEvent(new Event('input',{bubbles:true}));i.select();return}const L=d?lineaDe(d,i.dataset.k):null,n=L?i.matches('.prv')?L.p:L.u:null;i.value=n==null?i.dataset.sug||'':usd(n);i.dispatchEvent(new Event('input',{bubbles:true}));i.select()}});
 
 const anaKeys=()=>[...document.querySelectorAll('#list details.ana')].map(d=>[(d.closest('[data-id]')||{dataset:{}}).dataset.id+'|'+d.querySelector('summary').textContent,d]);
 const renderList=()=>{renderNext();renderLearn();renderHide();renderApl();const items=SHOWN().filter(d=>d.estado!=='aplicar');

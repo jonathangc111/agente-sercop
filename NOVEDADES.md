@@ -1,5 +1,15 @@
 # Novedades del agente SERCOP
 
+## 2.7.0
+- **Precio del proveedor y margen, por negocio.** En «Reglas del negocio» hay dos ajustes nuevos: «Ingresar Precio Proveedor» (encendido) y «Margen de retribución %» (15).
+- En la bandeja «Aplicar» hay dos columnas nuevas, **«Precio Un Prov»** y **«Costo Total Prov»**. Escribes lo que te cobra tu proveedor y el panel calcula el precio que ofertas: proveedor ÷ (1 − margen). Si apagas el ajuste, las dos columnas se ocultan y escribes tú el precio, como antes.
+- La columna **«Margen de retribución»** empieza con el margen general y se puede cambiar en cada ítem, o en toda la ínfima con un botón. El precio se recalcula al momento.
+- Dos columnas cambian de nombre: **«Precio Unitario Ofertado»** y **«Total Ofertado Sin Iva»**.
+- Si cambias el margen, se recalculan las ínfimas que aún no tienen cotización, menos los ítems con margen propio. El costo y el margen nunca salen en la cotización, y las plantillas siguen igual.
+- **La cotización lleva el código CPC de cada producto**, tomado de las especificaciones o del ítem del portal, aunque estén escritos distinto. Si alguno no queda claro, el panel te avisa antes de enviar. También sale en el formato del agente.
+- **El plazo de entrega dice qué tipo de días son** (calendario, laborables, hábiles o término), según lo que pida la entidad en las especificaciones o en el portal. Puedes cambiarlo antes de enviar.
+- La bandeja «Aplicar» es más corta: ya no tiene las columnas «Objeto» y «Veredicto». El veredicto se abre con el botón **«Ver veredicto»** y el objeto está en «Ver detalle». El Excel conserva las dos columnas.
+
 ## 2.6.1
 - La cotización lleva un solo número: si tu plantilla ya trae uno escrito (por ejemplo «N° COT-2026-026»), se reemplaza por el que toca y se conservan sus letras («COT-2026-0001»).
 
