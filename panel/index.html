@@ -300,6 +300,12 @@ textarea{width:100%;min-height:45vh;line-height:1.6;resize:vertical}
       <label class="ivap">Porcentaje de IVA<span><input type="text" inputmode="decimal" id="ivaPct" maxlength="6" autocomplete="off" aria-describedby="ivaWarn"> %</span></label>
       <div class="ewarn" id="ivaWarn" role="alert"></div>
     </div>
+    <div class="empresa" id="secBox">
+      <h3>Numeración de cotizaciones</h3>
+      <p class="note">Cada negocio lleva su propia numeración, que vuelve a empezar en 0001 cada año. La ínfima toma su número la primera vez que envías o descargas su cotización, y lo conserva si la envías de nuevo.</p>
+      <label class="ivap">Próximo número<span><b id="secAnio"></b><input type="text" inputmode="numeric" id="secNum" maxlength="6" autocomplete="off" aria-describedby="secWarn"></span></label>
+      <div class="ewarn" id="secWarn" role="alert"></div>
+    </div>
     <div class="empresa" id="plantilla">
       <h3>Plantilla para cotizaciones</h3>
       <p class="note">El documento de Word (.docx) con el formato de tu empresa. Al enviar una cotización se llena sola con los datos de la ínfima, los productos y los totales, y te llega en PDF y en Word. Debe tener una tabla de productos (descripción, cantidad y precio) y el total. Máximo 3 MB.</p>
@@ -735,7 +741,26 @@ $('ivaPct').addEventListener('change',()=>{const id=ivaNeg||CID(),n=NB().find(x=
   if(!(p>0&&p<=100)){$('ivaWarn').textContent='Escribe un porcentaje mayor que 0 y hasta 100, por ejemplo 15. Sigue guardado el '+pctTxt(ivaDe(n))+'.';return}
   $('ivaWarn').textContent='';saveNeg(id,{iva:{pct:p}}).catch(fail);toast('IVA guardado: '+pctTxt(p))});
 $('ivaPct').addEventListener('keydown',e=>{if(e.key==='Enter')e.target.blur()});
-const renderAgr=()=>{renderPl();renderIva();$('oAgr').setAttribute('aria-checked',!!curN().agruparItems)};
+/* ---------- numeración de cotizaciones, una por negocio ----------
+   secuencias/<id> = {negocio, anio, ultimo}; el número de cada ínfima queda en porNegocio.<id>.numCot = {num, en}. */
+let secs={},secNeg=null;const secYo='p'+Math.random().toString(36).slice(2)+Date.now().toString(36),espera=ms=>new Promise(r=>setTimeout(r,ms));
+const anioHoy=()=>new Date().getFullYear(),numTxt=(a,k)=>a+'-'+String(k).padStart(4,'0');
+const usados=(id,a)=>new Set(raw.map(d=>{const m=String(((pn(d,id)||{}).numCot||{}).num||'').match(/^(\d{4})-(\d+)$/);return m&&Number(m[1])===a?Number(m[2]):0}).filter(Boolean));
+const sigNum=(id,sec)=>{const a=anioHoy(),u=usados(id,a),x=sec||{};let k=(x.anio===a?Number(x.ultimo)||0:0)+1;while(u.has(k))k++;return k};
+const renderSec=()=>{$('secAnio').textContent=anioHoy()+'-';if(document.activeElement!==$('secNum')){$('secNum').value=String(sigNum(CID(),secs[CID()])).padStart(4,'0');$('secWarn').textContent=''}};
+$('secNum').addEventListener('focus',()=>{secNeg=CID()});
+$('secNum').addEventListener('keydown',e=>{if(e.key==='Enter')e.target.blur()});
+$('secNum').addEventListener('change',async()=>{const id=secNeg||CID(),a=anioHoy(),t=$('secNum').value.trim(),k=/^\d{1,6}$/.test(t)?Number(t):0,may=Math.max(0,...usados(id,a));if(!db)return;
+  if(!k){$('secWarn').textContent='Escribe solo el número, por ejemplo 125. No se cambió nada.';return}
+  if(k<=may){$('secWarn').textContent='Ya usaste hasta el '+numTxt(a,may)+' en este negocio. Escribe un número mayor. No se cambió nada.';return}
+  $('secWarn').textContent='';try{const v={negocio:id,anio:a,ultimo:k-1};await db.doc('secuencias/'+id).set(v);secs[id]=v;toast('La próxima cotización será la '+numTxt(a,k))}catch(e){fail(e)}});
+// Toma el número de una ínfima. El turno («acquire») evita que dos ventanas abiertas den el mismo número.
+const tomarNum=async x=>{if(x.d.numCot&&x.d.numCot.num)return x.d.numCot.num;try{
+  const ref=db.doc('secuencias/'+x.neg);let ok=false;for(let i=0;i<12&&!ok;i++){ok=(await ref.acquire({holder:secYo,ttlMs:8000})).acquired;if(!ok)await espera(1000)}if(!ok)throw new Error('ocupado');
+  const f=await db.doc('bandeja/'+x.id).get(),ya=f.exists&&(((f.data().porNegocio||{})[x.neg]||{}).numCot);if(ya&&ya.num){x.d.numCot=ya;return ya.num}
+  const q=await ref.get(),a=anioHoy(),k=sigNum(x.neg,q.exists?q.data():null),v={negocio:x.neg,anio:a,ultimo:k},n={num:numTxt(a,k),en:new Date().toISOString()};
+  await ref.set(v);secs[x.neg]=v;await upd(x.id,{numCot:n},x.neg);x.d.numCot=n;return n.num}catch(e){throw new Error('numero')}};
+const renderAgr=()=>{renderPl();renderIva();renderSec();$('oAgr').setAttribute('aria-checked',!!curN().agruparItems)};
 const renderHide=()=>{renderAgr();const ocultar=!!curN().ocultarNoAplica;$('oNoA').setAttribute('aria-checked',ocultar);const n=items.filter(hid).length;
   $('oNoAc').textContent=ocultar?(n?(n==1?'Ahora hay 1 proceso oculto.':'Ahora hay '+n+' procesos ocultos.')+' Apaga este ajuste para volver a verlos.':'Ahora no hay procesos ocultos.'):''};
 const aplBtn=(d,c)=>d.estado==='descartada'?'':'<button class="'+c+' apl'+(d.estado==='aplicar'?' on':'')+'" data-act="apl" data-id="'+esc(d.codigo)+'" aria-pressed="'+(d.estado==='aplicar')+'" title="'+(d.estado==='aplicar'?'Devolverla a tu bandeja como «Me interesa»':'Pasarla a la bandeja «Aplicar»')+'">'+(d.estado==='aplicar'?'Aplicando ✓':'Aplicar')+'</button>';
@@ -835,15 +860,15 @@ const cotDe=d=>{const g=curN().agruparItems?groupedOf(d):itemsOf(d),l=g.l.length
 // Las fuentes estándar del PDF solo traen letras latinas: cambia los signos que no existen en ellas.
 const pdfTxt=t=>String(t??'').normalize('NFC').replace(/[\u2018\u2019]/g,"'").replace(/[\u201C\u201D]/g,'"').replace(/[\u2010-\u2015\u2212]/g,'-').replace(/\u2026/g,'...').replace(/\u2265/g,'>=').replace(/\u2264/g,'<=').replace(/[\u2022\u25CF]/g,'-').replace(/\s+/g,' ').replace(/[^\x20-\x7E\xA0-\xFF]/g,'').trim();
 const dinero=n=>'$ '+n.toLocaleString('es-EC',{minimumFractionDigits:2,maximumFractionDigits:2});
-const buildCot=(J,d,n,hoy=new Date())=>{const e=datosOf(n),c=cotDe(d),v=impuestos(c.lineas,ivaDe(n)),doc=new J({unit:'mm',format:'a4',compress:true}),W=210,M=16,T=pdfTxt,INK=[16,32,56],SOFT=[92,106,124],AZ=[11,97,164];
+const buildCot=(J,d,n,num0='',hoy=new Date())=>{const e=datosOf(n),c=cotDe(d),v=impuestos(c.lineas,ivaDe(n)),doc=new J({unit:'mm',format:'a4',compress:true}),W=210,M=16,T=pdfTxt,INK=[16,32,56],SOFT=[92,106,124],AZ=[11,97,164];
   const txt=(t,x,y,o={})=>{doc.setFont('helvetica',o.b?'bold':'normal');doc.setFontSize(o.s||10);doc.setTextColor(...(o.c||INK));doc.text(t,x,y,o.a?{align:o.a}:{})};
   doc.setProperties({title:'Cotización '+(d.codigo||''),author:T(e.razonSocial)});
   doc.setFillColor(...AZ);doc.rect(0,0,W,4,'F');
   doc.setFont('helvetica','bold');doc.setFontSize(15);const rs=doc.splitTextToSize(T(e.razonSocial),108);let y=18;rs.forEach(l=>{txt(l,M,y,{b:1,s:15});y+=6.5});
   const emp=[sinDato(e.ruc)?'':'RUC: '+e.ruc,sinDato(e.direccion)?'':e.direccion,[sinDato(e.telefono)?'':'Tel.: '+e.telefono,sinDato(e.email)?'':e.email].filter(Boolean).join('  ·  ')].filter(Boolean);
   emp.forEach(t=>{doc.setFont('helvetica','normal');doc.setFontSize(9.5);doc.splitTextToSize(T(t),108).forEach(l=>{txt(l,M,y,{s:9.5,c:SOFT});y+=4.6})});
-  txt('COTIZACIÓN',W-M,19,{b:1,s:18,c:AZ,a:'right'});txt('Fecha: '+T(hoy.toLocaleDateString('es-EC',{day:'numeric',month:'long',year:'numeric'})),W-M,26,{s:9.5,c:SOFT,a:'right'});
-  y=Math.max(y,32)+3;doc.setDrawColor(210,218,228);doc.line(M,y,W-M,y);y+=7;
+  txt('COTIZACIÓN',W-M,19,{b:1,s:18,c:AZ,a:'right'});if(num0)txt('N.º '+num0,W-M,26,{b:1,s:12,a:'right'});txt('Fecha: '+T(hoy.toLocaleDateString('es-EC',{day:'numeric',month:'long',year:'numeric'})),W-M,num0?32:26,{s:9.5,c:SOFT,a:'right'});
+  y=Math.max(y,num0?36:32)+3;doc.setDrawColor(210,218,228);doc.line(M,y,W-M,y);y+=7;
   const lugar=[...new Set([...String(d.provincia||'').split(' - '),d.canton||''].map(x=>x.trim()).filter(Boolean))].join(' - ');
   [['Entidad',d.entidad],['Código de la necesidad',d.codigo],['Objeto',d.objeto],['Provincia y cantón',lugar],['Forma de pago',(d.detalle||{}).formaPago]].forEach(([k,v])=>{if(!T(v))return;doc.setFont('helvetica','normal');doc.setFontSize(10);const l=doc.splitTextToSize(T(v),W-2*M-46);
     if(y+l.length*4.8>275){doc.addPage();y=20}txt(k,M,y,{b:1,s:9.5,c:SOFT});l.forEach(t=>{txt(t,M+46,y);y+=4.8});y+=1.6});
@@ -899,6 +924,7 @@ const llenarPlantilla=(X,x,extra,hoy=new Date())=>{const d=x.d,v=impuestos(x.c.l
   tbls.forEach(t=>wH(t,'tr').forEach(r=>{const cs=wH(r,'tc');if(cs.length<2||(tp&&r===tp.rs[tp.i]))return;const c=cs[cs.length-1],e=cs[cs.length-2],l=wNorm(wTxt(e));if(!l||!MON.test(wTxt(c)))return;const y=l.length<70&&VT(l);if(!y||puestas.has(r))return;
     if(y[0]!=='z'&&y[0]!=='s')pct(e);wCelda(c,usdP(y[1]),e);if(y[0]==='total')res.total=true}));
   // etiquetas con su espacio a la derecha
+  const NUMC=/^(cotizacion|proforma|oferta|secuencial)\s*(n|no|nro|num|numero)?[.°ºo]*\s*:?$|^(n|no|nro|num|numero)[.°ºo]*\s*(de\s+)?(la\s+)?(cotizacion|proforma|oferta)\s*:?$/;
   // Cada plantilla nombra distinto los mismos datos. «lado» es el título de la columna: 'e' entidad, 'p' proveedor, '' sin título.
   // Los datos de la entidad nunca se escriben en la columna del proveedor.
   const con=d.contacto||{},ruc=rucEntidad(d),ENT=/entidad|cliente|institucion|contratante|comprador|senores|solicitante|requirente/,PRO=/proveedor|oferente|cotizante|vendedor|nuestra empresa/;
@@ -913,6 +939,8 @@ const llenarPlantilla=(X,x,extra,hoy=new Date())=>{const d=x.d,v=impuestos(x.c.l
     if(/direccion|^lugar|ciudad|provincia|canton/.test(l))return lugarDe(d);
     if(ENT.test(l)||(e&&/^(nombre|razon social)/.test(l)))return d.entidad+(ruc&&/ruc/.test(l)?' - RUC '+ruc:'');return''};
   const etiqueta=(c,sig,ref,lado)=>{const l=wNorm(wTxt(c));if(!l||l.length>60)return;const val=wTxt(sig);
+    if(NUMC.test(l)){if(extra.num&&/^[_.\s]*$|^[a-z]{0,5}[-\s]?[\d\-\/]+$/i.test(val)){wCelda(sig,extra.num,ref);res.num=true}return}
+
     if(/plazo/.test(l)&&/^(_+\s*)?d[ií]as/i.test(val)){res.pide.plazo=true;if(extra.plazo)wT(sig,'p').forEach(p=>wCambia(p,/^\s*_*\s*(?=d[ií]as)/i,extra.plazo+' '))}
     else if(/plazo/.test(l)&&/:$/.test(l)&&!val){res.pide.plazo=true;if(extra.plazo)wCelda(sig,extra.plazo+' días',ref)}
     else if(/^(vigencia|validez)/.test(l)&&(!val||/^(_+\s*)?d[ií]as/i.test(val))){res.pide.vigencia=true;if(extra.vigencia)val?wT(sig,'p').forEach(p=>wCambia(p,/^\s*_*\s*(?=d[ií]as)/i,extra.vigencia+' ')):wCelda(sig,extra.vigencia+' días',ref)}
@@ -920,9 +948,15 @@ const llenarPlantilla=(X,x,extra,hoy=new Date())=>{const d=x.d,v=impuestos(x.c.l
     if(!val&&/:$/.test(l)){const t=String(datoDe(l,lado)||'').trim();if(t)wCelda(sig,t,ref);if(!wTxt(sig))res.vacios.push([sig,wTxt(c).replace(/\s*:\s*$/,'')])}};
   tbls.forEach(t=>{if(tp&&t===tp.t)return;const llenas=wT(t,'tc');let lados=[];wH(t,'tr').forEach(r=>{const cs=wH(r,'tc');let g=0;const pos=cs.map(c=>{const n=Number(wA(w1(c,'tcPr','gridSpan'),'val')||1),o=[g,g+n];g+=n;return o});
       cs.forEach((c,i)=>{const l=wNorm(wTxt(c)),k=/:$/.test(l)||!/^[\d.\s-]*(datos|informacion)\b/.test(l)?'':PRO.test(l)?'p':ENT.test(l)?'e':'';if(k)lados=[...lados.filter(q=>q.b<=pos[i][0]||q.a>=pos[i][1]),{a:pos[i][0],b:pos[i][1],k}]});
-      const ladoDe=i=>(lados.find(q=>pos[i][0]>=q.a&&pos[i][0]<q.b)||{k:''}).k;for(let i=0;i+1<cs.length;i++)if(/:\s*$/.test(wTxt(cs[i]))||(!wTxt(cs[i+1])&&/^(codigo|entidad|cliente|nombre|ruc|correo|e-?mail|telefono|objeto|contacto|direccion|lugar|fecha)/.test(wNorm(wTxt(cs[i])))))etiqueta(cs[i],cs[i+1],llenas.find(c=>wT(c,'r').length&&!/:\s*$/.test(wTxt(c))&&!w1(wT(c,'r')[0],'rPr','b'))||cs[i],ladoDe(i))})});
+      const ladoDe=i=>(lados.find(q=>pos[i][0]>=q.a&&pos[i][0]<q.b)||{k:''}).k;for(let i=0;i+1<cs.length;i++)if(/:\s*$/.test(wTxt(cs[i]))||(!wTxt(cs[i+1])&&/^(codigo|entidad|cliente|nombre|ruc|correo|e-?mail|telefono|objeto|contacto|direccion|lugar|fecha)/.test(wNorm(wTxt(cs[i]))))||NUMC.test(wNorm(wTxt(cs[i]))))etiqueta(cs[i],cs[i+1],llenas.find(c=>wT(c,'r').length&&!/:\s*$/.test(wTxt(c))&&!w1(wT(c,'r')[0],'rPr','b'))||cs[i],ladoDe(i))})});
   // frases «Plazo de entrega: ___ días» y «Vigencia de la oferta: ___ días» en cualquier parte
   wT(X,'p').forEach(p=>{const t=wT(p,'t').map(k=>k.textContent).join('');[['plazo','plazo de entrega'],['vigencia','(?:vigencia|validez)[^:|]{0,30}']].forEach(([k,f])=>{const re=new RegExp('('+f+'\\s*:)\\s*_*\\s*(?=d[ií]as)','i');if(re.test(t)){res.pide[k]=true;if(extra[k])wCambia(p,re,(a,b)=>b+' '+extra[k]+' ')}})});
+  // número: «Proforma N.º ____» en una frase o, si la plantilla no tiene dónde ponerlo, un renglón debajo del título
+  if(extra.num&&!res.num){const NF=/((?:cotizaci[oó]n|proforma)\s*(?:n(?:[.°ºo]+|ro\.?|[uú]m(?:ero)?\.?))\s*:?|n(?:[.°ºo]+|ro\.?|[uú]m(?:ero)?\.?)\s*(?:de\s+)?(?:la\s+)?(?:cotizaci[oó]n|proforma)\s*:?)[\s_.]*[\d\-]*\s*$/i,ps=wT(X,'p').filter(p=>!(tp&&tp.t.contains(p))),pt=p=>wT(p,'t').map(k=>k.textContent).join('');
+    const h=ps.find(p=>NF.test(pt(p)));if(h){const ts=wT(h,'t'),v=pt(h).replace(NF,(a,b)=>b+' '+extra.num);wPon(ts[0],v);ts.slice(1).forEach(t=>wPon(t,''));res.num=true}
+    else{const ti=ps.find(p=>{const t=pt(p).trim();return t.length<90&&!/:\s*$/.test(t)&&/cotizaci[oó]n|proforma/i.test(t)}),sib=ti&&ti.nextElementSibling,mo=sib&&sib.localName==='p'&&pt(sib).trim()?sib:ti,q=X.createElementNS(WNS,'w:p'),r=X.createElementNS(WNS,'w:r'),t=X.createElementNS(WNS,'w:t');
+      const rr=mo&&wT(mo,'r').find(k=>wT(k,'t').length),pr=mo&&w1(mo,'pPr');if(pr){const c=pr.cloneNode(true);['sectPr','numPr'].forEach(k=>{const z=w1(c,k);if(z)z.remove()});q.append(c)}if(rr&&w1(rr,'rPr'))r.append(w1(rr,'rPr').cloneNode(true));wPon(t,'COTIZACIÓN N.º '+extra.num);r.append(t);q.append(r);
+      if(ti)ti.after(q);else w1(X.documentElement,'body').prepend(q);res.num=true}}
   res.vacios=res.vacios.filter(([c])=>!wTxt(c)).map(k=>k[1]);res.texto=todo;return res};
 const abrirPlantilla=async(x,extra)=>{const [Z,b]=await Promise.all([loadZip(),plBytes(x.n.plantillaCot)]),zip=await Z.loadAsync(b),f=zip.file('word/document.xml');if(!f)throw new Error('sin documento');
   const X=new DOMParser().parseFromString(await f.async('string'),'application/xml');if(X.querySelector('parsererror'))throw new Error('xml');const r=llenarPlantilla(X,x,extra);
@@ -988,14 +1022,15 @@ const docxPdf=async(J,zip,X)=>{const leer=async p=>{const f=zip.file(p);return f
 const diasDe=(d,re)=>{for(const p of (d.anexosLeidos&&d.anexosLeidos.puntos)||[]){const s=String(p),k=s.match(re);if(!k)continue;const r=s.slice(k.index).split(';')[0],n=[...r.matchAll(/(\d{1,3})\s*(?:\([^)]*\)\s*)?d[ií]as(\s+h[aá]bil)?/gi)];if(n.length===1&&!n[0][2])return String(Number(n[0][1]))}return''};
 /* ---------- enviar la cotización por Gmail ---------- */
 // El destinatario es SIEMPRE el email cotizador del negocio; nunca el contacto de la entidad.
-// porNegocio.<id>.cotizacion = {enviadaEn, para, subtotal, ivaPct, iva, total, productos, mensaje}
-const cotBtn=d=>{const c=d.cotizacion,id=esc(d.codigo);return(c&&c.enviadaEn?'<span class="env" title="'+esc('Enviada a '+(c.para||'')+' por '+dinero(Number(c.total)||0))+'">✓ Cotización enviada · '+esc(fmt(new Date(c.enviadaEn)))+'</span>':'')
+// porNegocio.<id>.cotizacion = {numero, enviadaEn, para, subtotal, ivaPct, iva, total, productos, mensaje}
+const cotBtn=d=>{const c=d.cotizacion,id=esc(d.codigo);return(c&&c.enviadaEn?'<span class="env" title="'+esc('Enviada a '+(c.para||'')+' por '+dinero(Number(c.total)||0))+'">✓ Cotización '+esc(d.numCot?d.numCot.num+' ':'')+'enviada · '+esc(fmt(new Date(c.enviadaEn)))+'</span>':d.numCot?'<span class="dim">Cotización '+esc(d.numCot.num)+', sin enviar</span>':'')
   +'<button type="button" class="sb'+(c&&c.enviadaEn?'':' cot')+'" data-cot="'+id+'">'+(c&&c.enviadaEn?'Enviar de nuevo':'Enviar cotización')+'</button>'};
 let cotC=null,cotBusy=false;
 const MAILRE=/^[^@\s,;<>]+@[^@\s,;<>]+\.[^@\s,;<>]+$/;
 const cotAviso=l=>{$('cotW').replaceChildren(...l.map(t=>{const x=document.createElement('p');x.textContent=t;return x}))};
+const numDe=x=>(x.d.numCot&&x.d.numCot.num)||numTxt(anioHoy(),sigNum(x.neg,secs[x.neg]));
 const cotResumen=()=>{const x=cotC,e=x.e,v=x.v=impuestos(x.c.lineas,ivaDe(x.n));
-  $('cotD').innerHTML=[['Para',x.para||'—'],['Empresa',e.razonSocial+(sinDato(e.ruc)?'':' · RUC '+e.ruc)],['Ínfima',x.d.codigo],['Productos',x.c.lineas.length+(v.nIva?' · '+v.nIva+' con IVA':'')],...filasIva(v).map(([k,t])=>[k,dinero(t)]),['Total',dinero(v.total)]].map(([k,t])=>'<dt>'+k+'</dt><dd>'+esc(t)+'</dd>').join('')};
+  $('cotD').innerHTML=[['Cotización','N.º '+numDe(x)+(x.d.numCot?'':' (se asigna al enviar o descargar)')],['Para',x.para||'—'],['Empresa',e.razonSocial+(sinDato(e.ruc)?'':' · RUC '+e.ruc)],['Ínfima',x.d.codigo],['Productos',x.c.lineas.length+(v.nIva?' · '+v.nIva+' con IVA':'')],...filasIva(v).map(([k,t])=>[k,dinero(t)]),['Total',dinero(v.total)]].map(([k,t])=>'<dt>'+k+'</dt><dd>'+esc(t)+'</dd>').join('')};
 const cotAbrir=id=>{if(cotBusy)return;flushDatos();const d=items.find(x=>x.codigo===id),n=curN();if(!d)return;
   const e=datosOf(n),c=cotDe(d),para=String(e.emailCotizador||'').trim(),no=[],av=[];
   if(sinDato(para)||!MAILRE.test(para))no.push('Falta tu «Email cotizador». Complétalo en «Reglas del negocio».');
@@ -1015,7 +1050,7 @@ const cotAbrir=id=>{if(cotBusy)return;flushDatos();const d=items.find(x=>x.codig
 const cotPinta=()=>{const x=cotC;if(!x)return;cotAviso([...x.no,...x.avPl,...x.av,...(x.pl||x.carga?[]:x.avAg)]);$('cotGo').textContent=x.carga?'Preparando tu plantilla…':'Enviar';$('cotGo').disabled=cotBusy||x.carga||!x.ok;$('cotPdf').disabled=$('cotDoc').disabled=cotBusy||x.carga||!x.c.lineas.length;$('cotDoc').hidden=!x.pl};
 // Prueba la plantilla completa antes de habilitar «Enviar»: si algo no se reconoce, se avisa aquí y no después de enviar.
 const cotPlantilla=async x=>{x.carga=true;const g=x.d.cotDatos||{};x.ed={plazo:String(g.plazo||diasDe(x.d,/plazo/i)||''),vigencia:String(g.vigencia||diasDe(x.d,/vigencia|validez/i)||'')};
-  try{const {zip,X,r}=await abrirPlantilla(x,x.ed);if(!r.tabla||!r.total)throw new Error('sin tabla');await docxPdf(await loadPdf(),zip,X);x.pl=true;x.pide=r.pide;
+  try{const {zip,X,r}=await abrirPlantilla(x,{...x.ed,num:numDe(x)});if(!r.tabla||!r.total)throw new Error('sin tabla');await docxPdf(await loadPdf(),zip,X);x.pl=true;x.pide=r.pide;
     const rucs=r.texto.match(/\b\d{13}\b/g)||[],mio=String(datosOf(x.n).ruc||'');if(rucs.length&&!rucs.includes(mio))x.avPl.push('Tu plantilla dice RUC '+rucs[0]+' y en «Datos de la empresa» tienes '+mio+'. En la cotización saldrá el de la plantilla.');
     if(r.vacios.length)x.avPl.push('En tu plantilla quedan vacíos: '+r.vacios.join(', ')+'.');
     if(cotC===x){$('cotX').hidden=!(r.pide.plazo||r.pide.vigencia);$('cotPzL').hidden=!r.pide.plazo;$('cotVgL').hidden=!r.pide.vigencia;$('cotPz').value=x.ed.plazo;$('cotVg').value=x.ed.vigencia;$('cotXn').textContent=(g.plazo||g.vigencia)?'Son los que usaste la última vez en esta ínfima.':x.ed.plazo||x.ed.vigencia?'Vienen de lo que pide la entidad en sus especificaciones: revísalos antes de enviar.':'Si los dejas vacíos, saldrán en blanco.'}}
@@ -1024,10 +1059,10 @@ const cotPlantilla=async x=>{x.carga=true;const g=x.d.cotDatos||{};x.ed={plazo:S
 [['cotPz','plazo'],['cotVg','vigencia']].forEach(([k,f])=>$(k).addEventListener('input',()=>{const x=cotC;if(!x)return;const v=$(k).value.replace(/\D/g,'');if($(k).value!==v)$(k).value=v;x.ed[f]=v?String(Number(v)):''}));
 const cotGuardaDatos=x=>x.pl&&(x.ed.plazo||x.ed.vigencia)?{cotDatos:{...x.ed}}:{};
 // Devuelve el PDF y, si hay plantilla, el Word lleno.
-const cotArchivos=async x=>{const J=await loadPdf();if(!x.pl)return{pdf:new Uint8Array(buildCot(J,x.d,x.n).output('arraybuffer')),word:null};
-  const {zip,X}=await abrirPlantilla(x,x.ed);return{pdf:new Uint8Array((await docxPdf(J,zip,X)).output('arraybuffer')),word:await zip.generateAsync({type:'uint8array',compression:'DEFLATE',mimeType:PL_TIPO})}};
-const cotNombre=(d,ext='pdf')=>'Cotizacion '+String(d.codigo||'').replace(/[^\w\-]+/g,'-')+'.'+ext;
-const cotMarcar=async x=>{await upd(x.id,{cotizacion:{enviadaEn:new Date().toISOString(),para:x.para,subtotal:x.v.subtotal,ivaPct:x.v.nIva?x.v.pct:0,iva:x.v.iva,total:x.v.total,productos:x.c.lineas.length,mensaje:x.mensaje||null},...cotGuardaDatos(x)},x.neg)};
+const cotArchivos=async x=>{const J=await loadPdf();if(!x.pl)return{pdf:new Uint8Array(buildCot(J,x.d,x.n,numDe(x)).output('arraybuffer')),word:null};
+  const {zip,X}=await abrirPlantilla(x,{...x.ed,num:numDe(x)});return{pdf:new Uint8Array((await docxPdf(J,zip,X)).output('arraybuffer')),word:await zip.generateAsync({type:'uint8array',compression:'DEFLATE',mimeType:PL_TIPO})}};
+const cotNombre=(d,ext='pdf')=>'Cotizacion '+(d.numCot?d.numCot.num+' ':'')+String(d.codigo||'').replace(/[^\w\-]+/g,'-')+'.'+ext;
+const cotMarcar=async x=>{await upd(x.id,{cotizacion:{numero:(x.d.numCot||{}).num||null,enviadaEn:new Date().toISOString(),para:x.para,subtotal:x.v.subtotal,ivaPct:x.v.nIva?x.v.pct:0,iva:x.v.iva,total:x.v.total,productos:x.c.lineas.length,mensaje:x.mensaje||null},...cotGuardaDatos(x)},x.neg)};
 const cotOcupado=t=>{cotBusy=!!t;['cotGo','cotPdf','cotDoc','cotNo','cotSi','cotPz','cotVg'].forEach(k=>$(k).disabled=cotBusy);if(t)$('cotGo').textContent=t;else{$('cotGo').textContent='Enviar';$('cotGo').disabled=!(cotC&&cotC.ok)}};
 const cotDuda=t=>{cotAviso([t]);$('cotGo').hidden=true;$('cotSi').hidden=false;$('cotNo').textContent='Cerrar'};
 const cotError=e=>{const c=e&&e.code;
@@ -1042,23 +1077,23 @@ const cotError=e=>{const c=e&&e.code;
   return null};
 $('cotGo').addEventListener('click',async()=>{const x=cotC;if(!x||!x.ok||cotBusy)return;cotOcupado('Enviando…');cotAviso([]);let envio=false;
   try{const mcp=await claude.use('mcp');if(!mcp){cotAviso(['Aquí no se puede usar Gmail. Abre tu panel desde Claude y revisa que Gmail esté conectado. No se envió nada.']);return}
-    const A=await cotArchivos(x),b64=b64De(A.pdf),w64=A.word?b64De(A.word):'',conW=!!w64&&b64.length+w64.length<9e5;
+    const nro=await tomarNum(x);cotResumen();const A=await cotArchivos(x),b64=b64De(A.pdf),w64=A.word?b64De(A.word):'',conW=!!w64&&b64.length+w64.length<9e5;
     if(b64.length>9e5){cotAviso(['El PDF es demasiado grande para enviarlo desde aquí. Descárgalo y envíalo tú.']);return}
     const T=pdfTxt,e=datosOf(x.n);envio=true;
-    const r=await mcp.callTool('Gmail','send_message',{to:[x.para],subject:('Cotización '+T(x.d.codigo)+' - '+T(x.d.entidad)).slice(0,180),
-      body:[conW?'Adjunto la cotización en PDF y en Word, por si necesitas hacer un cambio.':'Adjunto la cotización en PDF.','','Empresa: '+T(e.razonSocial),'Ínfima: '+T(x.d.codigo),'Entidad: '+T(x.d.entidad),'Objeto: '+T(x.d.objeto),'Productos: '+x.c.lineas.length,...filasIva(x.v).map(([k,t])=>k+': '+dinero(t)),'Total: '+dinero(x.v.total),'','Este correo es solo para ti: no se envió a la entidad.'].join('\n'),
+    const r=await mcp.callTool('Gmail','send_message',{to:[x.para],subject:('Cotización '+nro+' - '+T(x.d.codigo)+' - '+T(x.d.entidad)).slice(0,180),
+      body:[conW?'Adjunto la cotización en PDF y en Word, por si necesitas hacer un cambio.':'Adjunto la cotización en PDF.','','Cotización N.º: '+nro,'Empresa: '+T(e.razonSocial),'Ínfima: '+T(x.d.codigo),'Entidad: '+T(x.d.entidad),'Objeto: '+T(x.d.objeto),'Productos: '+x.c.lineas.length,...filasIva(x.v).map(([k,t])=>k+': '+dinero(t)),'Total: '+dinero(x.v.total),'','Este correo es solo para ti: no se envió a la entidad.'].join('\n'),
       attachments:[{filename:cotNombre(x.d),mimeType:'application/pdf',content:b64},...(conW?[{filename:cotNombre(x.d,'docx'),mimeType:PL_TIPO,content:w64}]:[])]},{cache:false});
     const m=r&&r.payload;x.mensaje=m&&typeof m==='object'&&m.id?String(m.id):null;
     try{await cotMarcar(x);$('cot').close();toast('Cotización enviada a '+x.para)}
     catch(_){cotDuda('El correo sí salió, pero no se pudo marcar la ínfima. Pulsa el botón para marcarla.')}}
-  catch(e){const t=envio?cotError(e):'No se pudo crear el PDF. Revisa tu conexión e inténtalo de nuevo. No se envió nada.';
+  catch(e){const t=envio?cotError(e):e&&e.message==='numero'?'No se pudo asignar el número de la cotización. Inténtalo de nuevo en unos segundos. No se envió nada.':'No se pudo crear el PDF. Revisa tu conexión e inténtalo de nuevo. No se envió nada.';
     if(t)cotAviso([t]);else cotDuda('Gmail no confirmó el envío. Revisa si llegó a '+x.para+' antes de intentarlo otra vez.')}
   finally{cotOcupado('')}});
 $('cotSi').addEventListener('click',async()=>{const x=cotC;if(!x||cotBusy)return;cotOcupado('…');try{await cotMarcar(x);$('cot').close();toast('Marcada como cotización enviada.')}catch(e){fail(e)}finally{cotOcupado('')}});
 const cotBaja=async word=>{const x=cotC;if(!x||cotBusy||x.carga)return;cotBusy=true;
   try{const dl=await getDl();if(!dl){dlP=null;toast('Este panel todavía no puede descargar archivos. Ábrelo desde Claude.');return}
-    const A=await cotArchivos(x);await dl.save(word?{filename:cotNombre(x.d,'docx'),data:new Blob([A.word],{type:PL_TIPO})}:{filename:cotNombre(x.d),data:A.pdf})}
-  catch(e){toast(e&&e.code==='declined'?'No se descargó el archivo.':'No se pudo descargar la cotización. Inténtalo de nuevo.')}finally{cotBusy=false}};
+    await tomarNum(x);cotResumen();const A=await cotArchivos(x);await dl.save(word?{filename:cotNombre(x.d,'docx'),data:new Blob([A.word],{type:PL_TIPO})}:{filename:cotNombre(x.d),data:A.pdf})}
+  catch(e){toast(e&&e.code==='declined'?'No se descargó el archivo.':e&&e.message==='numero'?'No se pudo asignar el número de la cotización. Inténtalo de nuevo en unos segundos.':'No se pudo descargar la cotización. Inténtalo de nuevo.')}finally{cotBusy=false}};
 $('cotPdf').addEventListener('click',()=>cotBaja(false));$('cotDoc').addEventListener('click',()=>cotBaja(true));
 $('cotNo').addEventListener('click',()=>$('cot').close());
 $('cot').addEventListener('cancel',e=>{if(cotBusy)e.preventDefault()});
@@ -1194,6 +1229,7 @@ const start=async()=>{
   db.collection('palabras').orderBy('orden').onSnapshot(s=>{words=s.docs.map(x=>({id:x.id,...x.data()}));wReady=true;renderWords();ok(s);migrar()},err);
   db.doc('ajustes/reglas').onSnapshot(s=>{legacyRules=s.exists?(s.data().texto||''):'';legacy.rulesAt=s.exists?s.data().actualizado||null:null;rulesLoaded=true;renderRules();ok(s);migrar()},err);
   db.doc('ajustes/revision').onSnapshot(s=>{rev=s.exists?s.data():null;renderRev()},()=>{});
+  db.collection('secuencias').onSnapshot(s=>{secs=Object.fromEntries(s.docs.map(x=>[x.id,x.data()]));renderSec()},()=>{});
   db.collection('aprendizaje').onSnapshot(s=>{lessons=s.docs.map(x=>({id:x.id,...x.data()}));lReady=true;renderLearn();migrar()},()=>{lReady=true;migrar()});
   db.doc('ajustes/agente').onSnapshot(s=>{const a=s.exists?s.data():{},u=$('updMsg');$('verTxt').textContent=a.version?'Versión del agente: '+a.version+'.':'';
     u.hidden=!a.nueva;if(a.nueva)u.textContent='✨ Hay una versión nueva de tu agente ('+a.nueva+'). Para instalarla, abre la carpeta del agente en Claude (pestaña Code) y escribe «actualízate». Tus datos no se tocan.'},()=>{});

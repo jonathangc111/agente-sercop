@@ -1,5 +1,10 @@
 # Novedades del agente SERCOP
 
+## 2.6.0
+- **Cada negocio numera sus cotizaciones por separado** (2026-0001, 2026-0002…) y vuelve a empezar cada año. El número sale en el PDF, el Word, el nombre del archivo y el correo.
+- La ínfima toma su número la primera vez que envías o descargas su cotización y lo conserva si la envías de nuevo.
+- En «Reglas del negocio» → «Numeración de cotizaciones» puedes poner el próximo número, para seguir la secuencia que ya llevabas.
+
 ## 2.5.1
 - La cotización con tu plantilla reconoce más nombres de campo: ahora también llena el nombre, el RUC, el correo y el teléfono de la entidad, aunque tu plantilla los llame distinto («Nombre Entidad», «Correo Electrónico Entidad», «RUC Entidad / Ínfima»…).
 - Los datos de la entidad nunca se escriben en la columna de tu empresa.
