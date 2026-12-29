@@ -1,5 +1,10 @@
 # Novedades del agente SERCOP
 
+## 2.8.0
+- **«Exportar a Excel» ya no descarga: abre la hoja al instante**, dentro del panel. Seleccionas celdas, filas o columnas como en Excel, copias y pegas en Excel, Word o un correo, con formato y con los números listos para sumar.
+- Con «Ocultar costo y margen», el costo del proveedor y tu margen no salen ni en lo que copias ni en el archivo.
+- El archivo sigue disponible en «Descargar archivo», dentro de la misma vista.
+
 ## 2.7.0
 - **Precio del proveedor y margen, por negocio.** En «Reglas del negocio» hay dos ajustes nuevos: «Ingresar Precio Proveedor» (encendido) y «Margen de retribución %» (15).
 - En la bandeja «Aplicar» hay dos columnas nuevas, **«Precio Un Prov»** y **«Costo Total Prov»**. Escribes lo que te cobra tu proveedor y el panel calcula el precio que ofertas: proveedor ÷ (1 − margen). Si apagas el ajuste, las dos columnas se ocultan y escribes tú el precio, como antes.

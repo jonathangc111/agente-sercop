@@ -103,6 +103,13 @@ input[type=search]{flex:1 1 220px}
 .lv.xl td{font-size:14px}.lv.xl td.ac{vertical-align:middle}.lv.xl td.n{text-align:right;font-variant-numeric:tabular-nums}.lv.xl tbody.pg:nth-of-type(even) td{background:var(--tint)}
 .lv.xl td.pc{padding:4px 6px}.lv.xl input.pre{box-sizing:border-box;width:100%;min-width:0;min-height:34px;height:34px;padding:0 8px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);font:600 14px Inter,sans-serif;text-align:right;font-variant-numeric:tabular-nums}.lv.xl input.pre::placeholder{color:var(--soft);font-weight:400}
 .lv.xl td.ac .sb{margin-top:3px;margin-bottom:3px}.lv.xl .sb.cot{background:var(--ok);color:var(--bg);border-color:var(--ok)}.lv.xl .env{display:block;margin:2px 0 4px;color:var(--ok);font-weight:700;font-size:13px}
+#xlD{width:calc(100vw - 24px);max-width:none;height:calc(100dvh - 24px);max-height:none;box-sizing:border-box;border:1px solid var(--line);border-radius:16px;background:var(--card);color:var(--ink);padding:16px}#xlD[open]{display:flex;flex-direction:column;gap:10px}#xlD::backdrop{background:rgb(10 20 35/.5)}
+.xlh{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px}.xlh h3{font-size:22px;margin-right:auto}.xlh label{display:flex;align-items:center;gap:8px;font-size:14px;cursor:pointer}.xlh input{width:18px;height:18px;accent-color:var(--ok)}.xlh .btn.pri{background:var(--ok);border-color:var(--ok);color:var(--bg)}
+#xlD .note{margin:0;font-size:14px;max-width:none}#xlS{flex:1 1 320px;font-size:14px;font-weight:600;color:var(--ok);min-height:21px}
+#xlG{flex:1;min-height:0;overflow:auto;border:1px solid var(--line);outline-offset:-2px;user-select:none;-webkit-user-select:none}
+#xlG table{border-collapse:separate;border-spacing:0;table-layout:fixed;font-size:13px;line-height:1.35}#xlG td,#xlG th{border:solid var(--line);border-width:0 1px 1px 0;padding:4px 7px;vertical-align:middle;overflow-wrap:anywhere;cursor:cell}
+#xlG th{position:sticky;top:0;z-index:2;background:light-dark(#ffef5c,#5c5310);color:var(--ink);font-weight:700;text-align:center;cursor:pointer}#xlG th.rn,#xlG td.rn{position:sticky;left:0;z-index:1;background:var(--tint);color:var(--soft);text-align:center;font-size:12px;font-weight:400;cursor:pointer}#xlG th.rn{z-index:3}
+#xlG td[rowspan]{vertical-align:top}#xlG td.r{text-align:right;font-variant-numeric:tabular-nums}#xlG td.c{text-align:center}#xlG td.par{background:var(--tint)}#xlG td.on{background:light-dark(#cfe6fb,#1f5580)}#xlG .hd{box-shadow:inset 0 -3px 0 var(--ok)}#xlG td.rn.hd{box-shadow:inset -3px 0 0 var(--ok)}#xlT{position:absolute;width:1px;height:1px;overflow:hidden;opacity:0;white-space:pre}
 #verD{width:min(560px,calc(100vw - 32px));max-height:calc(100vh - 48px);overflow:auto;box-sizing:border-box;border:1px solid var(--line);border-radius:16px;background:var(--card);color:var(--ink);padding:22px}#verD::backdrop{background:rgb(10 20 35/.5)}#verD h3{font-size:22px;margin:0 0 8px}#verD .note{margin:0 0 12px}#verD .pbtns{margin-top:16px}
 #cot{width:min(520px,calc(100vw - 32px));border:1px solid var(--line);border-radius:16px;background:var(--card);color:var(--ink);padding:22px}#cot::backdrop{background:rgb(10 20 35/.5)}#cot h3{font-size:22px;margin:0 0 12px}#cot dl{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin:0 0 12px;font-size:15px}#cot dt{color:var(--soft)}#cot dd{margin:0;font-weight:600;overflow-wrap:anywhere}#cot .cotx{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:0 0 12px}#cot .cotx small{grid-column:1/-1;color:var(--soft)}#cot .cotx label{font-size:14px;font-weight:600}#cot .cotx input,#cot .cotx select{display:block;width:100%;box-sizing:border-box;margin-top:4px}#cot .cotx select{font:16px Inter,sans-serif;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;min-height:44px}#cot .ewarn{margin-bottom:10px}#cot .ewarn p{margin:0 0 6px}#cotGo{background:var(--ok);color:var(--bg);border-color:var(--ok)}#cot .btn:disabled{opacity:.55;cursor:default}
 .lv.xl td .src{display:block;margin-top:4px;color:var(--soft);font-size:12px}.lv.xl td .more{color:var(--soft)}
@@ -268,6 +275,12 @@ textarea{width:100%;min-height:45vh;line-height:1.6;resize:vertical}
       <div class="cotx" id="cotX" hidden><label id="cotPzL">Plazo de entrega (días)<input type="text" inputmode="numeric" maxlength="3" autocomplete="off" id="cotPz"></label><label id="cotPtL">Tipo de días<select id="cotPt"><option value="">Sin especificar</option><option value="calendario">Días calendario</option><option value="laborables">Días laborables</option><option value="hábiles">Días hábiles</option><option value="término">Días término</option></select></label><label id="cotVgL">Vigencia de la oferta (días)<input type="text" inputmode="numeric" maxlength="3" autocomplete="off" id="cotVg"></label><small id="cotXn"></small></div>
       <div class="ewarn" id="cotW" role="alert"></div>
       <div class="pbtns"><button type="button" class="btn" id="cotGo">Enviar</button><button type="button" class="btn" id="cotSi" hidden>Sí llegó: marcar como enviada</button><button type="button" class="btn" id="cotPdf">Descargar PDF</button><button type="button" class="btn" id="cotDoc" hidden>Descargar Word</button><button type="button" class="btn" id="cotNo">Cancelar</button></div>
+    </dialog>
+    <dialog id="xlD" aria-labelledby="xlH">
+      <div class="xlh"><h3 id="xlH"></h3>
+        <button type="button" class="btn pri" id="xlSel" disabled>Copiar selección</button><button type="button" class="btn" id="xlAll">Copiar todo</button><button type="button" class="btn" id="xlDl">Descargar archivo</button><button type="button" class="btn" id="xlX">Cerrar</button></div>
+      <p class="note">Arrastra sobre las celdas que quieras, o haz clic en un título (columna) o en un número (fila). Con Ctrl sumas otras filas o columnas; con Mayús eliges hasta donde hagas clic. Luego copia y pega en Excel, Word o tu correo.</p>
+      <div class="xlh"><div id="xlS" role="status"></div><label id="xlCl"><input type="checkbox" id="xlC">Ocultar costo y margen</label><label><input type="checkbox" id="xlTi" checked>Copiar con títulos</label></div><div id="xlG" tabindex="0" aria-label="Vista previa de la hoja"></div><span id="xlT" aria-hidden="true">.</span>
     </dialog>
     <dialog id="verD" aria-labelledby="verT">
       <h3 id="verT">Veredicto</h3>
@@ -884,11 +897,11 @@ $('pGet').addEventListener('click',async()=>{const t=curN().plantillaCot;if(!t||
 let xlsBusy=false,xlsLib=null,dlP=null;
 const loadXls=()=>xlsLib||(xlsLib=new Promise((ok,no)=>{const e=document.createElement('script');e.src='https://cdnjs.cloudflare.com/ajax/libs/exceljs/4.4.0/exceljs.min.js';e.integrity='sha384-Pqp51FUN2/qzfxZxBCtF0stpc9ONI6MYZpVqmo8m20SoaQCzf+arZvACkLkirlPz';e.crossOrigin='anonymous';e.onload=()=>ok(window.ExcelJS);e.onerror=()=>{xlsLib=null;e.remove();no(new Error('lib'))};document.head.append(e)}));
 const getDl=()=>dlP||(dlP=claude.use('downloads').catch(()=>null));
-const buildXls=async(X,vis,n)=>{const wb=new X.Workbook(),ws=wb.addWorksheet((String(n.nombre||'').replace(/[\\/*?:\[\]]/g,' ').replace(/^'+|'+$/g,'').trim()||'Aplicar').slice(0,31),{views:[{state:'frozen',ySplit:1}],pageSetup:{orientation:'landscape',paperSize:9,fitToPage:true,fitToWidth:1,fitToHeight:0,printTitlesRow:'1:1'}});
-  const PV=conProv(n),K=PV?3:0;ws.columns=[28,18,12,12,40,32,24,60,16,14,...(PV?[16,16,14]:[]),16,16,8].map(width=>({width}));
+const buildXls=async(X,vis,n,PV=conProv(n))=>{const wb=new X.Workbook(),ws=wb.addWorksheet((String(n.nombre||'').replace(/[\\/*?:\[\]]/g,' ').replace(/^'+|'+$/g,'').trim()||'Aplicar').slice(0,31),{views:[{state:'frozen',ySplit:1}],pageSetup:{orientation:'landscape',paperSize:9,fitToPage:true,fitToWidth:1,fitToHeight:0,printTitlesRow:'1:1'}});
+  const K=PV?3:0;ws.columns=[28,18,12,12,40,32,24,60,16,14,...(PV?[16,16,14]:[]),16,16,8].map(width=>({width}));
   const line={style:'thin',color:{argb:'FF9AA7B5'}},border={top:line,left:line,bottom:line,right:line},fill=c=>({type:'pattern',pattern:'solid',fgColor:{argb:c}});
   const cell=(r,c,v,o={})=>{const x=ws.getCell(r,c);x.value=v===''?null:v;x.border=border;x.alignment={vertical:'middle',wrapText:true,horizontal:o.h||'left'};if(o.f)x.numFmt=o.f;if(o.bg)x.fill=fill(o.bg);if(o.b)x.font={bold:true};return x};
-  ['Proceso','Fecha límite','Vence','Veredicto','Objeto',...colsApl().filter(c=>!['ac','lim','ven'].includes(c[2])).map(c=>c[0])].forEach((t,i)=>cell(1,i+1,t,{bg:'FFFFFF00',b:true,h:'center'}));ws.getRow(1).height=32;
+  ['Proceso','Fecha límite','Vence','Veredicto','Objeto',...(PV?COLS_APLP:COLS_APL).filter(c=>!['ac','lim','ven'].includes(c[2])).map(c=>c[0])].forEach((t,i)=>cell(1,i+1,t,{bg:'FFFFFF00',b:true,h:'center'}));ws.getRow(1).height=32;
   const lines=(t,w)=>String(t||'').split('\n').reduce((a,l)=>a+Math.max(1,Math.ceil(l.length*1.15/w)),0);
   const HI=histPrecios();let r=2;vis.forEach((d,k)=>{const g=curN().agruparItems?groupedOf(d):itemsOf(d),l=g.l,ks=clavesOf(l),m=Math.max(1,l.length),bg=k%2?'FFEAF5FD':'';
     const note=g.src==='por'?'Ítems del portal: aún sin especificaciones técnicas':g.note||'',v=d.veredicto,L=d._lim;
@@ -906,15 +919,76 @@ const buildXls=async(X,vis,n)=>{const wb=new X.Workbook(),ws=wb.addWorksheet((St
     r+=m});
   return wb.xlsx.writeBuffer()};
 const exportXls=async()=>{if(xlsBusy)return;const vis=aplVis(),n=curN();if(!vis.length)return;
-  xlsBusy=true;$('xls').disabled=true;$('xls').textContent='Preparando…';
-  try{const dl=await getDl();if(!dl){dlP=null;toast('Este panel todavía no puede descargar archivos. Ábrelo desde Claude o escríbele a tu agente: «activa las descargas del panel».');return}
-    const buf=await buildXls(await loadXls(),vis,n),t=new Date(),p2=x=>String(x).padStart(2,'0');
+  xlsBusy=true;$('xls').disabled=$('xlDl').disabled=true;$('xlDl').textContent='Preparando…';
+  try{const dl=await getDl();if(!dl){dlP=null;xlDi('Este panel todavía no puede descargar archivos. Ábrelo desde Claude o escríbele a tu agente: «activa las descargas del panel».');return}
+    const buf=await buildXls(await loadXls(),vis,n,xlPV()),t=new Date(),p2=x=>String(x).padStart(2,'0');
     const name=strip(String(n.nombre||'')).replace(/[^\w\- ]+/g,' ').replace(/\s+/g,' ').trim();
-    await dl.save({filename:'Aplicar'+(name?' - '+name:'')+' - '+t.getFullYear()+'-'+p2(t.getMonth()+1)+'-'+p2(t.getDate())+'.xlsx',data:buf});toast('Excel listo: '+vis.length+(vis.length===1?' ínfima.':' ínfimas.'))}
-  catch(e){const c=e&&e.code;toast(c==='declined'?'No se descargó el archivo.':c==='rate_limited'?'Ya hay una descarga abierta. Espera un momento y vuelve a intentarlo.':c==='host_unavailable'?'Esta app no puede guardar archivos. Abre tu panel en una computadora.':c?'No se pudo descargar el Excel desde aquí.':'No se pudo crear el Excel. Revisa tu conexión e inténtalo de nuevo.')}
-  finally{xlsBusy=false;$('xls').textContent='Exportar a Excel';$('xls').disabled=!aplVis().length}};
-$('xls').addEventListener('click',exportXls);
-$('xls').addEventListener('pointerenter',()=>loadXls().catch(()=>{}));
+    await dl.save({filename:'Aplicar'+(name?' - '+name:'')+' - '+t.getFullYear()+'-'+p2(t.getMonth()+1)+'-'+p2(t.getDate())+'.xlsx',data:buf});xlDi('Excel listo: '+vis.length+(vis.length===1?' ínfima.':' ínfimas.'))}
+  catch(e){const c=e&&e.code;xlDi(c==='declined'?'No se descargó el archivo.':c==='rate_limited'?'Ya hay una descarga abierta. Espera un momento y vuelve a intentarlo.':c==='host_unavailable'?'Esta app no puede guardar archivos. Abre tu panel en una computadora.':c?'No se pudo descargar el Excel desde aquí.':'No se pudo crear el Excel. Revisa tu conexión e inténtalo de nuevo.')}
+  finally{xlsBusy=false;$('xlDl').textContent='Descargar archivo';$('xlDl').disabled=false;$('xls').disabled=!aplVis().length}};
+$('xlDl').addEventListener('click',exportXls);
+$('xlDl').addEventListener('pointerenter',()=>loadXls().catch(()=>{}));
+/* ---------- vista previa tipo Excel, para copiar sin descargar ----------
+   Mismo contenido que el .xlsx. Las 7 primeras columnas van unidas por ínfima. Selección = filas × columnas (xlR × xlK).
+   Se copia como tabla HTML con el valor numérico real (x:num), para que Excel no confunda coma y punto, y como texto con tabuladores. */
+let xlM=null,xlR=new Set(),xlK=new Set(),xlA=null,xlF=null,xlDrag=null,xlTd=[],xlClip=null;
+const xlDi=t=>{$('xlS').textContent=t},xlPV=()=>conProv(curN())&&!$('xlC').checked;
+const xlDatos=(vis,n,PV)=>{const H=histPrecios(),cols=[['Proceso',210],['Fecha límite',120],['Vence',80],['Veredicto',90],['Objeto',280],['Entidad',220],['Provincia – cantón',150],['Ítem (artículo)',340],['Unidad de medida',100],['Total unidades',90],...(PV?[['Precio Un Prov',100],['Costo Total Prov',110],['Margen de retribución',100]]:[]),['Precio Unitario Ofertado',110],['Total Ofertado Sin Iva',120],['IVA',50]],rows=[];
+  const T=(t,a)=>({t:String(t==null?'':t),a:a||''}),U=v=>v==null?T('','r'):{t:usd(v),v,f:Math.abs(v*100-Math.round(v*100))>1e-6?'u4':'u2',a:'r'};
+  vis.forEach((d,g)=>{const G=n.agruparItems?groupedOf(d):itemsOf(d),l=G.l,ks=clavesOf(l),m=Math.max(1,l.length),L=d._lim,v=d.veredicto,p2=x=>String(x).padStart(2,'0');
+    const note=G.src==='por'?'Ítems del portal: aún sin especificaciones técnicas':G.note||'';
+    const fe=L?{t:p2(L.getDate())+'/'+p2(L.getMonth()+1)+'/'+L.getFullYear()+' '+p2(L.getHours())+':'+p2(L.getMinutes()),v:Date.UTC(L.getFullYear(),L.getMonth(),L.getDate(),L.getHours(),L.getMinutes())/864e5+25569,f:'fe',a:'c'}:T('','c');
+    const head=[T(d.codigo,'c'),fe,T(L?until(L).replace(/^vence en /,'en '):'','c'),T(v?porConf(d)?'Por confirmar':{aplica:'Te aplica',duda:'Duda',no_aplica:'No aplica'}[dec(v)]:'','c'),T((d.objeto||'')+(note?'\n('+note+')':'')),T(d.entidad),T(provTxt(d))];
+    for(let i=0;i<m;i++){const it=l[i],q=it&&it.cantidad!=null&&it.cantidad!==''?Number(it.cantidad):null,P=lineaDe(d,ks[i]),pp=P?P.p:null,mg=PV?mgDe(d,ks[i]):0;
+      rows.push({g,i,m,c:[...head,T(it?it.descripcion:d.anexosLeidos?'Las especificaciones no nombran artículos':'Sin ítems todavía'),T(it?it.unidad||'—':'','c'),!it?T('','r'):q==null?T('—','r'):Number.isFinite(q)?{t:num(q),v:q,f:Number.isInteger(q)?'n0':'n2',a:'r'}:T(it.cantidad,'r'),
+        ...(PV?[U(pp),U(pp==null?null:totalDe(pp,q)),it||pp!=null?{t:pctTxt(mg),v:mg/100,f:Number.isInteger(mg)?'pi':'pc',a:'r'}:T('','r')]:[]),U(P?P.u:null),U(P?P.t:null),T(it||P?aplicaIva(d,ks[i],H)?'Sí':'No':'','c')]})}});
+  return{cols,rows}};
+const xlPinta=()=>{const M=xlM,on=xlR.size&&xlK.size;xlTd.forEach(x=>{let a=false;if(xlK.has(x.c))for(let r=x.r;r<x.r+x.n;r++)if(xlR.has(r)){a=true;break}if(a!==x.on){x.on=a;x.el.classList.toggle('on',a)}});
+  $('xlG').querySelectorAll('th[data-c]').forEach(e=>e.classList.toggle('hd',!!on&&xlK.has(+e.dataset.c)));$('xlG').querySelectorAll('td.rn').forEach(e=>e.classList.toggle('hd',!!on&&xlR.has(+e.dataset.r)));
+  $('xlSel').disabled=!on;$('xlS').textContent=on?'Elegiste '+xlR.size+(xlR.size===1?' fila':' filas')+' y '+xlK.size+(xlK.size===1?' columna.':' columnas.'):M.rows.length+(M.rows.length===1?' fila':' filas')+'. Aún no eliges nada.'};
+const rango=(a,b)=>{const o=new Set();for(let i=Math.min(a,b);i<=Math.max(a,b);i++)o.add(i);return o};
+const finG=r=>{const x=xlM.rows[r];return r-x.i+x.m-1},iniG=r=>r-xlM.rows[r].i;
+// Como en Excel: si el rango toca una celda unida, incluye todas sus filas.
+const xlRango=(a,b)=>{const c0=Math.min(a.c,b.c),r0=Math.min(a.r,b.r),r1=Math.max(a.r,b.r);xlK=rango(a.c,b.c);xlR=c0<7?rango(iniG(r0),finG(r1)):rango(r0,r1)};
+const xlDibuja=()=>{const n=curN(),PV=xlPV(),M=xlM=xlDatos(aplVis(),n,PV);xlR=new Set();xlK=new Set();xlA=xlF=null;
+  $('xlH').textContent='Aplicar'+(NB().length>1?' · '+(n.nombre||''):'');$('xlCl').hidden=!conProv(n);
+  $('xlG').innerHTML='<table style="width:'+(M.cols.reduce((a,c)=>a+c[1],0)+44)+'px"><colgroup><col style="width:44px">'+M.cols.map(c=>'<col style="width:'+c[1]+'px">').join('')+'</colgroup><thead><tr><th class="rn" data-t title="Elegir todo">Todo</th>'+M.cols.map((c,i)=>'<th data-c="'+i+'">'+esc(c[0])+'</th>').join('')+'</tr></thead><tbody>'+M.rows.map((x,r)=>'<tr><td class="rn" data-r="'+r+'">'+(r+1)+'</td>'+x.c.map((k,c)=>c<7&&x.i?'':'<td data-r="'+r+'" data-c="'+c+'"'+(c<7&&x.m>1?' rowspan="'+x.m+'"':'')+' class="'+k.a+(x.g%2?' par':'')+'">'+esc(k.t).replace(/\n/g,'<br>')+'</td>').join('')+'</tr>').join('')+'</tbody></table>';
+  xlTd=[...$('xlG').querySelectorAll('td[data-c]')].map(el=>({el,r:+el.dataset.r,c:+el.dataset.c,n:el.rowSpan,on:false}));xlPinta()};
+$('xls').addEventListener('click',()=>{if(!aplVis().length)return;$('xlC').checked=!!ls.get('xlSinCosto',false);xlDibuja();$('xlD').showModal();$('xlG').scrollTo(0,0);$('xlG').focus()});
+$('xlC').addEventListener('change',()=>{ls.set('xlSinCosto',$('xlC').checked);xlDibuja()});
+$('xlX').addEventListener('click',()=>$('xlD').close());
+$('xlD').addEventListener('close',()=>{$('xlG').innerHTML='';xlTd=[];xlM=null});
+$('xlG').addEventListener('pointerdown',e=>{const x=e.target.closest('td,th');if(!x||e.button)return;const mas=e.ctrlKey||e.metaKey,N=xlM.rows.length,W=xlM.cols.length,r=+x.dataset.r,c=+x.dataset.c;
+  const suma=(S,v)=>{const o=new Set(S);o.has(v)?o.delete(v):o.add(v);return o};
+  if('t'in x.dataset){xlR=rango(0,N-1);xlK=rango(0,W-1);xlA=null}
+  else if(x.matches('th')){const todas=xlR.size===N;xlK=e.shiftKey&&xlA&&xlA.t==='c'?rango(xlA.c,c):mas&&xlK.size?suma(xlK,c):new Set([c]);if(!(mas&&xlR.size)||todas)xlR=rango(0,N-1);if(!e.shiftKey)xlA={t:'c',c,r:0}}
+  else if(x.matches('.rn')){xlR=e.shiftKey&&xlA&&xlA.t==='r'?rango(xlA.r,r):mas&&xlR.size?suma(xlR,r):new Set([r]);if(!(mas&&xlK.size))xlK=rango(0,W-1);if(!e.shiftKey)xlA={t:'r',r,c:0}}
+  else{if(!(e.shiftKey&&xlA&&!xlA.t)){xlA={r,c}}xlF={r,c};xlRango(xlA,xlF);if(e.pointerType==='mouse')xlDrag=true}
+  xlPinta()});
+$('xlG').addEventListener('pointerover',e=>{if(!xlDrag||!(e.buttons&1)){xlDrag=null;return}const x=e.target.closest('td[data-c]');if(!x)return;xlF={r:+x.dataset.r,c:+x.dataset.c};xlRango(xlA,xlF);xlPinta()});
+addEventListener('pointerup',()=>{xlDrag=null});
+const XF={u2:'\\0022$\\0022\\#\\,\\#\\#0\\.00',u4:'\\0022$\\0022\\#\\,\\#\\#0\\.0000',n0:'\\#\\,\\#\\#0',n2:'\\#\\,\\#\\#0\\.00',pi:'0%',pc:'0\\.00%',fe:'dd\\/mm\\/yyyy\\ hh\\:mm',t:'\\@'};
+const xlCopia=todo=>{const M=xlM;if(!M)return;const R=(todo?M.rows.map((_,i)=>i):[...xlR]).sort((a,b)=>a-b),K=(todo?M.cols.map((_,i)=>i):[...xlK]).sort((a,b)=>a-b);if(!R.length||!K.length)return;
+  const tit=$('xlTi').checked,B='border:1px solid #9aa7b5;padding:3px 6px;font-family:Calibri,Arial,sans-serif;font-size:11pt;color:#000;vertical-align:middle;',al={r:'right',c:'center','':'left'};
+  const txt=t=>/^[=+\-@]/.test(t)&&t.length>1?' '+t:t,riesgo=t=>/^[=+\-@\d]/.test(t)&&t.length>1,tab=[],h=[];
+  if(tit){tab.push(K.map(c=>M.cols[c][0]).join('\t'));h.push('<tr>'+K.map(c=>'<th style="'+B+'background:#ffff00;text-align:center;font-weight:bold">'+esc(M.cols[c][0])+'</th>').join('')+'</tr>')}
+  R.forEach((r,j)=>{const x=M.rows[r],nueva=!j||M.rows[R[j-1]].g!==x.g,sp=nueva?R.filter(q=>M.rows[q].g===x.g).length:0;
+    tab.push(K.map(c=>txt(x.c[c].t.replace(/\s*[\t\n]\s*/g,' '))).join('\t'));
+    h.push('<tr>'+K.map(c=>{const k=x.c[c];if(c<7&&!nueva)return'';const f=k.f||(riesgo(k.t)?'t':'');return'<td'+(c<7&&sp>1?' rowspan="'+sp+'"':'')+(k.v!=null?' x:num="'+k.v+'"':'')+" style='"+B+'text-align:'+al[k.a]+';'+(f?'mso-number-format:"'+XF[f]+'";':'')+"'>"+esc(k.t).replace(/\n/g,'<br style="mso-data-placement:same-cell">')+'</td>'}).join('')+'</tr>')});
+  xlClip={t:tab.join('\r\n'),h:'<html xmlns:x="urn:schemas-microsoft-com:office:excel"><head><meta charset="utf-8"></head><body><table style="border-collapse:collapse">'+K.map(c=>'<col width="'+M.cols[c][1]+'" style="width:'+M.cols[c][1]+'px">').join('')+h.join('')+'</table></body></html>'};
+  const bien=()=>xlDi('✓ Copiado: '+R.length+(R.length===1?' fila':' filas')+' y '+K.length+(K.length===1?' columna':' columnas')+(xlPV()&&K.some(c=>c>9&&c<13)?', con tu costo o tu margen incluidos':'')+'. Pégalo con Ctrl+V (Cmd+V en Mac).'),mal=()=>xlDi('Este navegador no dejó copiar. Usa «Descargar archivo».');
+  // El evento «copy» conserva el formato completo; el portapapeles moderno queda de respaldo.
+  const g=getSelection(),q=document.createRange();q.selectNodeContents($('xlT'));g.removeAllRanges();g.addRange(q);xlOk=false;try{document.execCommand('copy')}catch(e){}g.removeAllRanges();const C=xlClip;xlClip=null;
+  if(xlOk)return bien();
+  try{navigator.clipboard.write([new ClipboardItem({'text/html':new Blob([C.h],{type:'text/html'}),'text/plain':new Blob([C.t],{type:'text/plain'})})]).then(bien,mal)}catch(e){mal()}};
+let xlOk=false;document.addEventListener('copy',e=>{if(!xlClip||!e.clipboardData)return;e.preventDefault();e.clipboardData.setData('text/plain',xlClip.t);e.clipboardData.setData('text/html',xlClip.h);xlOk=true});
+$('xlSel').addEventListener('click',()=>xlCopia(false));$('xlAll').addEventListener('click',()=>xlCopia(true));
+$('xlD').addEventListener('keydown',e=>{if(!xlM)return;const k=e.key.toLowerCase(),mod=e.ctrlKey||e.metaKey;
+  if(mod&&k==='c'){e.preventDefault();xlR.size?xlCopia(false):xlDi('Primero elige las celdas, o pulsa «Copiar todo».')}
+  else if(mod&&k==='a'){e.preventDefault();xlR=rango(0,xlM.rows.length-1);xlK=rango(0,xlM.cols.length-1);xlA=null;xlPinta()}
+  else if(/^arrow/.test(k)&&document.activeElement===$('xlG')){e.preventDefault();const o=xlF&&xlA&&!xlA.t?xlF:null,dr=k==='arrowdown'?1:k==='arrowup'?-1:0,dc=k==='arrowright'?1:k==='arrowleft'?-1:0,N=xlM.rows.length;
+    let r=o?o.r:0,c=o?o.c:0;if(o){c=Math.min(xlM.cols.length-1,Math.max(0,c+dc));if(dr)r=Math.min(N-1,Math.max(0,c<7?(dr>0?finG(r)+1:iniG(r)-1):r+dr))}if(c<7)r=iniG(r);xlF={r,c};if(!e.shiftKey||!xlA||xlA.t)xlA=xlF;xlRango(xlA,xlF);xlPinta();
+    const t=xlTd.find(x=>x.c===c&&x.r===r);if(t)t.el.scrollIntoView({block:'nearest',inline:'nearest'})}});
 /* ---------- cotización en PDF (formato propio, cuando el negocio no tiene plantilla) ---------- */
 let pdfLib=null;
 const cargaJs=(src,integrity)=>new Promise((ok,no)=>{const e=document.createElement('script');e.src=src;e.integrity=integrity;e.crossOrigin='anonymous';e.onload=ok;e.onerror=()=>{e.remove();no(new Error('lib'))};document.head.append(e)});
