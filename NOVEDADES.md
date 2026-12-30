@@ -1,5 +1,13 @@
 # Novedades del agente SERCOP
 
+## 2.9.0
+- **Precio de cierre por producto.** Cuando la entidad publica la orden de compra, el agente la lee y la bandeja «Aplicar» muestra a qué precio unitario, sin IVA, se compró cada producto, gane quien gane.
+- **Columna «Resultado» en «Aplicar»,** a la vista y sin clics: si la ínfima ya está finalizada, qué proveedores participaron, quién ganó y por cuánto. Si ganaste tú, lo dice. Si se cerró sin compra, muestra el motivo.
+- Si no hay orden de compra, el agente busca la factura que registra la entidad y muestra al ganador como «probable» cuando la factura no nombra la ínfima. En la bandeja principal aparece el botón «🏆 Ver quién ganó».
+- **Gasta muy poco de tu plan:** lo consulta un programa, una vez al día, solo para las ínfimas cerradas que marcaste «Aplicar» o «Me interesa». Cada orden de compra se lee una sola vez.
+- El **código de la ínfima** es ahora la primera columna de «Aplicar».
+- Son precios de otros proveedores: solo informan. No cambian tus precios ni salen en tus cotizaciones o en el Excel.
+
 ## 2.8.0
 - **«Exportar a Excel» ya no descarga: abre la hoja al instante**, dentro del panel. Seleccionas celdas, filas o columnas como en Excel, copias y pegas en Excel, Word o un correo, con formato y con los números listos para sumar.
 - Con «Ocultar costo y margen», el costo del proveedor y tu margen no salen ni en lo que copias ni en el archivo.
