@@ -1,5 +1,12 @@
 # Novedades del agente SERCOP
 
+## 2.10.0
+- **Pestaña nueva «Consultas Históricas».** Con «Cargar archivo de ínfimas» eliges un Excel o CSV: el panel encuentra la columna del código y arma la lista. El agente busca cada una en el portal y muestra sus fechas, si sigue activa o ya cerró y, si cerró, los proveedores, quién ganó y el precio de cierre de cada producto.
+- **Marca las que aplicaste** («Estoy aplicando» o «Apliqué»): las que tienes en «Aplicar», las que cotizaste y aquellas en que tu RUC consta como participante. Sin análisis ni veredictos.
+- Las consultas avanzan solas por tandas en cada revisión automática. Para no esperar, escribe «consulta mis históricas» en Claude.
+- **El agente gasta menos de tu plan:** las órdenes de compra bien formadas las lee ahora un programa, que comprueba que las cuentas cuadren. Claude solo lee las demás.
+- **El panel avisa si la revisión automática dejó de correr** (Claude cerrado o la tarea en pausa), en lugar de seguir anunciando la próxima.
+
 ## 2.9.0
 - **Precio de cierre por producto.** Cuando la entidad publica la orden de compra, el agente la lee y la bandeja «Aplicar» muestra a qué precio unitario, sin IVA, se compró cada producto, gane quien gane.
 - **Columna «Resultado» en «Aplicar»,** a la vista y sin clics: si la ínfima ya está finalizada, qué proveedores participaron, quién ganó y por cuánto. Si ganaste tú, lo dice. Si se cerró sin compra, muestra el motivo.

@@ -118,6 +118,8 @@ input[type=search]{flex:1 1 220px}
 .lv.xl td.cie small{display:block;font-size:12px;color:var(--soft);line-height:1.25}
 .lv.xl td.res{vertical-align:top;white-space:normal;overflow:visible;font-size:13px;line-height:1.4}.lv.xl td.res>div{position:sticky;top:64px}td.res p{margin:0 0 4px}td.res ul{margin:0 0 6px;padding-left:16px}td.res li{margin:0 0 2px;overflow-wrap:anywhere}td.res .rg1{margin:0 0 8px}
 .lv.xl .gan,.meta.gan{display:block;margin:4px 0;font-size:12px;line-height:1.35;color:var(--soft)}
+#hList{width:calc(100vw - 32px);margin-left:calc(50% - 50vw + 16px)}#hList .tbl{max-height:min(82vh,900px)}.hfiles{list-style:none;margin:10px 0;padding:0;display:grid;gap:8px}.hfiles:empty{display:none}.hfiles li{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;padding:8px 14px;border:1px solid var(--line);border-radius:12px;background:var(--card)}.hfiles li>span{margin-right:auto;overflow-wrap:anywhere}.hfiles small{display:block;color:var(--soft);font-size:13px}.hpend{margin:10px 0;padding:12px 16px;border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:12px;background:var(--card)}
+#hList .lv.xl td{vertical-align:top}#hList .lv.xl tr:first-child>td:not(.n)>div{position:sticky;top:64px}.lv.xl td.cod .mia{display:block;width:fit-content;margin-top:6px;padding:3px 8px;border-radius:8px;background:var(--ok);color:var(--bg);font-weight:700;font-size:13px}.lv.xl td.cod small{display:block;margin-top:3px;font-size:12px;color:var(--soft)}.lv.xl tbody.mio td.cod{box-shadow:inset 5px 0 0 var(--ok)}.lv.xl td .ea{font-weight:700;color:var(--ok)}.lv.xl td .ec{font-weight:700}.hmas{display:flex;justify-content:center;margin:14px 0}
 #cot{width:min(520px,calc(100vw - 32px));border:1px solid var(--line);border-radius:16px;background:var(--card);color:var(--ink);padding:22px}#cot::backdrop{background:rgb(10 20 35/.5)}#cot h3{font-size:22px;margin:0 0 12px}#cot dl{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin:0 0 12px;font-size:15px}#cot dt{color:var(--soft)}#cot dd{margin:0;font-weight:600;overflow-wrap:anywhere}#cot .cotx{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:0 0 12px}#cot .cotx small{grid-column:1/-1;color:var(--soft)}#cot .cotx label{font-size:14px;font-weight:600}#cot .cotx input,#cot .cotx select{display:block;width:100%;box-sizing:border-box;margin-top:4px}#cot .cotx select{font:16px Inter,sans-serif;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;min-height:44px}#cot .ewarn{margin-bottom:10px}#cot .ewarn p{margin:0 0 6px}#cotGo{background:var(--ok);color:var(--bg);border-color:var(--ok)}#cot .btn:disabled{opacity:.55;cursor:default}
 .lv.xl td .src{display:block;margin-top:4px;color:var(--soft);font-size:12px}.lv.xl td .more{color:var(--soft)}
 .lv .sb{min-height:32px;padding:0 10px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:600 13px Inter,sans-serif;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;margin-right:4px}
@@ -244,6 +246,7 @@ textarea{width:100%;min-height:45vh;line-height:1.6;resize:vertical}
   <nav aria-label="Secciones">
     <a href="#bandeja" id="nBandeja">Bandeja</a>
     <a href="#aplicar" id="nAplicar">Aplicar</a>
+    <a href="#historicas" id="nHistoricas">Consultas Históricas</a>
     <a href="#palabras" id="nPalabras">Mis palabras</a>
     <a href="#reglas" id="nReglas">Reglas del negocio</a>
     <a href="#revision" id="nRevision">Revisión</a>
@@ -295,6 +298,21 @@ textarea{width:100%;min-height:45vh;line-height:1.6;resize:vertical}
       <div id="verC"></div>
       <div class="pbtns"><button type="button" class="btn" id="verX">Cerrar</button></div>
     </dialog>
+  </section>
+
+  <section id="historicas" hidden>
+    <div class="bar">
+      <h2 style="margin-right:auto">Consultas Históricas<span class="bizn"></span></h2>
+      <input type="search" id="qH" placeholder="Buscar por código, entidad, producto o proveedor" aria-label="Buscar en Consultas Históricas">
+      <button type="button" class="btn pri" id="hUp">Cargar archivo de ínfimas</button>
+      <input type="file" id="hFile" accept=".xlsx,.csv,.txt,.xls" hidden>
+    </div>
+    <p class="note">Carga un Excel (.xlsx) o CSV que tenga una columna con el código de la ínfima (NIC-…). Tu agente busca cada código en el portal: fechas, si sigue activa o ya cerró y, si cerró, los proveedores y los precios de cierre. Aquí no hay análisis ni veredictos. Solo se guardan los códigos, no tu archivo.</p>
+    <p class="note" id="hMsg" role="status" style="max-width:none;font-weight:600"></p>
+    <ul class="hfiles" id="hFiles"></ul>
+    <p class="hpend" id="hPend" hidden></p>
+    <div class="bar" id="hChips" role="group" aria-label="Filtro" hidden></div>
+    <div id="hList"></div>
   </section>
 
   <section id="palabras" hidden>
@@ -478,8 +496,8 @@ const renderDatos=()=>{if(datosFor)return;const d=datosOf(curN());document.query
 const flushDatos=()=>{if(!datosFor)return;clearTimeout(datosT);const id=datosFor,d=leerDatos();datosFor=null;saveNeg(id,{datos:d}).catch(fail)};
 $('empresa').addEventListener('input',e=>{if(!e.target.closest('[data-k]')||!db)return;datosFor=CID();$('eSaved').textContent='Guardando…';$('eWarn').textContent=avisoDatos(leerDatos());clearTimeout(datosT);
   datosT=setTimeout(()=>{const id=datosFor,d=leerDatos();datosFor=null;if(!id)return;saveNeg(id,{datos:d}).then(()=>{$('eSaved').textContent='Guardado '+new Date().toLocaleTimeString('es-EC',{hour:'2-digit',minute:'2-digit'})}).catch(e=>{$('eSaved').textContent='';fail(e)})},900)});
-const renderAll=()=>{project();renderBiz();renderList();renderWords();renderRules();renderDatos()};
-const setNeg=id=>{if(id===CID())return;flushRules();flushDatos();plReset();if($('empresa').contains(document.activeElement))document.activeElement.blur();$('eSaved').textContent='';cur=id;ls.set('panelNegocio',id);openRows.clear();justSeen.clear();query='';$('q').value='';rulesDirty=false;renderAll()};
+const renderAll=()=>{project();renderBiz();renderList();renderHist();renderWords();renderRules();renderDatos()};
+const setNeg=id=>{if(id===CID())return;flushRules();flushDatos();plReset();$('hMsg').textContent='';hTope=100;if($('empresa').contains(document.activeElement))document.activeElement.blur();$('eSaved').textContent='';cur=id;ls.set('panelNegocio',id);openRows.clear();justSeen.clear();query='';$('q').value='';rulesDirty=false;renderAll()};
 $('biz').addEventListener('click',e=>{const b=e.target.closest('[data-n]');if(b)setNeg(b.dataset.n)});
 let delArm=null,delT=0;
 $('bizList').addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b||!db)return;const id=b.closest('[data-n]').dataset.n,n=NB().find(x=>x.id===id);if(!n)return;
@@ -496,9 +514,11 @@ $('bizForm').addEventListener('submit',e=>{e.preventDefault();if(!db)return;cons
   first.then(()=>db.doc('negocios/'+id).set({nombre,orden,reglas:'',reglasActualizado:now,ocultarNoAplica:false,agruparItems:false,precioProveedor:true,margenPct:15,datos:DEFDATOS({nombre})})).then(()=>{$('bizNew').value='';flushRules();flushDatos();cur=id;ls.set('panelNegocio',id);renderAll();toast('Agregaste «'+nombre+'». Ahora agrega sus palabras y sus reglas.')}).catch(fail)});
 
 /* ---------- navegación ---------- */
-const views=['bandeja','aplicar','palabras','reglas','revision'];
+const views=['bandeja','aplicar','historicas','palabras','reglas','revision'];
 const route=()=>{const v=views.includes(location.hash.slice(1))?location.hash.slice(1):'bandeja';
-  views.forEach(n=>{$(n).hidden=n!==v;$('n'+n[0].toUpperCase()+n.slice(1)).setAttribute('aria-current',n===v?'page':'false')})};
+  views.forEach(n=>{$(n).hidden=n!==v;$('n'+n[0].toUpperCase()+n.slice(1)).setAttribute('aria-current',n===v?'page':'false')});if(v==='historicas')hAbre()};
+// Las consultas históricas pueden ser muchas: se leen de la base solo al abrir su pestaña.
+let hAbre=()=>{};
 addEventListener('hashchange',route);route();
 
 /* ---------- revisión automática ---------- */
@@ -512,6 +532,12 @@ const normRev=r=>{r=r||{};const hs=(r.horas||[]).slice().sort((a,b)=>a-b);
     cadaMin:CADAS.includes(r.cadaMin)?r.cadaMin:(r.cada??(hs.length>1?hs[1]-hs[0]:2))*60,leerAnexos:true,modelo:/sonnet/i.test(r.modelo||'')?'sonnet':'opus'}};
 const horasDe=r=>{const a=[];for(let m=r.desde*60;m<=r.hasta*60;m+=r.cadaMin)a.push(m);return a};
 const diasTxt=a=>{a=(a||[]).slice().sort();if(a.join()==='1,2,3,4,5')return'Lunes a viernes';if(a.join()==='1,2,3,4,5,6')return'Lunes a sábado';if(a.length===7)return'Todos los días';if(!a.length)return'Ningún día';return a.map(d=>DIAS[d]).join(', ').replace(/^./,c=>c.toUpperCase())};
+// ¿La revisión automática no está corriendo? El panel solo guarda el horario: quien revisa es la tarea programada de Claude, que puede estar en pausa o con la app cerrada.
+// Atrasada = el último horario que ya debió cumplirse (con una hora de margen) es posterior a la última revisión.
+const revAtraso=()=>{if(!rev||!est||!est.ultimaRevision)return null;const r=normRev(rev),hs=horasDe(r);if(!r.activa||!hs.length||!r.dias.length)return null;const u=new Date(est.ultimaRevision),lim=new Date(Date.now()-36e5);
+  if(est.enCurso&&new Date(est.enCurso)>lim)return null;for(let k=0;k<8;k++){const d=new Date();d.setDate(d.getDate()-k);if(!r.dias.includes(d.getDay()))continue;
+    for(const m of hs.slice().reverse()){const h=new Date(d.getFullYear(),d.getMonth(),d.getDate(),Math.floor(m/60),m%60);if(h>lim)continue;if(u>=h||(rev.actualizado&&new Date(rev.actualizado)>h&&Date.now()-u<864e5))return null;return u}}return null};
+const atrasoTxt=u=>'⚠ La revisión automática no está corriendo: no revisa desde el '+fmt(u).replace(/\.$/,'')+'. Abre Claude en tu computadora. Si ya está abierto, la tarea «Revisión SERCOP» está en pausa: escribe en la carpeta del agente «activa la revisión automática».';
 const nextRun=r=>{const hs=horasDe(r);if(!r.activa||!hs.length||!r.dias.length)return null;const now=new Date();
   for(let i=0;i<8;i++){const d=new Date(now);d.setDate(d.getDate()+i);if(!r.dias.includes(d.getDay()))continue;for(const m of hs){const t=new Date(d);t.setHours(0,m,0,0);if(t>now)return t}}return null};
 (()=>{$('rDias').innerHTML=[1,2,3,4,5,6,0].map(d=>'<button type="button" class="chip" data-d="'+d+'" aria-pressed="false" aria-label="'+DIAS[d]+'">'+DCORTO[d]+'</button>').join('');
@@ -546,7 +572,7 @@ const renderRev=()=>{renderNext();const b=$('revBox');if(!b)return;
   $('rMod').querySelectorAll('[data-m]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.m===r.modelo));$('rModNote').textContent=MODS[r.modelo][1];
   $('rPrev').textContent=hs.length?(hs.length>16?'Revisará de '+hm(hs[0])+' a '+hm(hs[hs.length-1])+', cada '+cadaTxt(r.cadaMin):'Revisará a las '+hs.map(hm).join(' · '))+' — '+hs.length*r.dias.length+' revisiones por semana.'+(r.cadaMin<60&&r.modelo==='opus'?' Con revisiones tan seguidas te conviene Sonnet: con Opus gastarás tu plan rápido.':''):'Con este horario no habría revisiones: revisa «Desde» y «Hasta».';
   const c=(t,v,cl)=>'<div><b>'+t+'</b><span'+(cl?' class="'+cl+'"':'')+'>'+esc(v)+'</span></div>';
-  b.innerHTML=c('Próxima revisión',r.activa?(nx?fmt(nx):'—'):'En pausa',r.activa?'':'off')+c('Resumen',r.activa?diasTxt(r.dias)+', '+(hs.length?hm(hs[0])+'–'+hm(hs[hs.length-1]):'')+', cada '+cadaTxt(r.cadaMin)+' · '+MODS[r.modelo][0]:'En pausa')
+  b.innerHTML=c('Próxima revisión',r.activa?(revAtraso()?atrasoTxt(revAtraso()):nx?fmt(nx):'—'):'En pausa',r.activa&&!revAtraso()?'':'off')+c('Resumen',r.activa?diasTxt(r.dias)+', '+(hs.length?hm(hs[0])+'–'+hm(hs[hs.length-1]):'')+', cada '+cadaTxt(r.cadaMin)+' · '+MODS[r.modelo][0]:'En pausa')
     +c('Última revisión',est&&est.ultimaRevision?fmt(new Date(est.ultimaRevision))+(est.resumen?' · '+est.resumen:''):'—')};
 const saveRev=ch=>{if(!db||!rev)return;const r={...normRev(rev),...ch};if(r.hasta<r.desde)r.hasta=r.desde;
   const data={activa:r.activa,dias:r.dias.slice().sort(),desde:r.desde,hasta:r.hasta,cadaMin:r.cadaMin,horarios:horasDe(r).map(hm),modelo:r.modelo,leerAnexos:r.leerAnexos,
@@ -634,6 +660,7 @@ const cuando=t=>{const n=new Date(),m=new Date(n);m.setDate(n.getDate()+1);const
   return t.toDateString()===n.toDateString()?'hoy a las '+hora:t.toDateString()===m.toDateString()?'mañana a las '+hora:t.toLocaleDateString('es-EC',{weekday:'long',day:'numeric'})+' a las '+hora};
 const renderNext=()=>{const el=$('nextRun');if(!el)return;if(!rev||!bReady){el.hidden=true;return}const r=normRev(rev);el.hidden=false;
   if(!r.activa){el.textContent='⏸ La revisión automática está en pausa. Actívala en la pestaña Revisión.';return}
+  const at=revAtraso();if(at){el.textContent=atrasoTxt(at);return}
   const nx=nextRun(r);if(!nx){el.textContent='No hay revisiones programadas: revisa tu horario en la pestaña Revisión.';return}
   const c=colaAnx();let t='🕑 Próxima búsqueda '+cuando(nx);
   if(c.total){const n=c.lote.length;t+=' · leerá las especificaciones de '+n+(n===1?' proceso':' procesos')+(c.int?' ('+(c.int>=n?(n===1?'el':'los')+' que marcaste «Me interesa»':'primero los que marcaste «Me interesa»')+')':'')}
@@ -804,7 +831,7 @@ const resTxt=d=>{const r=d.resultado,g=ganDe(d),P=(r&&r.participantes)||[],L=(t,
   else if(sc.length)h+=sc.map(o=>L('<b>Cerrada sin compra.</b> '+esc(o.motivo||''))).join('');else h+=L('Ganador y precios: aún no se publican');
   h+=P.length?L(P.length===1?'Participó 1 proveedor:':'Participaron '+P.length+' proveedores:')+'<ul>'+P.map(p=>'<li>'+esc(p.nombre)+(p.ruc?' <span class="dim">'+esc(p.ruc)+'</span>':'')+'</li>').join('')+'</ul>':fin?L('El portal no muestra proveedores'):'';
   return h+L('Revisado el '+esc(mkFecha(r.revisado)),'dim')};
-document.addEventListener('click',e=>{const b=e.target.closest('[data-gan]');if(!b)return;const d=items.find(x=>x.codigo===b.dataset.gan),G=d&&ganDe(d);if(!G||!G.length)return;
+document.addEventListener('click',e=>{const b=e.target.closest('[data-gan]');if(!b)return;const d=b.closest('#hList')?hRows().find(x=>x.codigo===b.dataset.gan):items.find(x=>x.codigo===b.dataset.gan),G=d&&ganDe(d);if(!G||!G.length)return;
   const oc=G[0].certeza==='orden',pr=!oc&&G.some(g=>g.certeza!=='segura');$('mkT').textContent=pr?'Quién ganó (probable)':'Quién ganó';$('mkO').textContent=[d.objeto,d.entidad].filter(Boolean).join(' · ');
   $('mkC').innerHTML=G.map(g=>'<div class="mkp"><h4>'+esc(g.proveedor)+(g.ruc?' <span class="dim">RUC '+esc(g.ruc)+'</span>':'')+'</h4><p class="rg"><b>'+esc(usd(Number(g.total)||0))+'</b> en total'+(oc?', sin IVA · orden de compra del ':' · facturado el ')+esc(mkFecha(g.fecha))+(g.parcial?' · puede faltar algún producto':'')+'</p><table class="mkt mkv"><thead><tr><th>Producto según la '+(oc?'orden de compra':'factura')+'</th><th class="n">Cantidad</th><th class="n">Costo unitario</th><th class="n">Total</th></tr></thead><tbody>'
     +(g.items||[]).map(i=>'<tr><td>'+esc(i.producto)+'</td><td class="n" data-l="Cantidad">'+esc(num(i.cantidad))+'</td><td class="n u" data-l="Costo unitario">'+esc(usd(Number(i.unitario)||0))+'</td><td class="n" data-l="Total">'+esc(usd(Math.round((Number(i.cantidad)||0)*(Number(i.unitario)||0)*100)/100))+'</td></tr>').join('')+'</tbody></table></div>').join('')
@@ -1427,6 +1454,76 @@ const setView=v=>{view=v;ls.set('panelVista',v);document.querySelectorAll('.seg 
 document.querySelectorAll('.seg button').forEach(b=>b.addEventListener('click',()=>setView(b.dataset.v)));
 document.querySelectorAll('.seg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===view));
 
+/* ---------- consultas históricas ----------
+   historicas/<lote> = {negocio, archivo, cargado, codigos:[…]}: lo escribe el panel. historicasRes/<lote>-<k> = {negocio, lote, k, res:{<codigo>:{objeto, entidad, provincia, canton, publicado, limite, estado, enlace, items, abierta, noExiste, participantes, ordenes, ganadores, porLeer, facturas, revisado}}}: lo escribe el agente (skill ganador-sercop). El panel no puede consultar el portal. */
+let hL=[],hR=[],hLok=false,hRok=false,hSub=false,hFil='all',hQ='',hTope=100,hHtml='',hBusy=false,hDel=null,hDelT=0;const hAb=new Set();
+const H_MAX=2000,H_COD=/(?:^|[^A-Z0-9])([A-Z]{2,6}\s*-\s*\d{13}\s*-\s*\d{4}\s*-\s*\d{3,6})(?!\d)/i;
+const hCod=t=>{const m=H_COD.exec(String(t??'').replace(/[‐-―−]/g,'-'));return m?m[1].replace(/\s/g,'').toUpperCase():null};
+const H_COLS=[['Código',190,'cod'],['Estado',100],['Publicada',105],['Fecha límite',105],['Entidad',170],['Provincia – cantón',125],['Ítem',230],['Unidad de medida',85],['Total unidades',85],['Precio de cierre',115],['Resultado',290],['',80]];
+const hFecha=t=>{const d=parseDT(t);return d?d.toLocaleDateString('es-EC',{day:'numeric',month:'short',year:'numeric'})+' '+d.toLocaleTimeString('es-EC',{hour:'2-digit',minute:'2-digit'}):'—'};
+const hLotes=()=>hL.filter(l=>negOf(l)===CID());
+const hRows=()=>{const res={};hR.forEach(x=>Object.entries(x.res||{}).forEach(([c,v])=>res[x.lote+'|'+c]=v));const ya=new Set(),out=[],mio=String((curN().datos||{}).ruc||''),band=new Map(raw.map(d=>[d.codigo,d]));
+  hLotes().forEach(l=>(l.codigos||[]).forEach(c=>{if(ya.has(c))return;ya.add(c);const v=res[l.id+'|'+c]||null,lim=v&&parseDT(v.limite),ab=!!(v&&v.abierta&&lim&&lim>new Date()),b=band.get(c),p=(b&&pn(b,CID()))||{};
+    const part=!!(v&&mio&&(v.participantes||[]).some(x=>x.ruc===mio)),env=!!p.cotizacion,mia=part||env||!!p.numCot||p.estado==='aplicar';
+    out.push({...(v||{}),codigo:c,_st:!v?'pend':v.noExiste?'no':ab?'ab':'ce',_lim:ab?lim:new Date(0),_mia:mia,_part:part,_env:env,detalle:{items:(v&&v.items)||[]},resultado:v?{revisado:v.revisado,estado:v.estado,participantes:v.participantes,ordenes:v.ordenes,ganadores:v.ganadores}:null})}));return out};
+const hPrecio=d=>ganDe(d).length>0;
+const hCierre=(d,j)=>{const g=ganDe(d);if(d._st!=='ce'||!g.length)return'<span class="dim">—</span>';const oc=g[0].certeza==='orden',L=g.flatMap(x=>(x.items||[]).filter(i=>i.n===j+1).map(i=>({...i,x}))),q=Number((d.detalle.items[j]||{}).cantidad);
+  if(!L.length)return'<small>'+(oc?'No consta en la orden':'Ver productos en Resultado')+'</small>';
+  return L.map(i=>'<b>'+esc(usd(Number(i.unitario)||0))+'</b>'+(oc?'':'<small>según la factura</small>')+(i.cantidad>0&&q>0&&Number(i.cantidad)!==q?'<small>Compraron '+esc(num(i.cantidad))+'</small>':'')+(g.length>1?'<small>'+esc(i.x.proveedor)+'</small>':'')).join('')};
+const hRes=d=>{if(d._st==='pend')return'<p class="dim">Tu agente todavía no la consulta.</p>';if(d._st==='no')return'<p><b>El portal no tiene este código.</b></p><p class="dim">Revisa que esté bien escrito en tu archivo.</p>';
+  const dias=(Date.now()-(parseDT(d.limite)||0))/864e5;
+  return resTxt(d).replace('Ganador y precios: aún no se publican',d.porLeer?'La entidad publicó un archivo: tu agente lo leerá en su próxima revisión.':!d.facturas&&dias>=7?'Tu agente buscará el ganador en las facturas en su próxima revisión.':dias>90?'La entidad no publicó ganador ni precios':'Ganador y precios: aún no se publican')};
+const hRow=d=>{const I=d.detalle.items,tod=hAb.has(d.codigo)||I.length<=8,V=tod?I:I.slice(0,6),ex=I.length>8,n=Math.max(1,V.length)+(ex?1:0),RS=n>1?' rowspan="'+n+'"':'',td=(h,c)=>'<td'+RS+(c?' class="'+c+'"':'')+'><div>'+h+'</div></td>',v=d._st==='ab'||d._st==='ce';
+  const it=j=>V[j]?'<td>'+esc(V[j].descripcion||'')+'</td><td>'+esc(V[j].unidad||'—')+'</td><td class="n">'+esc(V[j].cantidad!=null?num(V[j].cantidad):'—')+'</td><td class="n cie">'+hCierre(d,j)+'</td>':'<td colspan="4"><span class="dim">'+(v?'El portal no muestra ítems':'—')+'</span></td>';
+  const mk=d._mia?'<span class="mia">✓ '+(d._st==='ab'?'Estoy aplicando':'Apliqué')+'</span>'+(d._env?'<small>Cotización enviada</small>':'')+(d._part?'<small>Constas como participante en el portal</small>':''):'';
+  const url=/^https:\/\/www\.compraspublicas\.gob\.ec\//.test(d.enlace||'')?'<a class="sb" href="'+esc(d.enlace)+'" target="_blank" rel="noopener">Abrir</a>':'';
+  return'<tbody class="pg'+(d._mia?' mio':'')+'"><tr>'+td(esc(d.codigo)+mk,'cod')+td({pend:'<span class="dim">Pendiente</span>',no:'<span class="dim">No encontrada</span>',ab:'<span class="ea">Activa</span>',ce:'<span class="ec">Cerrada</span>'}[d._st])+td(v?esc(hFecha(d.publicado)):'')+td(v?esc(hFecha(d.limite)):'')+td(esc(d.entidad||''))+td(v?esc(provTxt(d)):'')+it(0)+td(hRes(d),'res')+td(url,'ac')+'</tr>'
+    +V.slice(1).map((x,j)=>'<tr>'+it(j+1)+'</tr>').join('')+(ex?'<tr><td colspan="4"><button type="button" class="sb" data-hx="'+esc(d.codigo)+'">'+(tod?'Ver menos':'Ver los '+I.length+' artículos')+'</button></td></tr>':'')+'</tbody>'};
+const H_F=[['all','Todas',()=>true],['ab','Activas',d=>d._st==='ab'],['ce','Cerradas',d=>d._st==='ce'],['pr','Con precio de cierre',d=>d._st==='ce'&&hPrecio(d)],['mia','Las que apliqué',d=>d._mia],['pend','Pendientes',d=>d._st==='pend'],['no','No encontradas',d=>d._st==='no']];
+const renderHist=()=>{if($('historicas').hidden)return;const el=$('hList'),pon=h=>{if(h===hHtml)return;hHtml=h;const t=el.querySelector('.tbl'),x=t?t.scrollLeft:0,y=t?t.scrollTop:0;el.innerHTML=h;const u=el.querySelector('.tbl');if(u){u.scrollLeft=x;u.scrollTop=y}};
+  $('hUp').disabled=hBusy||!hLok||!hRok;if(!hLok||!hRok){pon('<p class="note">Cargando…</p>');return}
+  const L=hLotes(),A=hRows(),pe=A.filter(d=>d._st==='pend').length;
+  $('hFiles').innerHTML=L.map(l=>{const k=(l.codigos||[]).length;return'<li><span><b>'+esc(l.archivo||'Archivo')+'</b><small>'+num(k)+(k===1?' código':' códigos')+' · cargado el '+esc(mkFecha(l.cargado))+'</small></span><button type="button" class="btn" data-hdel="'+esc(l.id)+'">'+(hDel===l.id?'Sí, quitar esta lista':'Quitar')+'</button></li>'}).join('');
+  $('hPend').hidden=!pe;if(pe)$('hPend').innerHTML='<b>'+(pe===1?'Falta 1 ínfima':'Faltan '+num(pe)+' ínfimas')+' por consultar.</b> '+(!rev||!normRev(rev).activa?'No avanzan solas: tu revisión automática está en pausa. Para consultarlas, abre':revAtraso()?'Ahora mismo no avanzan solas: la revisión automática no corre desde el '+esc(fmt(revAtraso()).replace(/\.$/,''))+'. Para consultarlas ya, abre':'Tu agente las busca por tandas en cada revisión automática. Si no quieres esperar, abre')+' la carpeta del agente en Claude y escribe: <b>«consulta mis históricas»</b>.';
+  if(!H_F.some(f=>f[0]===hFil&&A.some(f[2])))hFil='all';$('hChips').hidden=!A.length;$('hChips').innerHTML=H_F.filter(f=>f[0]==='all'||A.some(f[2])).map(f=>'<button type="button" class="chip" data-hf="'+f[0]+'" aria-pressed="'+(hFil===f[0])+'">'+f[1]+'<i>'+A.filter(f[2]).length+'</i></button>').join('');
+  if(!A.length){pon('<div class="empty"><h2>Todavía no has cargado ínfimas</h2><p>Pulsa «Cargar archivo de ínfimas» y elige un Excel o CSV con los códigos.</p></div>');return}
+  const f=H_F.find(x=>x[0]===hFil)[2],R=A.filter(f).filter(d=>!hQ||strip([d.codigo,d.objeto,d.entidad,provTxt(d),...d.detalle.items.map(i=>i.descripcion),...(d.participantes||[]).map(p=>p.nombre),...ganDe(d).map(g=>g.proveedor)].join(' ').toLowerCase()).includes(hQ));
+  if(!R.length){pon('<div class="empty"><h2>Nada por aquí</h2><p>Ninguna ínfima coincide con la búsqueda.</p></div>');return}
+  const w=TWof(H_COLS);pon((w>innerWidth-40?'<p class="hint">La lista tiene más columnas a la derecha: usa la barra de abajo de la tabla o Mayús + rueda del ratón.</p>':'')+'<div class="scroll tbl"><table class="lv xl" style="width:max(100%,'+w+'px)"><colgroup>'+H_COLS.map(c=>'<col style="width:'+c[1]+'px">').join('')+'</colgroup><thead><tr>'+H_COLS.map(c=>'<th>'+c[0]+'</th>').join('')+'</tr></thead>'+R.slice(0,hTope).map(hRow).join('')+'</table></div>'+(R.length>hTope?'<div class="hmas"><button type="button" class="btn" data-hmas>Mostrar más ('+num(R.length-hTope)+' ocultas)</button></div>':''))};
+hAbre=()=>{renderHist();if(!db||hSub)return;hSub=true;const er=e=>{hSub=false;$('hMsg').textContent='No se pudieron leer tus consultas históricas. Vuelve a abrir esta pestaña.'};
+  db.collection('historicas').onSnapshot(s=>{hL=s.docs.map(x=>({id:x.id,...x.data()})).sort((a,b)=>String(b.cargado).localeCompare(String(a.cargado)));hLok=true;renderHist()},er);
+  db.collection('historicasRes').onSnapshot(s=>{hR=s.docs.map(x=>({id:x.id,...x.data()}));hRok=true;renderHist()},er)};
+// Celdas de cada hoja como texto. CSV, TXT y los «.xls» que en realidad son una página web se leen como texto.
+const hHojas=async f=>{const b=new Uint8Array(await f.arrayBuffer());
+  if(b[0]===0x50&&b[1]===0x4B){const X=await loadXls(),w=new X.Workbook();await w.xlsx.load(b.buffer);return w.worksheets.map(h=>{const F=[];h.eachRow(r=>{const c=[];r.eachCell((x,i)=>{let t='';try{t=x.text}catch(e){t=x.value&&typeof x.value!=='object'?x.value:''}c[i-1]=String(t??'')});F.push(c)});return{nombre:h.name,filas:F}})}
+  if(b[0]===0xD0&&b[1]===0xCF)throw new Error('xls');
+  let t=new TextDecoder(b[0]===0xFF&&b[1]===0xFE?'utf-16le':'utf-8').decode(b);if(t.includes('\uFFFD'))t=new TextDecoder('windows-1252').decode(b);
+  if(/<table/i.test(t)){const D=new DOMParser().parseFromString(t,'text/html');return[{nombre:'',filas:[...D.querySelectorAll('tr')].map(r=>[...r.children].map(c=>c.textContent.trim()))}]}
+  const p=t.split(/\r?\n/).find(x=>x.trim())||'',sep=[';','\t',',','|'].sort((x,y)=>p.split(y).length-p.split(x).length)[0];
+  return[{nombre:'',filas:t.split(/\r?\n/).filter(x=>x.trim()).map(x=>x.split(sep).map(c=>c.replace(/^\s*"|"\s*$/g,'').trim()))}]};
+// La columna del código: la que más códigos válidos tiene; si empatan, la que se titula «código».
+const hBusca=H=>{let m=null;H.forEach(h=>{const N={};h.filas.forEach((r,i)=>r.forEach((t,j)=>{if(hCod(t))(N[j]=N[j]||{k:0,i}).k++}));Object.entries(N).forEach(([j,x])=>{const tit=x.i?String(h.filas[x.i-1][j]||''):'',e=/c[oó]digo/i.test(tit)?1:0;if(!m||x.k>m.k||(x.k===m.k&&e>m.e))m={k:x.k,e,tit:tit.trim(),h,j:+j,i:x.i}})});if(!m)return null;
+  const cod=[],mal=[];let rep=0;const ya=new Set();m.h.filas.slice(m.i).forEach(r=>{const t=String(r[m.j]||'').trim();if(!t)return;const c=hCod(t);if(!c)mal.push(t);else if(ya.has(c))rep++;else{ya.add(c);cod.push(c)}});return{cod,mal,rep,tit:m.tit,hoja:H.length>1?m.h.nombre:''}};
+$('hUp').addEventListener('click',()=>$('hFile').click());
+$('hFile').addEventListener('change',async()=>{const f=$('hFile').files[0],neg=CID(),di=t=>$('hMsg').textContent=t;$('hFile').value='';if(!f||!db||hBusy)return;if(f.size>15*1048576){di('El archivo pesa más de 15 MB. Deja solo la hoja con los códigos y vuelve a cargarlo.');return}
+  hBusy=true;$('hUp').disabled=true;di('Leyendo «'+f.name+'»…');
+  try{const b=hBusca(await hHojas(f));if(!b||!b.cod.length){di('No encontré códigos de ínfima en «'+f.name+'». Deben verse así: NIC-0968559740001-2026-00227.');return}
+    const ten=new Set(hL.filter(l=>negOf(l)===neg).flatMap(l=>l.codigos||[])),nu=b.cod.filter(c=>!ten.has(c)),van=nu.slice(0,H_MAX),pl=(n,a,z)=>num(n)+' '+(n===1?a:z),x=[];
+    if(b.cod.length>nu.length)x.push(pl(b.cod.length-nu.length,'ya estaba cargado','ya estaban cargados'));if(b.rep)x.push(pl(b.rep,'fila repetida','filas repetidas'));if(b.mal.length)x.push(pl(b.mal.length,'fila sin un código válido','filas sin un código válido')+' (por ejemplo «'+b.mal[0].slice(0,40)+'»)');if(nu.length>van.length)x.push('el máximo por archivo es '+num(H_MAX)+': quedaron fuera '+num(nu.length-van.length));
+    const cola=x.length?' Además: '+x.join('; ')+'.':'';if(!van.length){di('No hay códigos nuevos en «'+f.name+'».'+cola);return}
+    await db.doc('historicas/h'+Date.now().toString(36)).set({negocio:neg,archivo:f.name.slice(0,120),cargado:new Date().toISOString(),codigos:van});
+    hFil='all';di('Listo: '+pl(van.length,'ínfima cargada','ínfimas cargadas')+(b.tit?' de la columna «'+b.tit.slice(0,40)+'»':'')+(b.hoja?', hoja «'+b.hoja+'»':'')+'.'+cola)}
+  catch(e){di(e&&e.message==='xls'?'Ese es un Excel antiguo (.xls). Ábrelo en Excel, usa «Guardar como» y elige «Libro de Excel (.xlsx)».':e&&e.message==='lib'?'No se pudo abrir el lector de Excel. Revisa tu conexión e inténtalo de nuevo, o guarda la hoja como CSV.':e&&e.code?'No se pudo guardar la lista. Revisa tu conexión e inténtalo de nuevo.':'No se pudo leer «'+f.name+'». Comprueba que sea un Excel (.xlsx) sin contraseña o un CSV.')}
+  finally{hBusy=false;renderHist()}});
+$('historicas').addEventListener('click',e=>{const q=s=>e.target.closest(s);let b;
+  if(b=q('[data-hf]')){hFil=b.dataset.hf;hTope=100;renderHist();const n=document.querySelector('[data-hf="'+hFil+'"]');if(n)n.focus();return}
+  if(b=q('[data-hx]')){const c=b.dataset.hx;hAb.has(c)?hAb.delete(c):hAb.add(c);renderHist();return}
+  if(q('[data-hmas]')){hTope+=100;renderHist();return}
+  if(b=q('[data-hdel]')){const id=b.dataset.hdel;clearTimeout(hDelT);if(hDel!==id){hDel=id;hDelT=setTimeout(()=>{hDel=null;renderHist()},6000);renderHist();return}
+    hDel=null;b.disabled=true;(async()=>{const R=hR.filter(x=>x.lote===id).map(x=>x.id);await db.doc('historicas/'+id).delete();for(const x of R)await db.doc('historicasRes/'+x).delete();$('hMsg').textContent='';toast('Quitaste la lista')})().catch(fail)}});
+$('qH').addEventListener('input',e=>{hQ=strip(e.target.value.trim().toLowerCase());hTope=100;renderHist()});
+setInterval(renderHist,6e4);
+
 /* ---------- palabras ---------- */
 const show=t=>esc(t).replace(/ /g,'<s>·</s>');
 const myWords=()=>words.filter(w=>negOf(w)===CID());
@@ -1459,12 +1556,13 @@ const start=async()=>{
   getDl();
   db=await claude.use('db');
   if(!db){clearTimeout(timer);status('Abre este panel desde Claude con tu sesión iniciada para ver tus datos.');return}
+  route();
   let loaded=0;const ok=snap=>{if(!snap.metadata.fromCache&&++loaded>=3){clearTimeout(timer);status('')}};
   const err=e=>{clearTimeout(timer);status('No se pudo leer tu panel ('+e.code+').')};
   db.collection('negocios').orderBy('orden').onSnapshot(s=>{negs=s.docs.map(x=>({id:x.id,...x.data()}));nReady=true;renderAll();migrar();seedDatos()},()=>{});
   db.doc('ajustes/bandeja').onSnapshot(s=>{legacy.ocultar=!!(s.exists&&s.data().ocultarNoAplica);legacy.bOk=true;migrar()},()=>{});
   db.doc('ajustes/aprendizaje').onSnapshot(s=>{legacy.aprAt=s.exists?s.data().actualizado||null:null;legacy.aOk=true;migrar()},()=>{});
-  db.collection('bandeja').onSnapshot(s=>{raw=s.docs.map(x=>x.data());project();bReady=true;renderBiz();renderList();ok(s);migrar()},err);
+  db.collection('bandeja').onSnapshot(s=>{raw=s.docs.map(x=>x.data());project();bReady=true;renderBiz();renderList();renderHist();ok(s);migrar()},err);
   db.collection('palabras').orderBy('orden').onSnapshot(s=>{words=s.docs.map(x=>({id:x.id,...x.data()}));wReady=true;renderWords();ok(s);migrar()},err);
   db.doc('ajustes/reglas').onSnapshot(s=>{legacyRules=s.exists?(s.data().texto||''):'';legacy.rulesAt=s.exists?s.data().actualizado||null:null;rulesLoaded=true;renderRules();ok(s);migrar()},err);
   db.doc('ajustes/revision').onSnapshot(s=>{rev=s.exists?s.data():null;renderRev()},()=>{});
@@ -1472,7 +1570,7 @@ const start=async()=>{
   db.collection('aprendizaje').onSnapshot(s=>{lessons=s.docs.map(x=>({id:x.id,...x.data()}));lReady=true;renderLearn();migrar()},()=>{lReady=true;migrar()});
   db.doc('ajustes/agente').onSnapshot(s=>{const a=s.exists?s.data():{},u=$('updMsg');$('verTxt').textContent=a.version?'Versión del agente: '+a.version+'.':'';
     u.hidden=!a.nueva;if(a.nueva)u.textContent='✨ Hay una versión nueva de tu agente ('+a.nueva+'). Para instalarla, abre la carpeta del agente en Claude (pestaña Code) y escribe «actualízate». Tus datos no se tocan.'},()=>{});
-  db.doc('ajustes/estado').onSnapshot(s=>{const d=s.exists?s.data():null;est=d;renderRev();if(d&&d.ultimaRevision){const t=new Date(d.ultimaRevision);$('last').textContent='Última revisión de tu agente: '+t.toLocaleString('es-EC',{weekday:'long',day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'})+(d.resumen?' · '+d.resumen:'')}},()=>{});
+  db.doc('ajustes/estado').onSnapshot(s=>{const d=s.exists?s.data():null;est=d;renderRev();renderHist();if(d&&d.ultimaRevision){const t=new Date(d.ultimaRevision);$('last').textContent='Última revisión de tu agente: '+t.toLocaleString('es-EC',{weekday:'long',day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'})+(d.resumen?' · '+d.resumen:'')}},()=>{});
 };
 renderBiz();renderList();renderWords();
 if(window.claude&&claude.use)start();else status('Abre este panel desde Claude para ver tus datos.');
